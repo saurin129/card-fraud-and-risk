@@ -477,6 +477,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 **Monitoring:** CloudWatch logs and alarms for errors, unhealthy instances, dead-letter messages and agent fallbacks.
 
 ### Known hiccups to avoid
+- On a Mac, `docker` can be installed without the Compose plugin, which shows as "unknown flag: --volumes". The Makefile checks for this and the README has the fix.
 - In the existing AWS account, confirm Bedrock access to Claude Opus 5.6 early. If the account is on the newer free plan, it is suspended when its credit or 6 months runs out.
 - Submit the Bedrock use case form and set data retention before stage 4.
 - Start the domain steps in section 3 early in stage 5. DNS changes can take from minutes to 48 hours to be seen everywhere.

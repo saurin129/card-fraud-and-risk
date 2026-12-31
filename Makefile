@@ -1,5 +1,10 @@
 .PHONY: up down reset logs test calibrate
 
+# Without the Compose plugin, Docker only says "unknown flag", which explains nothing.
+ifneq ($(shell docker compose version >/dev/null 2>&1 && echo ok),ok)
+$(error Docker Compose was not found. Install Docker Desktop, open it, and try again. See "If it does not start" in README.md)
+endif
+
 up: ## Start everything and wait until it is healthy
 	docker compose run --rm --build setup
 	docker compose up --build --detach --wait

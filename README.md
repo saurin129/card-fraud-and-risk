@@ -24,6 +24,15 @@ On your computer, every mock person (`maya.r`, `devon.k`, `priya.s`, `luis.m`, `
 
 If you ran an earlier version, run `make reset` first.
 
+### If it does not start
+
+"Docker Compose was not found" or "unknown flag: --volumes" means the `docker` command cannot see its Compose plugin. Check with `docker compose version`. Docker Desktop includes the plugin, so install or open Docker Desktop first. If it is still missing, link it:
+
+```sh
+mkdir -p ~/.docker/cli-plugins
+ln -sf /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose ~/.docker/cli-plugins/docker-compose
+```
+
 If port 5173 is taken, run `WEB_PORT=5180 make up`.
 
 ## Credits
