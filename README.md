@@ -4,7 +4,7 @@ A practice project for fraud and risk assessment. It will compare a pending card
 
 **Demonstration only.** All people, charges and scores are made up. Never enter a real card number.
 
-**Status:** stage 1 of 6. The scoring rules, database and mock data work, but there is no sign-in or charge form yet. The web page only shows whether the app is ready. [How well the rules do](docs/calibration.md) on made-up fraud is measured. The full plan is in [CLAUDE.md](CLAUDE.md), and the diagrams are in [docs/architecture.html](docs/architecture.html).
+**Status:** stage 2 of 6. The scoring rules, database, mock data and API work, but there are no sign-in or charge pages yet. The web page only shows whether the app is ready. [How well the rules do](docs/calibration.md) on made-up fraud is measured. The full plan is in [CLAUDE.md](CLAUDE.md), and the diagrams are in [docs/architecture.html](docs/architecture.html).
 
 ## Run it
 
@@ -17,6 +17,12 @@ make down    # stop, keep the database
 make reset   # stop and delete the local database
 make calibrate  # show how much made-up fraud the rules catch
 ```
+
+Until the pages exist, you can read about the API at http://localhost:5173/api/docs.
+
+On your computer, every mock person (`maya.r`, `devon.k`, `priya.s`, `luis.m`, `hana.o` and `analyst.demo`) has the password `local-demo-password`. Codes that would be emailed appear in `make logs`.
+
+If you ran an earlier version, run `make reset` first.
 
 If port 5173 is taken, run `WEB_PORT=5180 make up`.
 

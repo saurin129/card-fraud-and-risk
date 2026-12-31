@@ -146,12 +146,14 @@ def targeted_category(charge: Transaction, context: Context) -> Signal | None:
 def trial_charge(charge: Transaction, context: Context) -> Signal | None:
     if not _is_large(charge, large_from(context.history)):
         return None
-    known = _known_merchants(context)
     for earlier in _within(charge, context.recent, hours=rules.TEST_CHARGE_HOURS):
         if (
             earlier.entry_method == "online"
             and earlier.purchase_usd <= rules.TEST_CHARGE_MAX_USD
-            and earlier.merchant_key not in known
+            and not any(
+                t.merchant_key == earlier.merchant_key and t.occurred_at < earlier.occurred_at
+                for t in context.history
+            )
         ):
             minutes = (charge.occurred_at - earlier.occurred_at).total_seconds() / 60
             evidence = {

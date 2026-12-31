@@ -16,7 +16,7 @@ logs:
 
 test:
 	docker compose run --rm --build api-test
-	docker compose rm --stop --force test-db
+	docker compose rm --stop --force test-db test-cache
 	docker compose run --rm --no-deps --build web-test
 
 calibrate: ## Show how much made-up fraud the rules catch

@@ -94,7 +94,8 @@ class Home:
 class Context:
     """What is known about the cardholder just before the charge, oldest first.
 
-    history: posted charges with no open or confirmed flag. This defines "normal".
+    history: posted charges with no open or confirmed flag. This defines "normal". Charges
+        this app checked join it a day later, or at once when an analyst clears them.
     recent: every charge in the 24 hours before unless confirmed as fraud, so
         a run of fraud is visible while it happens. Never used to define "normal".
     """
