@@ -1,0 +1,29 @@
+# Secrets and private notes
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+*.pem
+*.key
+.claude/settings.local.json
+
+# Terraform state holds secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+.DS_Store
