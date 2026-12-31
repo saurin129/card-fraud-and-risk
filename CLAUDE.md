@@ -1,6 +1,6 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stage 0, local setup. No AWS resources exist yet.**
+Single source of truth for this project. **Status: stages 0 and 1 built (local setup, scoring, database, mock data). Next is stage 2. No AWS resources exist yet.**
 Last updated: 2026-12-31.
 
 ## 0. How to use this file
@@ -170,7 +170,7 @@ Yes. One line cannot support location, entry method or timing checks.
 | Entry method | Yes | Chip, contactless, swipe, typed in, online |
 | **Add a tip** (opens the next two) | No | |
 | Tip | If opened | Switch between amount and percent; shows the total live |
-| Service charge already included | No | Catches tipping twice |
+| Service charge already included | No | Yes or no. Catches tipping twice |
 
 The app calculates total, tip percent, recent activity and history itself. For online purchases, city becomes optional and the country is the merchant's.
 Never ask for a card number, expiry date or security code.
@@ -187,6 +187,7 @@ Columns, used for both upload and download:
 `transaction_time, merchant_name, merchant_category, purchase_amount, tip_amount, service_charge, currency, country, city, entry_method, status`
 
 - `transaction_time` is ISO 8601 with an offset, for example `2026-11-03T18:42:00-06:00`.
+- `service_charge` is `yes` or `no`: whether the purchase amount already includes one. Blank means `no`.
 - `status` is `posted` or `pending`. **Posted rows are history. Pending rows are checked.** Blank means `posted`.
 - Limits: UTF-8, 5 MB, 5,000 rows. A sample file can be downloaded.
 - Upload shows a preview with row-level errors first. On confirm, valid rows are imported and rejected rows can be downloaded with reasons.
@@ -197,7 +198,7 @@ Columns, used for both upload and download:
 
 ## 6. Scoring rules, version 1 (Default)
 
-Rules run in code and give the same answer every time. Points and cutoffs are demo values, not industry figures. They live in one config file and each assessment records its `rules_version`.
+Rules run in code and give the same answer every time. Points and cutoffs are demo values, not industry figures. They live in `backend/fraud_app/scoring/rules.py` and each assessment records its `rules_version`.
 
 ### Fraud score: add points, cap at 100
 
@@ -216,8 +217,11 @@ Rules run in code and give the same answer every time. Points and cutoffs are de
 | F11 | Tip result is "Likely a mistake" | 5 |
 
 - F1 uses the median and median absolute deviation of log amounts, with a minimum spread so identical past amounts do not break it. Needs 5 purchases in the category, otherwise uses all categories, and needs 10 overall.
-- "Large" means above the person's own 90th percentile.
-- Bands: **Low** 0-29, **Review** 30-69, **High** 70-100.
+- "Large" means above the person's own 90th percentile, and needs 10 past purchases.
+- F2, F3, F8 and F10 look at every charge in the 24 hours before, including pending and flagged ones, unless confirmed as fraud. The other signals use history only.
+- F3 ignores online and typed-in charges, because the card was not at a known place. F4 always counts home as known.
+- F6 needs 50 past purchases and uses the local hour where the charge happened.
+- Bands: **Low** 0-29, **Review** 30-59, **High** 60-100.
 - Confidence: **Low** under 10 past transactions, **Medium** 10-49, **High** 50+. With low confidence and a total of $500 or more, the band is at least Review.
 
 ### How this compares with the industry (checked 2026-12-31)
@@ -228,15 +232,15 @@ Rules run in code and give the same answer every time. Points and cutoffs are de
 |---|---|---|
 | Method | Trained models score, then rules decide what to do ([Visa](https://www.visa.com/en-us/thought-leadership/risk-fraud/what-is-fraud-scoring)) | Fixed points, because we have no labelled fraud to train on |
 | Scale | Visa and Stripe 0-99, [FICO Falcon 1-999](https://www.fico.com/blogs/it-s-black-friday-who-s-protecting-your-card) | 0-100 |
-| Cutoffs | Stripe defaults: 65 elevated, 75 high ([docs](https://docs.stripe.com/radar/risk-evaluation)). Card issuers set their own and retune them | Review 30, High 70. Similar numbers do not mean similar risk, because each scale differs |
+| Cutoffs | Stripe defaults: 65 elevated, 75 high ([docs](https://docs.stripe.com/radar/risk-evaluation)). Card issuers set their own and retune them | Review 30, High 60. Similar numbers do not mean similar risk, because each scale differs |
 | Comparing with the person's own history | Standard. Falcon profiles each card and customer; one [study](https://albahnsen.github.io/files/Feature%20Engineering%20Strategies%20for%20Credit%20Card%20Fraud%20Detection_published.pdf) uses windows from 1 hour to 7 days, by country, merchant and entry mode, and usual hours | Same idea: F1, F2, F4-F7, F9. Fewer signals and simpler windows |
 | Impossible travel | Sign-in security tools use about [900-1,000 km/h](https://workos.com/blog/impossible-travel.md); one rule adds a [500 km minimum](https://docs.datadoghq.com/security/default_rules/ping-one-pingone-alert-impossible-travel-authentication-attempt) | 900 km/h and 300 km |
 | Online purchases | More fraud than in person: 19.2 against 1.0 basis points in Australia, 10.3 against 0.7 in the European Economic Area ([Kansas City Fed](https://www.kansascityfed.org/research/payments-system-research-briefings/new-data-on-card-present-and-card-not-present-fraud-rates-in-the-united-states/)) | First online purchase raised from 5 to 10 points because of this |
-| False alarms | Common. One [vendor's analysis](https://info.rippleshot.com/blog/the-problem-with-score-based-decline-rules) saw about 5 good charges flagged per fraud below a Falcon score of 900, near 1 to 1 at 950+ | Unknown until measured |
+| False alarms | Common. One [vendor's analysis](https://info.rippleshot.com/blog/the-problem-with-score-based-decline-rules) saw about 5 good charges flagged per fraud below a Falcon score of 900, near 1 to 1 at 950+ | None of our made-up genuine charges were flagged (`docs/calibration.md`). Real life would be worse |
 | Tips | US average 19.2% at full-service restaurants, Q3 2026 ([Toast](https://pos.toasttab.com/blog/data/restaurant-tipping-trends)). No standard for "too much" found | Usual tip raised from 18% to 19%; the 25% and 50% limits are ours |
 | Bank risk score | Each bank's own; no public formula found | The 0.6 weight and all its parts are ours |
 
-**Calibration (stage 1):** generate a labelled set of normal and fraudulent mock charges, separate from the five demo charges. Report fraud caught and false alarms at several cutoffs, then adjust points. This proves the rules behave sensibly on our made-up data, not that they would work at a bank.
+**Calibration (done in stage 1, rerun with `make calibrate`):** labelled normal and fraudulent mock charges, separate from the five demo charges, are scored at several cutoffs. Results and weak spots are in `docs/calibration.md`. Because of it, the High band and fraud flag moved from 70 to 60. This proves the rules behave sensibly on our made-up data, not that they would work at a bank.
 
 ### Risk score
 `risk = 0.6 x fraud + exposure + entry method + past flags`, rounded, maximum 100.
@@ -245,13 +249,13 @@ Rules run in code and give the same answer every time. Points and cutoffs are de
 |---|---|
 | Exposure (total in USD) | under 100: 0, 100+: 5, 500+: 10, 2,000+: 15, 5,000+: 20 |
 | Entry method | chip or contactless 0, online 5, swipe or typed in 10 |
-| Flags in the last 90 days | none 0, one 5, two or more 10 |
+| Flags in the last 90 days, not counting cleared ones | none 0, one 5, two or more 10 |
 
 ### Flagging
-Flag the entry when **fraud or risk is 70 or more**. Store the time, reason codes and which score caused it. A cardholder is not told about a flag caused only by risk unless demo mode is on.
+Flag the entry when **fraud is 60 or more, or risk is 70 or more**. Store the time, reason codes and which score caused it. A cardholder is not told about a flag caused only by risk unless demo mode is on.
 
 ### Tip check
-Tip percent = tip / purchase before tip. Checked in this order:
+Tip percent = tip / purchase before tip. No tip gives no result. Checked in this order:
 1. Tip of $5 equivalent or less: **Usual**.
 2. Over 50%, or 10 times their usual tip: **Likely a mistake**. Shows their usual tip as a suggestion.
 3. Service charge included and tip over 10%: **Already included**.
@@ -260,6 +264,8 @@ Tip percent = tip / purchase before tip. Checked in this order:
 
 ### What counts as history
 Only `posted` transactions of the same user, dated before the charge, and not confirmed as fraud. A flagged charge stays out until cleared, so fraud cannot teach the system that it is normal.
+
+**When a checked charge becomes `posted` (Default, built in stage 2):** Low band charges post when the final check finishes. Review and flagged charges stay `pending` and out of history. Clearing a flag posts the charge.
 
 ## 7. Agentic AI flow
 
@@ -315,15 +321,19 @@ If Valkey is lost, users sign in again and baselines come from PostgreSQL. No pe
 | Table | Main columns |
 |---|---|
 | `users` | id, cognito_sub (unique), username (unique), role, display_name, home_country, home_city, home_currency, time_zone |
-| `transactions` | id, user_id, occurred_at (UTC), local_offset, merchant_name, merchant_category, purchase_minor, tip_minor, service_charge_minor, currency, total_usd, country, city, lat, lon, entry_method, status, source (form, csv, seed), import_id, dedupe_key |
+| `transactions` | id, user_id, occurred_at (UTC), local_offset, merchant_name, merchant_category, purchase_minor, tip_minor, service_charge_included, currency, total_usd, country, city, lat, lon, entry_method, status, source (form, csv, seed), import_id, dedupe_key |
 | `assessments` | id, transaction_id, base_fraud, agent_adjustment, final_fraud, fraud_band, confidence, tip_result, cardholder_text, rules_version, agent_status |
 | `bank_risk` | assessment_id, risk_score, risk_parts, analyst_text |
 | `assessment_signals` | assessment_id, code, points, evidence |
-| `flags` | id, transaction_id, trigger (fraud, risk, both), reason_codes, state (open, cleared, confirmed), reviewed_by, reviewed_at, review_note |
+| `flags` | id, transaction_id, trigger (fraud, risk, both), reason_codes, state (open, cleared, confirmed) |
+| `flag_reviews` | flag_id, reviewer, decision, note, time. Analysts only, one row per decision, so earlier decisions are kept |
 | `imports` | id, user_id, s3_key, state, row counts, row errors |
 | `agent_runs` | id, assessment_id, model, tool calls, tokens, duration, outcome |
 | `audit_log` | time, actor, action, target |
 
+- Built so far: `users`, `transactions`, `assessments`, `assessment_signals`, `bank_risk`, `flags`. Each other table is added in the stage that uses it.
+- `flags.trigger` shows whether risk caused a flag, so the API must leave it out of cardholder answers when `DEMO_SHOW_RISK` is off.
+- Tables are created by numbered SQL files in `backend/fraud_app/db/migrations/`, each run once. Never edit one that has been released; add a new one.
 - Money is stored as whole minor units with its currency. Some currencies have 0 or 3 decimals, so never assume 2.
 - Unique on (user_id, dedupe_key). Index on (user_id, occurred_at).
 - Risk is in its own table so access can be blocked separately.
@@ -436,21 +446,21 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 - **AI:** roughly $0.14 per checked charge, a guess based on 17,000 input and 2,900 output tokens at $4.40 and $22 per million. Measure in stage 4. Claude Haiku 5.5 would be well under one cent; compare quality before switching.
 - One NAT gateway and a single-zone database are demo savings. A bank would use two of each.
 
-**Repository layout:** `frontend/`, `backend/fraud_app/` (`api/`, `worker/`, `scoring/`, `agent/`, `db/`), `backend/tests/`, `docs/`, `infra/base/`, `infra/runtime/`, `seed/`, `.github/workflows/`, `CLAUDE.md`.
+**Repository layout:** `frontend/`, `backend/fraud_app/` (`api/`, `worker/`, `scoring/`, `agent/`, `db/`, `seed/`), `backend/tests/`, `docs/`, `infra/base/`, `infra/runtime/`, `.github/workflows/`, `CLAUDE.md`.
 
 **Build stages**
 
 | Stage | Result | Done when |
 |---|---|---|
-| 0 (**now**) | Repository, tools, local Docker Compose | One command starts app, PostgreSQL and Valkey on the Mac |
-| 1 | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
-| 2 | API and sign-in | User A cannot read user B's data in tests at API and database level |
+| 0 (**built**, not yet run on the Mac) | Repository, tools, local Docker Compose | One command starts app, PostgreSQL and Valkey on the Mac |
+| 1 (**built**) | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
+| 2 (**next**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
 | 3 | Front end | All screens and states work locally, including CSV both ways |
 | 4 | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
 | 5 | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
 
-**Commands:** `make up`, `make test`, `make down`, `make reset`. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
+**Commands:** `make up`, `make test`, `make down`, `make reset`, `make calibrate`. `make up` also creates the tables and mock data, dated yesterday; `make reset` first to refresh the dates. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
 
 **Tests:** rule unit tests, access tests between users and roles, CSV edge cases, a browser test of the main flow, and an agent test set.
 
@@ -499,3 +509,5 @@ None open. Items marked Default can still be changed, most of all the points in 
 | 2026-12-31 | Architecture and charge flow drawn as a page | Agreed |
 | 2026-12-31 | Repository is public (replaces private). Plan approved; build started | Agreed |
 | 2026-12-31 | Name, domain and registrar kept out of the public files, in `CLAUDE.local.md` | Default |
+| 2026-12-31 | High band and fraud flag moved from 70 to 60 after calibration; the risk flag stays at 70 | Default |
+| 2026-12-31 | Service charge is a yes or no, not an amount; cleared flags do not raise risk; analyst notes in their own table; Low charges post by themselves | Default |

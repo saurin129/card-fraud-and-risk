@@ -11,6 +11,20 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: # throwaway database, exists only during this job
+          POSTGRES_USER: fraud_owner
+          POSTGRES_DB: fraud_test
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U fraud_owner -d fraud_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      TEST_OWNER_DATABASE_URL: postgresql://fraud_owner:test@localhost:5432/fraud_test
+      TEST_DATABASE_URL: postgresql://fraud_app:test@localhost:5432/fraud_test
     defaults:
       run:
         working-directory: backend
