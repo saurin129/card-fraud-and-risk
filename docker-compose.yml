@@ -19,7 +19,7 @@ services:
     build: ./backend
     command: uvicorn fraud_app.api.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir fraud_app
     environment:
-      DATABASE_URL: postgresql://fraud_app:${POSTGRES_PASSWORD:-local-only-password}@db:5432/fraud_app
+      DATABASE_URL: postgresql://fraud_app:${APP_DB_PASSWORD:-local-only-app-password}@db:5432/fraud_app
       CACHE_URL: redis://cache:6379/0
     volumes:
       - ./backend/fraud_app:/app/fraud_app
@@ -29,17 +29,30 @@ services:
       cache:
         condition: service_healthy
 
+  # Creates the tables and mock data. "make up" runs it before the app starts.
+  setup:
+    profiles: ["tools"]
+    build: ./backend
+    command: sh -c "python -m fraud_app.db.migrate && python -m fraud_app.seed"
+    environment:
+      OWNER_DATABASE_URL: postgresql://fraud_owner:${POSTGRES_PASSWORD:-local-only-password}@db:5432/fraud_app
+      DATABASE_URL: postgresql://fraud_app:${APP_DB_PASSWORD:-local-only-app-password}@db:5432/fraud_app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # fraud_owner owns the tables. The app signs in as fraud_app, which row-level security limits.
   db:
     image: postgres:18-alpine
     environment:
-      POSTGRES_USER: fraud_app
+      POSTGRES_USER: fraud_owner
       POSTGRES_DB: fraud_app
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-password}
     volumes:
       - db-data:/var/lib/postgresql
     healthcheck:
       # -h avoids passing during first start, when only the socket is up.
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fraud_app -d fraud_app"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fraud_owner -d fraud_app"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -52,12 +65,32 @@ services:
       timeout: 3s
       retries: 30
 
-  # Used by "make test". They need no database or cache.
+  # Used by "make test". The test database lives in memory and is separate from yours.
   api-test:
     profiles: ["test"]
     build:
       context: ./backend
       target: test
+    environment:
+      TEST_OWNER_DATABASE_URL: postgresql://fraud_owner:test@test-db:5432/fraud_test
+      TEST_DATABASE_URL: postgresql://fraud_app:test@test-db:5432/fraud_test
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  test-db:
+    profiles: ["test"]
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: fraud_owner
+      POSTGRES_DB: fraud_test
+      POSTGRES_PASSWORD: test
+    tmpfs: /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fraud_owner -d fraud_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
 
   web-test:
     profiles: ["test"]
