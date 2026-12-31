@@ -73,6 +73,28 @@ def _is_normal(row: dict[str, Any], day_before: datetime) -> bool:
     return not row["checked"] or row["state"] == "cleared" or row["occurred_at"] < day_before
 
 
+def _earlier(db: Connection, user_id: int, at: datetime, before_id: int) -> list[dict[str, Any]]:
+    """Charges before a moment, oldest first, without confirmed fraud."""
+    return db.execute(
+        f"""
+        SELECT t.occurred_at, t.local_offset_minutes, t.status, f.state,
+               a.id IS NOT NULL AS checked, {_COLUMNS}
+        FROM transactions t LEFT JOIN app_own_flag_states() f ON f.transaction_id = t.id
+             LEFT JOIN assessments a ON a.transaction_id = t.id
+        WHERE t.user_id = %s AND (t.occurred_at, t.id) < (%s, %s)
+          AND f.state IS DISTINCT FROM 'confirmed'
+        ORDER BY t.occurred_at, t.id
+        """,  # noqa: S608 - column names are fixed above
+        [user_id, at, before_id],
+    ).fetchall()
+
+
+def normal_charges(db: Connection, user_id: int, at: datetime) -> list[Transaction]:
+    """What counts as normal for this person at a moment."""
+    day_before = at - timedelta(hours=24)
+    return [_transaction(r) for r in _earlier(db, user_id, at, 0) if _is_normal(r, day_before)]
+
+
 def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     """What was known just before the given charge. Charges at the same moment go by id."""
     user = db.execute("SELECT * FROM users WHERE id = %s", [user_id]).fetchone()
@@ -83,18 +105,7 @@ def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     if user is None or charge is None:
         raise LookupError("No such charge for this person")
     at = charge["occurred_at"]
-    rows = db.execute(
-        f"""
-        SELECT t.occurred_at, t.local_offset_minutes, t.status, f.state,
-               a.id IS NOT NULL AS checked, {_COLUMNS}
-        FROM transactions t LEFT JOIN app_own_flag_states() f ON f.transaction_id = t.id
-             LEFT JOIN assessments a ON a.transaction_id = t.id
-        WHERE t.user_id = %s AND (t.occurred_at, t.id) < (%s, %s)
-          AND f.state IS DISTINCT FROM 'confirmed'
-        ORDER BY t.occurred_at, t.id
-        """,  # noqa: S608 - column names are fixed above
-        [user_id, at, transaction_id],
-    ).fetchall()
+    rows = _earlier(db, user_id, at, transaction_id)
     # A cleared flag was a false alarm, so it does not count against the person.
     prior = db.execute(
         "SELECT count(*) AS n FROM app_own_flag_states() "

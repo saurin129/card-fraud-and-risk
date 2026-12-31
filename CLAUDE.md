@@ -1,6 +1,6 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stages 0 to 2 built (local setup, scoring, database, mock data, API and sign-in). Next is stage 3, the pages. No AWS resources exist yet.**
+Single source of truth for this project. **Status: stages 0 to 3 built (local setup, scoring, database, mock data, API, sign-in and web pages). Next is stage 4, the agents. No AWS resources exist yet.**
 Last updated: 2026-12-31.
 
 ## 0. How to use this file
@@ -179,6 +179,10 @@ Never ask for a card number, expiry date or security code.
 - **New user, no history:** explain that results have low confidence and offer the CSV upload and sample file.
 - **Demo asleep:** if the API does not answer, the page says so instead of showing an error.
 - **Loading, partial result, agent failed, session expired** (keep the typed form), **no flagged entries**.
+- A session that ends opens a sign-in box over the page. The first load after signing out shows the sign-in page.
+- The tip warning appears while typing, before the charge is sent, with a button that changes it to the usual tip.
+- The demo panel shows how the risk score adds up.
+- "Reviewing details" and the 60-second polling (section 3) come with the agents in stage 4.
 - Color is never the only signal: each band also has a word. All controls work by keyboard and on a phone.
 
 ## 5. CSV rules
@@ -350,6 +354,7 @@ If Valkey is lost, users sign in again. No permanent data lives only in the cach
 | `GET /api/me` | Current user and role | Signed in |
 | `PUT /api/me/home` | Home city and currency, asked after the first sign-in. Needed before a charge or upload | Cardholder |
 | `GET /api/reference` | Categories, currencies and cities for the form | Signed in |
+| `POST /api/tips/check` | Checks a tip while it is typed. Saves nothing | Cardholder |
 | `POST /api/charges` | Submit a charge, returns rule-based result | Cardholder |
 | `GET /api/assessments/{id}` | Poll for the final result | Owner, analyst |
 | `GET /api/transactions` | List and filter | Owner, analyst |
@@ -462,17 +467,17 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
 | Stage | Result | Done when |
 |---|---|---|
-| 0 (**built**, not yet run on the Mac) | Repository, tools, local Docker Compose | One command starts app, PostgreSQL and Valkey on the Mac |
+| 0 (**built**, runs on the Mac) | Repository, tools, local Docker Compose | One command starts app, PostgreSQL and Valkey on the Mac |
 | 1 (**built**) | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
 | 2 (**built**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
-| 3 (**next**) | Front end | All screens and states work locally, including CSV both ways |
-| 4 | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
+| 3 (**built**) | Front end | All screens and states work locally, including CSV both ways |
+| 4 (**next**) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
 | 5 | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
 
 **Commands:** `make up`, `make test`, `make down`, `make reset`, `make calibrate`. `make up` also creates the tables and mock data, dated yesterday; `make reset` first to refresh the dates. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
 
-**Tests:** rule unit tests, access tests between users and roles, CSV edge cases, a browser test of the main flow, and an agent test set.
+**Tests:** rule unit tests, access tests between users and roles, CSV edge cases, a browser test of the main flow on desktop and phone sizes (`frontend/e2e/`, `npm run e2e` with the app running, and on every pull request), and an agent test set.
 
 **Monitoring:** CloudWatch logs and alarms for errors, unhealthy instances, dead-letter messages and agent fallbacks.
 
@@ -525,3 +530,6 @@ None open. Items marked Default can still be changed, most of all the points in 
 | 2026-12-31 | The coordinator chose one pull request per stage; the owner merges | Default |
 | 2026-12-31 | Checked charges join history after 24 hours; at most 50 pending rows per file; no cached baselines or idempotency keys | Default |
 | 2026-12-31 | Local accounts for development; Cognito version moved to stage 5; home city is asked after the first sign-in | Default |
+| 2026-12-31 | The app starts and opens on the owner's Mac | Confirmed by the owner |
+| 2026-12-31 | Every pull request goes straight to `main`. Stacked ones merged into each other, so stages 1 and 2 needed one more | Default |
+| 2026-12-31 | Tip warning while typing, through its own API call, so the mistake is caught before paying | Default |
