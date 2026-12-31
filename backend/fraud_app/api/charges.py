@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request
@@ -10,11 +10,18 @@ from starlette.concurrency import run_in_threadpool
 from fraud_app import csv_files
 from fraud_app.api.deps import Cardholder, Services, SignedIn, Svc, User, database_for
 from fraud_app.charge_input import BadInput, parse_charge
-from fraud_app.db.charges import add_history, all_charges, check_charge, lock_person
-from fraud_app.db.views import SELECT, amount, charge_json, local_time, one_charge
+from fraud_app.db.charges import (
+    add_history,
+    all_charges,
+    check_charge,
+    lock_person,
+    normal_charges,
+)
+from fraud_app.db.views import SELECT, amount, charge_json, local_time, one_charge, tip_json
 from fraud_app.scoring.models import CATEGORIES, ENTRY_METHODS
 from fraud_app.scoring.money import CURRENCIES
 from fraud_app.scoring.places import all_places
+from fraud_app.scoring.tips import check_tip_against
 
 router = APIRouter(prefix="/api")
 
@@ -72,6 +79,36 @@ def submit_charge(
             "SELECT id FROM transactions WHERE user_id = %s AND dedupe_key = %s", [user.id, key]
         ).fetchone()
         return one_charge(db, saved["id"], analyst=False)
+
+
+class TipQuestion(BaseModel):
+    merchant_category: Text
+    purchase_amount: Text
+    tip_amount: Text
+    service_charge_included: bool = False
+    currency: Text
+
+
+@router.post("/tips/check")
+def tip_check(body: TipQuestion, services: Svc, user: Cardholder) -> dict[str, Any]:
+    """Check a tip while it is still being typed, so a mistake is caught before paying.
+    Saves nothing."""
+    services.limits.use(f"tips:{user.id}", 120, 60)
+    try:
+        # Only the amounts and category matter here. The rest are valid placeholders.
+        charge = parse_charge(
+            **body.model_dump(),
+            transaction_time=datetime.now(UTC).isoformat(timespec="seconds"),
+            merchant_name="Tip check",
+            country=user.row["home_country"],
+            city="",
+            entry_method="online",
+        )
+    except BadInput as error:
+        raise HTTPException(422, {"field": error.field, "message": str(error)}) from error
+    with database_for(services, user) as db:
+        history = normal_charges(db, user.id, charge.occurred_at)
+    return tip_json(vars(check_tip_against(charge, history)), charge.currency)
 
 
 @router.get("/assessments/{assessment_id}")

@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from statistics import median
 
 from fraud_app.scoring import rules
@@ -6,9 +7,13 @@ from fraud_app.scoring.money import to_usd
 
 
 def check_tip(charge: Transaction, context: Context) -> TipCheck:
+    return check_tip_against(charge, context.history)
+
+
+def check_tip_against(charge: Transaction, history: Iterable[Transaction]) -> TipCheck:
     past = [
         t.tip_percent
-        for t in context.history
+        for t in history
         if t.tip_minor > 0 and t.merchant_category == charge.merchant_category
     ]
     from_history = len(past) >= rules.TIP_MIN_HISTORY

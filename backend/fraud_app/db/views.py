@@ -32,6 +32,13 @@ def local_time(row: dict[str, Any]) -> str:
     return row["occurred_at"].astimezone(zone).isoformat()
 
 
+def tip_json(tip: dict[str, Any], currency: str) -> dict[str, Any]:
+    shown = dict(tip)
+    suggested = shown.pop("suggested_minor")
+    shown["suggested_amount"] = None if suggested is None else amount(suggested, currency)
+    return shown
+
+
 def charge_json(row: dict[str, Any], *, analyst: bool) -> dict[str, Any]:
     currency = row["currency"]
     result = {
@@ -55,15 +62,12 @@ def charge_json(row: dict[str, Any], *, analyst: bool) -> dict[str, Any]:
     if analyst:
         result["username"] = row["username"]
     if row["assessment_id"] is not None:
-        tip = dict(row["tip_result"])
-        suggested = tip.pop("suggested_minor")
-        tip["suggested_amount"] = None if suggested is None else amount(suggested, currency)
         result["assessment"] = {
             "id": row["assessment_id"],
             "fraud_score": row["final_fraud"],
             "band": row["fraud_band"],
             "confidence": row["confidence"],
-            "tip": tip,
+            "tip": tip_json(row["tip_result"], currency),
         }
         if row["risk_score"] is not None:
             result["assessment"]["bank_risk"] = {

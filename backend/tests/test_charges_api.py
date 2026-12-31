@@ -310,3 +310,19 @@ def test_every_signal_has_a_sentence(urls, seeded):
         rows = owner.execute("SELECT code, evidence FROM assessment_signals").fetchall()
     assert {code for code, _ in rows} >= {"F1", "F2", "F3", "F4", "F5", "F7", "F8", "F9", "F11"}
     assert all(reason(code, evidence).endswith(".") for code, evidence in rows)
+
+
+def test_a_tip_can_be_checked_before_paying(browser):
+    client = browser("priya.s")
+    before = client.get("/api/transactions").json()["total"]
+    question = {"merchant_category": "restaurant", "purchase_amount": "45", "currency": "USD"}
+    slip = client.post("/api/tips/check", json=question | {"tip_amount": "90"}).json()
+    assert (slip["outcome"], slip["usual_from_history"]) == ("likely_mistake", True)
+    assert 7 < float(slip["suggested_amount"]) < 9
+    usual = client.post("/api/tips/check", json=question | {"tip_amount": "8"}).json()
+    assert (usual["outcome"], usual["suggested_amount"]) == ("usual", None)
+    twice = question | {"tip_amount": "8", "service_charge_included": True}
+    assert client.post("/api/tips/check", json=twice).json()["outcome"] == "already_included"
+    assert client.post("/api/tips/check", json=question | {"tip_amount": "x"}).status_code == 422
+    assert client.get("/api/transactions").json()["total"] == before
+    assert browser().post("/api/tips/check", json=question).status_code == 401
