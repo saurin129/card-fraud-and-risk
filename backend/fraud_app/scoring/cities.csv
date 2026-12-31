@@ -1,0 +1,2302 @@
+country,city,lat,lon,time_zone
+AE,Abu Dhabi,24.4512,54.397,Asia/Dubai
+AE,Ajman,25.4018,55.4788,Asia/Dubai
+AE,Al Ain City,24.1917,55.7606,Asia/Dubai
+AE,Dayrah,25.2714,55.3021,Asia/Dubai
+AE,Dubai,25.0772,55.3093,Asia/Dubai
+AE,Ras Al Khaimah,25.7895,55.9432,Asia/Dubai
+AE,Sharjah,25.3342,55.4122,Asia/Dubai
+AF,Herāt,34.3482,62.1997,Asia/Kabul
+AF,Kabul,34.5281,69.1723,Asia/Kabul
+AF,Kandahār,31.6133,65.7101,Asia/Kabul
+AF,Mazār-e Sharīf,36.709,67.1109,Asia/Kabul
+AL,Tirana,41.3274,19.8187,Europe/Tirane
+AM,Yerevan,40.1776,44.5126,Asia/Yerevan
+AO,Benguela,-12.5767,13.4027,Africa/Luanda
+AO,Cabinda,-5.562,12.1948,Africa/Luanda
+AO,Calumbo,-9.1469,13.4194,Africa/Luanda
+AO,Camama,-8.9361,13.2652,Africa/Luanda
+AO,Cazenga,-8.838,13.284,Africa/Luanda
+AO,Cuíto,-12.3833,16.9333,Africa/Luanda
+AO,Golfe,-8.8664,13.2617,Africa/Luanda
+AO,Hoji ya Henda,-8.8052,13.2897,Africa/Luanda
+AO,Huambo,-12.7761,15.7392,Africa/Luanda
+AO,Kikolo,-8.7815,13.3338,Africa/Luanda
+AO,Kima Kieza,-8.8341,13.2952,Africa/Luanda
+AO,Lobito,-12.3644,13.536,Africa/Luanda
+AO,Luanda,-8.8368,13.2343,Africa/Luanda
+AO,Lubango,-14.9172,13.4925,Africa/Luanda
+AO,Maianga,-8.8469,13.237,Africa/Luanda
+AO,Malanje,-9.5402,16.341,Africa/Luanda
+AO,Mulenvos,-8.8669,13.3344,Africa/Luanda
+AO,Nova Vida,-8.9055,13.2221,Africa/Luanda
+AO,Ramiros,-9.0626,13.0456,Africa/Luanda
+AO,Samba,-8.88,13.1962,Africa/Luanda
+AO,Saurimo,-9.6608,20.3915,Africa/Luanda
+AO,Talatona,-8.9178,13.1856,Africa/Luanda
+AO,Uíge,-7.6087,15.0613,Africa/Luanda
+AO,Viana,-8.9055,13.375,Africa/Luanda
+AR,Avellaneda,-34.6602,-58.3674,America/Argentina/Buenos_Aires
+AR,Buenos Aires,-34.6131,-58.3772,America/Argentina/Buenos_Aires
+AR,Corrientes,-27.4678,-58.8344,America/Argentina/Cordoba
+AR,Córdoba,-31.4065,-64.1885,America/Argentina/Cordoba
+AR,Mar del Plata,-38.0004,-57.5562,America/Argentina/Buenos_Aires
+AR,Posadas,-27.3918,-55.9238,America/Argentina/Cordoba
+AR,Rosario,-32.9468,-60.6393,America/Argentina/Cordoba
+AR,Salta,-24.8065,-65.42,America/Argentina/Salta
+AR,San Miguel de Tucumán,-26.816,-65.2105,America/Argentina/Tucuman
+AR,Santa Fe,-31.6488,-60.7087,America/Argentina/Cordoba
+AT,Graz,47.0673,15.442,Europe/Vienna
+AT,Vienna,48.2085,16.3721,Europe/Vienna
+AU,Adelaide,-34.9287,138.5986,Australia/Adelaide
+AU,Brisbane,-27.4679,153.0281,Australia/Brisbane
+AU,Canberra,-35.2835,149.1281,Australia/Sydney
+AU,Central Coast,-33.4298,151.3714,Australia/Sydney
+AU,Gold Coast,-28.0003,153.4309,Australia/Brisbane
+AU,Logan City,-27.6392,153.1094,Australia/Brisbane
+AU,Melbourne,-37.814,144.9633,Australia/Melbourne
+AU,Newcastle,-32.9295,151.7801,Australia/Sydney
+AU,Perth,-31.9522,115.8614,Australia/Perth
+AU,Sunshine Coast,-26.6568,153.0796,Australia/Brisbane
+AU,Sydney,-33.8678,151.2073,Australia/Sydney
+AZ,Baku,40.3777,49.892,Asia/Baku
+AZ,Ganja,40.6816,46.3613,Asia/Baku
+AZ,Sumgayit,40.5897,49.6686,Asia/Baku
+BA,Sarajevo,43.8486,18.3564,Europe/Sarajevo
+BD,Bhatara,23.8,90.45,Asia/Dhaka
+BD,Bāndarban,22.1953,92.2195,Asia/Dhaka
+BD,Chattogram,22.3384,91.8317,Asia/Dhaka
+BD,Comilla,23.4619,91.185,Asia/Dhaka
+BD,Dhaka,23.7104,90.4074,Asia/Dhaka
+BD,Gazipur,23.9984,90.4223,Asia/Dhaka
+BD,Hāthazāri,22.5052,91.8134,Asia/Dhaka
+BD,Kafrul,23.7882,90.3736,Asia/Dhaka
+BD,Khulna,22.8098,89.5644,Asia/Dhaka
+BD,Mirpur Model Thana,23.8093,90.3609,Asia/Dhaka
+BD,Mohammadpur,24.8984,88.5284,Asia/Dhaka
+BD,Natore,24.4111,88.9867,Asia/Dhaka
+BD,Pallabi,23.825,90.37,Asia/Dhaka
+BD,Rajshahi,24.374,88.6011,Asia/Dhaka
+BD,Rangpur,25.7466,89.2517,Asia/Dhaka
+BD,Shibganj,25.0015,89.3227,Asia/Dhaka
+BD,Tungi,23.8915,90.4023,Asia/Dhaka
+BE,Antwerp,51.2205,4.4003,Europe/Brussels
+BE,Brussels,50.8505,4.3488,Europe/Brussels
+BF,Bobo-Dioulasso,11.1806,-4.2949,Africa/Ouagadougou
+BF,Ouagadougou,12.3657,-1.5339,Africa/Ouagadougou
+BG,Plovdiv,42.1539,24.75,Europe/Sofia
+BG,Sofia,42.6975,23.3241,Europe/Sofia
+BG,Varna,43.2191,27.9102,Europe/Sofia
+BI,Bujumbura,-3.3819,29.3614,Africa/Bujumbura
+BJ,Abomey-Calavi,6.4485,2.3557,Africa/Porto-Novo
+BJ,Cotonou,6.3654,2.4183,Africa/Porto-Novo
+BO,Cochabamba,-17.3819,-66.1599,America/La_Paz
+BO,La Paz,-16.5,-68.15,America/La_Paz
+BO,Santa Cruz de la Sierra,-17.7863,-63.1812,America/La_Paz
+BR,Ananindeua,-1.3656,-48.3722,America/Belem
+BR,Anápolis,-16.3267,-48.9528,America/Sao_Paulo
+BR,Aparecida de Goiânia,-16.8233,-49.2439,America/Sao_Paulo
+BR,Aracaju,-10.9111,-37.0717,America/Maceio
+BR,Barueri,-23.5106,-46.8761,America/Sao_Paulo
+BR,Bauru,-22.3147,-49.0606,America/Sao_Paulo
+BR,Belford Roxo,-22.7642,-43.3994,America/Sao_Paulo
+BR,Belo Horizonte,-19.9208,-43.9378,America/Sao_Paulo
+BR,Belém,-1.4558,-48.5044,America/Belem
+BR,Betim,-19.9678,-44.1983,America/Sao_Paulo
+BR,Blumenau,-26.9194,-49.0661,America/Sao_Paulo
+BR,Boa Vista,2.8197,-60.6733,America/Boa_Vista
+BR,Brasília,-15.7797,-47.9297,America/Sao_Paulo
+BR,Campina Grande,-7.2306,-35.8811,America/Fortaleza
+BR,Campinas,-22.9056,-47.0608,America/Sao_Paulo
+BR,Campo Grande,-20.4428,-54.6464,America/Campo_Grande
+BR,Campos dos Goytacazes,-21.7523,-41.3304,America/Sao_Paulo
+BR,Canoas,-29.9178,-51.1836,America/Sao_Paulo
+BR,Carapicuíba,-23.5227,-46.835,America/Sao_Paulo
+BR,Cariacica,-20.2639,-40.42,America/Sao_Paulo
+BR,Caruaru,-8.2833,-35.9761,America/Recife
+BR,Caucaia,-3.7361,-38.6531,America/Fortaleza
+BR,Caxias do Sul,-29.1681,-51.1794,America/Sao_Paulo
+BR,Contagem,-19.9317,-44.0536,America/Sao_Paulo
+BR,Cuiabá,-15.5961,-56.0967,America/Cuiaba
+BR,Curitiba,-25.4278,-49.2731,America/Sao_Paulo
+BR,Diadema,-23.6861,-46.6228,America/Sao_Paulo
+BR,Duque de Caxias,-22.7856,-43.3117,America/Sao_Paulo
+BR,Feira de Santana,-12.2667,-38.9667,America/Bahia
+BR,Florianópolis,-27.5967,-48.5492,America/Sao_Paulo
+BR,Fortaleza,-3.7172,-38.5431,America/Fortaleza
+BR,Franca,-20.5386,-47.4008,America/Sao_Paulo
+BR,Goiânia,-16.6786,-49.2539,America/Sao_Paulo
+BR,Grajaú,-23.7698,-46.6711,America/Sao_Paulo
+BR,Guarujá,-23.9931,-46.2564,America/Sao_Paulo
+BR,Guarulhos,-23.4628,-46.5333,America/Sao_Paulo
+BR,Itaquaquecetuba,-23.4861,-46.3483,America/Sao_Paulo
+BR,Jaboatão dos Guararapes,-8.1128,-35.0147,America/Recife
+BR,Jardim Angela,-23.7164,-46.7687,America/Sao_Paulo
+BR,Joinville,-26.3044,-48.8456,America/Sao_Paulo
+BR,João Pessoa,-7.115,-34.8631,America/Fortaleza
+BR,Juiz de Fora,-21.7642,-43.3503,America/Sao_Paulo
+BR,Jundiaí,-23.1864,-46.8842,America/Sao_Paulo
+BR,Londrina,-23.3103,-51.1628,America/Sao_Paulo
+BR,Macapá,0.0389,-51.0664,America/Belem
+BR,Maceió,-9.6658,-35.7353,America/Maceio
+BR,Manaus,-3.1019,-60.025,America/Manaus
+BR,Maringá,-23.4253,-51.9386,America/Sao_Paulo
+BR,Mauá,-23.6678,-46.4614,America/Sao_Paulo
+BR,Mogi das Cruzes,-23.5228,-46.1883,America/Sao_Paulo
+BR,Montes Claros,-16.735,-43.8617,America/Sao_Paulo
+BR,Natal,-5.795,-35.2094,America/Fortaleza
+BR,Niterói,-22.8833,-43.1036,America/Sao_Paulo
+BR,Nova Iguaçu,-22.7592,-43.4511,America/Sao_Paulo
+BR,Olinda,-8.0089,-34.8553,America/Recife
+BR,Osasco,-23.5325,-46.7917,America/Sao_Paulo
+BR,Palmas,-10.1675,-48.3277,America/Araguaina
+BR,Paulista,-7.9408,-34.8731,America/Recife
+BR,Pelotas,-31.77,-52.341,America/Sao_Paulo
+BR,Petrolina,-9.3986,-40.5008,America/Recife
+BR,Piracicaba,-22.7253,-47.6492,America/Sao_Paulo
+BR,Porto Alegre,-30.0328,-51.2302,America/Sao_Paulo
+BR,Porto Velho,-8.7619,-63.9039,America/Porto_Velho
+BR,Praia Grande,-24.0058,-46.4028,America/Sao_Paulo
+BR,Recife,-8.0539,-34.8811,America/Recife
+BR,Ribeirão das Neves,-19.7669,-44.0867,America/Sao_Paulo
+BR,Ribeirão Preto,-21.1775,-47.8103,America/Sao_Paulo
+BR,Rio Branco,-9.9747,-67.81,America/Rio_Branco
+BR,Rio de Janeiro,-22.9064,-43.1822,America/Sao_Paulo
+BR,Salvador,-12.9756,-38.491,America/Bahia
+BR,Santo André,-23.6639,-46.5383,America/Sao_Paulo
+BR,Santos,-23.9608,-46.3336,America/Sao_Paulo
+BR,Serra,-20.1286,-40.3078,America/Sao_Paulo
+BR,Sorocaba,-23.5017,-47.4581,America/Sao_Paulo
+BR,Suzano,-23.5425,-46.3108,America/Sao_Paulo
+BR,São Bernardo do Campo,-23.6939,-46.565,America/Sao_Paulo
+BR,São José do Rio Preto,-20.8197,-49.3794,America/Sao_Paulo
+BR,São José dos Campos,-23.1794,-45.8869,America/Sao_Paulo
+BR,São José dos Pinhais,-25.5302,-49.2084,America/Sao_Paulo
+BR,São João de Meriti,-22.8039,-43.3722,America/Sao_Paulo
+BR,São Luís,-2.5297,-44.3028,America/Fortaleza
+BR,São Paulo,-23.5475,-46.6361,America/Sao_Paulo
+BR,São Vicente,-23.9631,-46.3919,America/Sao_Paulo
+BR,Taubaté,-23.0264,-45.5553,America/Sao_Paulo
+BR,Teresina,-5.0892,-42.8019,America/Fortaleza
+BR,Uberaba,-19.7483,-47.9319,America/Sao_Paulo
+BR,Uberlândia,-18.9186,-48.2772,America/Sao_Paulo
+BR,Vila Velha,-20.3297,-40.2925,America/Sao_Paulo
+BR,Vitória,-20.3194,-40.3378,America/Sao_Paulo
+BR,Várzea Grande,-15.6467,-56.1325,America/Cuiaba
+BY,Brest,52.1089,23.7175,Europe/Minsk
+BY,Homyel',52.4345,30.9754,Europe/Minsk
+BY,Hrodna,53.6758,23.8289,Europe/Minsk
+BY,Mahilyow,53.9088,30.3404,Europe/Minsk
+BY,Minsk,53.9002,27.5665,Europe/Minsk
+BY,Vitebsk,55.1904,30.2049,Europe/Minsk
+CA,Abbotsford,49.058,-122.2526,America/Vancouver
+CA,Ahuntsic-Cartierville,45.5667,-73.6667,America/Toronto
+CA,Ajax,43.8501,-79.0329,America/Toronto
+CA,Barrie,44.4001,-79.6663,America/Toronto
+CA,Brampton,43.6834,-79.7663,America/Toronto
+CA,Brantford,43.1334,-80.2664,America/Toronto
+CA,Burlington,43.3862,-79.8371,America/Toronto
+CA,Burnaby,49.2664,-122.9526,America/Vancouver
+CA,Calgary,51.0501,-114.0853,America/Edmonton
+CA,Cambridge,43.3601,-80.3127,America/Toronto
+CA,Chilliwack,49.1664,-121.9526,America/Vancouver
+CA,Coquitlam,49.2846,-122.7822,America/Vancouver
+CA,Dartmouth,44.6713,-63.5772,America/Halifax
+CA,Delta,49.0892,-123.0532,America/Vancouver
+CA,Edmonton,53.5501,-113.4687,America/Edmonton
+CA,Etobicoke,43.6442,-79.5699,America/Toronto
+CA,Gatineau,45.4772,-75.7016,America/Toronto
+CA,Gloucester,45.35,-75.6333,America/Toronto
+CA,Greater Sudbury,46.49,-80.99,America/Toronto
+CA,Guelph,43.5459,-80.256,America/Toronto
+CA,Halifax,44.6427,-63.5769,America/Halifax
+CA,Hamilton,43.2501,-79.8496,America/Toronto
+CA,Kamloops,50.6665,-120.3192,America/Vancouver
+CA,Kelowna,49.8831,-119.4857,America/Vancouver
+CA,Kingston,44.2298,-76.481,America/Toronto
+CA,Kitchener,43.4254,-80.5112,America/Toronto
+CA,La Cité-Limoilou,46.8289,-71.2264,America/Toronto
+CA,Langley,49.1011,-122.6588,America/Vancouver
+CA,Laval,45.5699,-73.692,America/Toronto
+CA,Le Plateau-Mont-Royal,45.5283,-73.5808,America/Toronto
+CA,Le Vieux-Longueuil,45.5372,-73.5077,America/Toronto
+CA,Lethbridge,49.7,-112.8186,America/Edmonton
+CA,London,42.9834,-81.233,America/Toronto
+CA,Longueuil,45.5152,-73.4682,America/Toronto
+CA,Lévis,46.8033,-71.1779,America/Toronto
+CA,Markham,43.8668,-79.2663,America/Toronto
+CA,Mercier–Hochelaga-Maisonneuve,45.5719,-73.5463,America/Toronto
+CA,Milton,43.5168,-79.8829,America/Toronto
+CA,Mississauga,43.5789,-79.6583,America/Toronto
+CA,Montréal,45.5088,-73.5878,America/Toronto
+CA,Nepean,45.3362,-75.7225,America/Toronto
+CA,Newton,49.1333,-122.85,America/Vancouver
+CA,Oakville,43.4501,-79.6829,America/Toronto
+CA,Orléans,45.4573,-75.5043,America/Toronto
+CA,Oshawa,43.9001,-78.8496,America/Toronto
+CA,Ottawa,45.4112,-75.6981,America/Toronto
+CA,Ottawa South,45.3921,-75.6873,America/Toronto
+CA,Québec,46.8123,-71.2145,America/Toronto
+CA,Red Deer,52.2668,-113.802,America/Edmonton
+CA,Regina,50.4501,-104.6178,America/Regina
+CA,Richmond,49.17,-123.1368,America/Vancouver
+CA,Richmond Hill,43.8711,-79.4373,America/Toronto
+CA,Rivière-des-Prairies–Pointe-aux-Trembles,45.6406,-73.5846,America/Toronto
+CA,Rosemont–La Petite-Patrie,45.5366,-73.6069,America/Toronto
+CA,Saanich,48.5496,-123.3693,America/Vancouver
+CA,Saguenay,48.4168,-71.0657,America/Toronto
+CA,Saint-Louis-de-Terrebonne,45.702,-73.7867,America/Toronto
+CA,Sainte-Foy,46.7814,-71.2922,America/Toronto
+CA,Saskatoon,52.1324,-106.6689,America/Regina
+CA,Sherbrooke,45.4001,-71.8991,America/Toronto
+CA,St. Catharines,43.1713,-79.2427,America/Toronto
+CA,St. John's,47.5649,-52.7093,America/St_Johns
+CA,Surrey,49.1063,-122.8251,America/Vancouver
+CA,Sydney,46.1351,-60.1831,America/Glace_Bay
+CA,Terrebonne,45.7,-73.6473,America/Toronto
+CA,Thunder Bay,48.382,-89.2502,America/Toronto
+CA,Toronto,43.7064,-79.3986,America/Toronto
+CA,Trois-Rivières,46.3451,-72.5477,America/Toronto
+CA,Vancouver,49.2497,-123.1193,America/Vancouver
+CA,Vaughan,43.8361,-79.4983,America/Toronto
+CA,Victoria,48.4359,-123.3516,America/Vancouver
+CA,Ville-Marie,45.499,-73.5705,America/Toronto
+CA,Villeray–Saint-Michel–Parc-Extension,45.5587,-73.6054,America/Toronto
+CA,Waterloo,43.4668,-80.5164,America/Toronto
+CA,Whalley,49.1792,-122.8667,America/Vancouver
+CA,Whitby,43.8834,-78.9329,America/Toronto
+CA,Windsor,42.3001,-83.0165,America/Toronto
+CA,Winnipeg,49.8844,-97.147,America/Winnipeg
+CD,Bukavu,-2.4908,28.8428,Africa/Lubumbashi
+CD,Bunia,1.5594,30.2522,Africa/Lubumbashi
+CD,Goma,-1.6741,29.2284,Africa/Lubumbashi
+CD,Kananga,-5.8962,22.4166,Africa/Lubumbashi
+CD,Kikwit,-5.041,18.8162,Africa/Kinshasa
+CD,Kinshasa,-4.3276,15.3136,Africa/Kinshasa
+CD,Kisangani,0.5153,25.191,Africa/Lubumbashi
+CD,Kolwezi,-10.7148,25.4667,Africa/Lubumbashi
+CD,Likasi,-10.983,26.7384,Africa/Lubumbashi
+CD,Lubumbashi,-11.6609,27.4794,Africa/Lubumbashi
+CD,Masina,-4.3836,15.3914,Africa/Kinshasa
+CD,Matadi,-5.8386,13.4631,Africa/Kinshasa
+CD,Mbandaka,0.0486,18.2603,Africa/Kinshasa
+CD,Mbuji-Mayi,-6.136,23.5898,Africa/Lubumbashi
+CD,Tshikapa,-6.4162,20.7999,Africa/Lubumbashi
+CD,Uvira,-3.3953,29.1378,Africa/Lubumbashi
+CF,Bangui,4.3612,18.555,Africa/Bangui
+CF,Bimbo,4.2567,18.4158,Africa/Bangui
+CG,Brazzaville,-4.2661,15.2832,Africa/Brazzaville
+CG,Pointe-Noire,-4.7761,11.8635,Africa/Brazzaville
+CH,Zürich,47.3667,8.55,Europe/Zurich
+CI,Abidjan,5.3544,-4.0017,Africa/Abidjan
+CI,Abobo,5.4161,-4.0159,Africa/Abidjan
+CI,Bouaké,7.6939,-5.0303,Africa/Abidjan
+CI,Daloa,6.8773,-6.4502,Africa/Abidjan
+CI,Korhogo,9.458,-5.6296,Africa/Abidjan
+CI,Koumassi,5.2972,-3.9675,Africa/Abidjan
+CI,San-Pédro,4.7485,-6.6363,Africa/Abidjan
+CL,Antofagasta,-23.6509,-70.3975,America/Santiago
+CL,Maipú,-33.5142,-70.7651,America/Santiago
+CL,Puente Alto,-33.6117,-70.5758,America/Santiago
+CL,Santiago,-33.4569,-70.6483,America/Santiago
+CL,Viña del Mar,-33.0246,-71.5518,America/Santiago
+CM,Bafoussam,5.4778,10.4176,Africa/Douala
+CM,Bamenda,5.9597,10.146,Africa/Douala
+CM,Douala,4.0483,9.7043,Africa/Douala
+CM,Maroua,10.5909,14.3159,Africa/Douala
+CM,Yaoundé,3.8667,11.5167,Africa/Douala
+CN,Ankang,32.68,109.0172,Asia/Shanghai
+CN,Anqing,30.5136,117.0472,Asia/Shanghai
+CN,Anqiu,36.4342,119.1925,Asia/Shanghai
+CN,Anshan,41.1236,122.99,Asia/Shanghai
+CN,Anshun,26.25,105.9333,Asia/Shanghai
+CN,Anyang,36.096,114.3828,Asia/Shanghai
+CN,Aqsu,41.1842,80.2792,Asia/Urumqi
+CN,Baicheng,45.6175,122.833,Asia/Shanghai
+CN,Baise,23.8901,106.6268,Asia/Shanghai
+CN,Banan,29.3786,106.54,Asia/Shanghai
+CN,Bao'an,22.5521,113.8829,Asia/Shanghai
+CN,Baoding,38.8729,115.4625,Asia/Shanghai
+CN,Baoji,34.3678,107.237,Asia/Shanghai
+CN,Baoshan,31.4084,121.4896,Asia/Shanghai
+CN,Baotou,40.6516,109.8439,Asia/Shanghai
+CN,Basuo,19.1027,108.6656,Asia/Shanghai
+CN,Bayan Nur,40.7414,107.386,Asia/Shanghai
+CN,Bazhong,31.8694,106.7443,Asia/Shanghai
+CN,Beihai,21.4835,109.1155,Asia/Shanghai
+CN,Beijing,39.9075,116.3972,Asia/Shanghai
+CN,Bei’an,48.2667,126.6,Asia/Shanghai
+CN,Bengbu,32.9408,117.3608,Asia/Shanghai
+CN,Benxi,41.2886,123.765,Asia/Shanghai
+CN,Bijie,27.3019,105.2863,Asia/Shanghai
+CN,Binzhou,37.3667,118.0167,Asia/Shanghai
+CN,Bozhou,33.8772,115.7703,Asia/Shanghai
+CN,Cangzhou,38.3112,116.8533,Asia/Shanghai
+CN,Changchun,43.88,125.3228,Asia/Shanghai
+CN,Changde,29.0321,111.6984,Asia/Shanghai
+CN,Changning,31.2174,121.421,Asia/Shanghai
+CN,Changsha,28.1987,112.9709,Asia/Shanghai
+CN,Changshu,31.6461,120.7422,Asia/Shanghai
+CN,Changyi,36.8536,119.3908,Asia/Shanghai
+CN,Changzhi,36.1839,113.1053,Asia/Shanghai
+CN,Changzhou,31.7736,119.954,Asia/Shanghai
+CN,Chaoyang,41.5703,120.4586,Asia/Shanghai
+CN,Chaozhou,23.654,116.6226,Asia/Shanghai
+CN,Chengde,40.9519,117.9588,Asia/Shanghai
+CN,Chengdu,30.6667,104.0667,Asia/Shanghai
+CN,Chenzhou,25.8,113.0333,Asia/Shanghai
+CN,Chifeng,42.2683,118.9636,Asia/Shanghai
+CN,Chizhou,30.6613,117.4778,Asia/Shanghai
+CN,Chongming,31.6185,121.6962,Asia/Shanghai
+CN,Chongqing,29.5603,106.5577,Asia/Shanghai
+CN,Chongzuo,22.3816,107.3683,Asia/Shanghai
+CN,Chuxiong,25.0364,101.5456,Asia/Shanghai
+CN,Chuzhou,32.3219,118.2978,Asia/Shanghai
+CN,Chéngguān Qū,29.6384,91.0444,Asia/Shanghai
+CN,Cixi,30.1764,121.2457,Asia/Shanghai
+CN,Dachang,31.3087,121.4153,Asia/Shanghai
+CN,Dalian,38.9122,121.6022,Asia/Shanghai
+CN,Dandong,40.1292,124.3947,Asia/Shanghai
+CN,Daqing,46.5833,125.0,Asia/Shanghai
+CN,Datong,40.0936,113.2914,Asia/Shanghai
+CN,Daxing’anling,52.3338,124.7124,Asia/Shanghai
+CN,Daye,30.0833,114.95,Asia/Shanghai
+CN,Dazhou,31.2106,107.4631,Asia/Shanghai
+CN,Deyang,31.1302,104.382,Asia/Shanghai
+CN,Dezhou,37.4466,116.3671,Asia/Shanghai
+CN,Dingxi,35.5709,104.623,Asia/Shanghai
+CN,Dongguan,23.018,113.7487,Asia/Shanghai
+CN,Dongying,37.4627,118.4917,Asia/Shanghai
+CN,E’zhou,30.3961,114.8865,Asia/Shanghai
+CN,Fenghuang,27.9356,109.5996,Asia/Shanghai
+CN,Fengxiang,30.8584,121.4678,Asia/Shanghai
+CN,Foshan,23.0268,113.1315,Asia/Shanghai
+CN,Fushun,41.8867,123.9436,Asia/Shanghai
+CN,Fuxin,42.0156,121.6589,Asia/Shanghai
+CN,Fuyang,32.9,115.8167,Asia/Shanghai
+CN,Fuzhou,26.0614,119.3061,Asia/Shanghai
+CN,Ganzhou,25.8466,114.9326,Asia/Shanghai
+CN,Gaomi,36.3833,119.7528,Asia/Shanghai
+CN,Guangyuan,32.442,105.823,Asia/Shanghai
+CN,Guangzhou,23.1167,113.25,Asia/Shanghai
+CN,Guang’an,30.4741,106.637,Asia/Shanghai
+CN,Guankou,28.1586,113.6271,Asia/Shanghai
+CN,Guigang,23.116,109.5947,Asia/Shanghai
+CN,Guilin,25.2802,110.2964,Asia/Shanghai
+CN,Guiyang,26.5833,106.7167,Asia/Shanghai
+CN,Gujangbagh,37.1093,79.9343,Asia/Urumqi
+CN,Guli,28.8816,120.0331,Asia/Shanghai
+CN,Guyuan,36.0067,106.2808,Asia/Shanghai
+CN,Haikou,20.0342,110.3465,Asia/Shanghai
+CN,Handan,36.61,114.4876,Asia/Shanghai
+CN,Hangzhou,30.2936,120.1614,Asia/Shanghai
+CN,Hanzhong,33.0751,107.0221,Asia/Shanghai
+CN,Harbin,45.75,126.65,Asia/Shanghai
+CN,Hebi,35.7323,114.2862,Asia/Shanghai
+CN,Hechi,24.6928,108.0838,Asia/Shanghai
+CN,Hechuan,29.9923,106.2646,Asia/Shanghai
+CN,Hefei,31.8639,117.2808,Asia/Shanghai
+CN,Hegang,47.3473,130.2903,Asia/Shanghai
+CN,Hengshui,37.7391,115.6835,Asia/Shanghai
+CN,Hengyang,26.8895,112.6189,Asia/Shanghai
+CN,Heshan,28.5694,112.3473,Asia/Shanghai
+CN,Heyuan,23.7333,114.6833,Asia/Shanghai
+CN,Heze,35.2393,115.4736,Asia/Shanghai
+CN,Hezhou,24.4036,111.5667,Asia/Shanghai
+CN,Hohhot,40.8106,111.6522,Asia/Shanghai
+CN,Hongkou,31.25,121.4892,Asia/Shanghai
+CN,Huai'an,33.5886,119.0192,Asia/Shanghai
+CN,Huaibei,33.9744,116.7917,Asia/Shanghai
+CN,Huaihua,27.5634,110.004,Asia/Shanghai
+CN,Huainan,32.6264,116.9969,Asia/Shanghai
+CN,Huanggang,30.4514,114.8704,Asia/Shanghai
+CN,Huangpu,31.2378,121.4781,Asia/Shanghai
+CN,Huangshan,29.7114,118.3125,Asia/Shanghai
+CN,Huangshi,30.2471,115.0481,Asia/Shanghai
+CN,Huizhou,23.1115,114.4152,Asia/Shanghai
+CN,Huludao,40.7524,120.8355,Asia/Shanghai
+CN,Hulunbuir,49.2114,119.7558,Asia/Shanghai
+CN,Huocheng,44.053,80.8717,Asia/Urumqi
+CN,Huzhou,30.8703,120.0933,Asia/Shanghai
+CN,Jiading,31.3858,121.2446,Asia/Shanghai
+CN,Jiamusi,46.7971,130.3112,Asia/Shanghai
+CN,Jiangmen,22.5833,113.0833,Asia/Shanghai
+CN,Jiangyin,31.911,120.263,Asia/Shanghai
+CN,Jianshui,24.2774,101.224,Asia/Shanghai
+CN,Jiaojiang,28.6984,121.4733,Asia/Shanghai
+CN,Jiaozhou,36.2839,120.0033,Asia/Shanghai
+CN,Jiaozuo,35.2392,113.2391,Asia/Shanghai
+CN,Jiaxing,30.7522,120.75,Asia/Shanghai
+CN,Jieyang,23.5418,116.3658,Asia/Shanghai
+CN,Jilin,43.8465,126.5608,Asia/Shanghai
+CN,Jinan,36.6683,116.9972,Asia/Shanghai
+CN,Jincheng,35.5022,112.8328,Asia/Shanghai
+CN,Jingdezhen,29.2947,117.2079,Asia/Shanghai
+CN,Jingmen,31.0336,112.2047,Asia/Shanghai
+CN,Jingzhou,30.3503,112.1903,Asia/Shanghai
+CN,Jing’an,31.22,121.4158,Asia/Shanghai
+CN,Jinhua,29.1068,119.6442,Asia/Shanghai
+CN,Jining,35.405,116.5814,Asia/Shanghai
+CN,Jinjiang,24.8198,118.5742,Asia/Shanghai
+CN,Jinshan,30.8356,121.2937,Asia/Shanghai
+CN,Jinzhong,37.684,112.7547,Asia/Shanghai
+CN,Jinzhou,41.1078,121.1417,Asia/Shanghai
+CN,Jiujiang,29.7048,116.0021,Asia/Shanghai
+CN,Jiuquan,39.7432,98.5174,Asia/Shanghai
+CN,Jixi,45.2932,130.9622,Asia/Shanghai
+CN,Jizhou,37.5505,115.5687,Asia/Shanghai
+CN,Ji’an,27.1172,114.9793,Asia/Shanghai
+CN,Kaifeng,34.7986,114.3074,Asia/Shanghai
+CN,Kashgar,39.4672,75.9868,Asia/Urumqi
+CN,Korla,41.7606,86.1523,Asia/Urumqi
+CN,Kunming,25.0389,102.7183,Asia/Shanghai
+CN,Kunshan,31.3776,120.9543,Asia/Shanghai
+CN,Laibin,23.7474,109.2222,Asia/Shanghai
+CN,Laiwu,36.1928,117.6569,Asia/Shanghai
+CN,Laixi,36.8592,120.5269,Asia/Shanghai
+CN,Langfang,39.5208,116.7147,Asia/Shanghai
+CN,Lanzhou,36.057,103.8399,Asia/Shanghai
+CN,Leshan,29.5623,103.7639,Asia/Shanghai
+CN,Lhoka,29.243,91.7724,Asia/Shanghai
+CN,Lianshan,40.7643,120.8533,Asia/Shanghai
+CN,Lianyungang,34.5984,119.2156,Asia/Shanghai
+CN,Liaocheng,36.4506,116.0025,Asia/Shanghai
+CN,Liaoyang,41.2719,123.1731,Asia/Shanghai
+CN,Lincang,23.8797,100.0945,Asia/Shanghai
+CN,Linfen,36.0889,111.5189,Asia/Shanghai
+CN,Linyi,35.0631,118.3428,Asia/Shanghai
+CN,Lishui,28.4604,119.9103,Asia/Shanghai
+CN,Liupanshui,26.5944,104.8333,Asia/Shanghai
+CN,Liuzhou,24.324,109.407,Asia/Shanghai
+CN,Longshan,42.8854,125.1367,Asia/Shanghai
+CN,Longyan,25.0749,117.0178,Asia/Shanghai
+CN,Loudi,27.7344,111.9944,Asia/Shanghai
+CN,Luancheng,37.8845,114.6463,Asia/Shanghai
+CN,Luohe,33.5742,114.0326,Asia/Shanghai
+CN,Luohu District,22.5472,114.1315,Asia/Shanghai
+CN,Luoyang,34.6735,112.4368,Asia/Shanghai
+CN,Luzhou,28.8903,105.4257,Asia/Shanghai
+CN,Lu’an,31.7356,116.5169,Asia/Shanghai
+CN,Lüliang,37.5192,111.1444,Asia/Shanghai
+CN,Maoming,21.6663,110.9136,Asia/Shanghai
+CN,Ma’anshan,31.6858,118.5101,Asia/Shanghai
+CN,Meishan,30.0439,103.837,Asia/Shanghai
+CN,Meizhou,24.2886,116.1177,Asia/Shanghai
+CN,Mengzi,23.3678,103.3821,Asia/Shanghai
+CN,Mianyang,31.4678,104.6817,Asia/Shanghai
+CN,"Mianzhu, Deyang, Sichuan",31.3379,104.2206,Asia/Shanghai
+CN,Minhang,31.1088,121.3747,Asia/Shanghai
+CN,Mudanjiang,44.548,129.6259,Asia/Shanghai
+CN,Nanchang,28.684,115.8531,Asia/Shanghai
+CN,Nanchong,30.7951,106.0847,Asia/Shanghai
+CN,Nanjing,32.0617,118.7778,Asia/Shanghai
+CN,Nanning,22.8167,108.3167,Asia/Shanghai
+CN,Nanping,26.645,118.1736,Asia/Shanghai
+CN,Nanqiao,30.9161,121.4494,Asia/Shanghai
+CN,Nantong,32.0303,120.8747,Asia/Shanghai
+CN,Nanyang,33.0052,112.5466,Asia/Shanghai
+CN,Neijiang,29.5835,105.0622,Asia/Shanghai
+CN,Ningbo,29.8782,121.5494,Asia/Shanghai
+CN,Ningde,26.6617,119.5228,Asia/Shanghai
+CN,Ordos,39.6086,109.7816,Asia/Shanghai
+CN,Panjin,41.121,122.0739,Asia/Shanghai
+CN,Panshan,41.1881,122.0494,Asia/Shanghai
+CN,Panzhihua,26.5851,101.7128,Asia/Shanghai
+CN,Pengze,29.8988,116.5457,Asia/Shanghai
+CN,Pingdingshan,33.7309,113.3155,Asia/Shanghai
+CN,Pingdu,36.7844,119.9464,Asia/Shanghai
+CN,Pingliang,35.5392,106.6861,Asia/Shanghai
+CN,Pingxiang,27.6167,113.8535,Asia/Shanghai
+CN,Pizhou,34.3114,117.9503,Asia/Shanghai
+CN,Pudong,31.24,121.5009,Asia/Shanghai
+CN,Puning,23.3107,116.1687,Asia/Shanghai
+CN,Putian,25.4394,119.0103,Asia/Shanghai
+CN,Putuo,31.251,121.3897,Asia/Shanghai
+CN,Puxi,31.2441,121.4659,Asia/Shanghai
+CN,Puyang,29.4568,119.8887,Asia/Shanghai
+CN,Qingdao,36.0649,120.3804,Asia/Shanghai
+CN,Qingpu,31.1539,121.1141,Asia/Shanghai
+CN,Qingyang,35.7098,107.6445,Asia/Shanghai
+CN,Qingyuan,23.7,113.0333,Asia/Shanghai
+CN,Qinhuangdao,39.941,119.5894,Asia/Shanghai
+CN,Qinzhou,21.9825,108.6506,Asia/Shanghai
+CN,Qionghai,19.2425,110.4642,Asia/Shanghai
+CN,Qiqihar,47.3392,123.9615,Asia/Shanghai
+CN,Qitaihe,45.768,130.9953,Asia/Shanghai
+CN,Quanzhou,24.9139,118.5858,Asia/Shanghai
+CN,Qujing,25.4833,103.7833,Asia/Shanghai
+CN,Quzhou,28.9594,118.8686,Asia/Shanghai
+CN,Rizhao,35.4141,119.5291,Asia/Shanghai
+CN,Rui’an,27.7761,120.6586,Asia/Shanghai
+CN,Sanhe,39.9805,117.0689,Asia/Shanghai
+CN,Sanmenxia,34.7808,111.1929,Asia/Shanghai
+CN,Sanming,26.2486,117.6186,Asia/Shanghai
+CN,Sanya,18.2543,109.5095,Asia/Shanghai
+CN,Shanghai,31.2222,121.4581,Asia/Shanghai
+CN,Shangluo,33.8667,109.9306,Asia/Shanghai
+CN,Shangqiu,34.4143,115.6561,Asia/Shanghai
+CN,Shangrao,28.4518,117.9429,Asia/Shanghai
+CN,Shangyu,30.0156,120.8711,Asia/Shanghai
+CN,Shantou,23.3549,116.6788,Asia/Shanghai
+CN,Shanwei,22.782,115.3475,Asia/Shanghai
+CN,Shaoguan,24.8,113.5833,Asia/Shanghai
+CN,Shaoxing,30.0024,120.5786,Asia/Shanghai
+CN,Shaoyang,27.2382,111.4621,Asia/Shanghai
+CN,Shenyang,41.7922,123.4328,Asia/Shanghai
+CN,Shenzhen,22.5455,114.0683,Asia/Shanghai
+CN,Shihezi,44.3023,86.0369,Asia/Urumqi
+CN,Shijiazhuang,38.0414,114.4786,Asia/Shanghai
+CN,Shiqi,22.5168,113.3852,Asia/Shanghai
+CN,Shiyan,32.6475,110.7781,Asia/Shanghai
+CN,Shizuishan,38.9808,106.3892,Asia/Shanghai
+CN,Shouguang,36.88,118.7375,Asia/Shanghai
+CN,Shuangyashan,46.6769,131.1327,Asia/Shanghai
+CN,Shuozhou,39.3158,112.4225,Asia/Shanghai
+CN,Siping,43.1614,124.3778,Asia/Shanghai
+CN,Songjiang,31.0344,121.2233,Asia/Shanghai
+CN,Suining,30.508,105.5733,Asia/Shanghai
+CN,Suizhou,31.7111,113.3631,Asia/Shanghai
+CN,Suqian,33.9492,118.2958,Asia/Shanghai
+CN,Suzhou,31.3041,120.5954,Asia/Shanghai
+CN,Taicang,31.4478,121.0939,Asia/Shanghai
+CN,Taiyuan,37.8694,112.5603,Asia/Shanghai
+CN,Taizhou,32.4907,119.9081,Asia/Shanghai
+CN,Tai’an,36.1853,117.12,Asia/Shanghai
+CN,Tanggu,39.0211,117.6469,Asia/Shanghai
+CN,Tangshan,39.6438,118.1832,Asia/Shanghai
+CN,Tantou,22.7512,113.835,Asia/Shanghai
+CN,Tanzhou,22.255,113.4669,Asia/Shanghai
+CN,Tianjin,39.1422,117.1767,Asia/Shanghai
+CN,Tianshui,34.5795,105.7424,Asia/Shanghai
+CN,Tieling,42.2931,123.8414,Asia/Shanghai
+CN,Tongchuan,34.8988,108.9506,Asia/Shanghai
+CN,Tonghua,41.7197,125.9264,Asia/Shanghai
+CN,Tongling,30.95,117.7833,Asia/Shanghai
+CN,Tongshan,34.1805,117.1571,Asia/Shanghai
+CN,Ulanqab,40.993,113.133,Asia/Shanghai
+CN,Wafangdian,39.6183,122.0081,Asia/Shanghai
+CN,Wanning,18.7993,110.3841,Asia/Shanghai
+CN,Wanxian,30.816,108.3741,Asia/Shanghai
+CN,Wanzhou,30.7645,108.3959,Asia/Shanghai
+CN,Weifang,36.71,119.1019,Asia/Shanghai
+CN,Weihai,37.5091,122.1136,Asia/Shanghai
+CN,Weinan,34.5035,109.5089,Asia/Shanghai
+CN,Wenchang,19.5516,110.8028,Asia/Shanghai
+CN,Wenshan City,23.3631,104.2505,Asia/Shanghai
+CN,Wenzhou,27.9994,120.6668,Asia/Shanghai
+CN,Wuhan,30.5833,114.2667,Asia/Shanghai
+CN,Wuhu,31.3526,118.4295,Asia/Shanghai
+CN,Wuwei,37.9267,102.632,Asia/Shanghai
+CN,Wuxi,31.5689,120.2886,Asia/Shanghai
+CN,Wuzhong,37.9867,106.201,Asia/Shanghai
+CN,Wuzhou,23.4805,111.2885,Asia/Shanghai
+CN,Xiamen,24.4798,118.0819,Asia/Shanghai
+CN,Xiangtan,27.85,112.9,Asia/Shanghai
+CN,Xiangyang,32.0422,112.1448,Asia/Shanghai
+CN,Xianning,29.8435,114.322,Asia/Shanghai
+CN,Xianyang,34.3378,108.7026,Asia/Shanghai
+CN,Xiaogan,30.9269,113.9222,Asia/Shanghai
+CN,Xichang,27.8964,102.2634,Asia/Shanghai
+CN,Xilinhot,43.9389,116.0702,Asia/Shanghai
+CN,Xingtai,37.0622,114.4927,Asia/Shanghai
+CN,Xingyi,25.0962,104.9064,Asia/Shanghai
+CN,Xining,36.6255,101.7574,Asia/Shanghai
+CN,Xinxiang,35.1903,113.8015,Asia/Shanghai
+CN,Xinyang,32.1228,114.0656,Asia/Shanghai
+CN,Xinyi,34.3842,118.3462,Asia/Shanghai
+CN,Xinyu,27.8043,114.9334,Asia/Shanghai
+CN,Xinzhou,38.4092,112.7333,Asia/Shanghai
+CN,Xi’an,34.2583,108.9286,Asia/Shanghai
+CN,Xuancheng,30.9525,118.7553,Asia/Shanghai
+CN,Xuanhua,40.6121,115.0646,Asia/Shanghai
+CN,Xuchang,34.0319,113.863,Asia/Shanghai
+CN,Xuhui,31.1959,121.4471,Asia/Shanghai
+CN,Xuzhou,34.2044,117.2839,Asia/Shanghai
+CN,Ya'an,29.9852,102.999,Asia/Shanghai
+CN,Yancheng,33.3575,120.1573,Asia/Shanghai
+CN,Yangjiang,21.8556,111.9627,Asia/Shanghai
+CN,Yangpu,31.2619,121.519,Asia/Shanghai
+CN,Yangquan,37.8575,113.5633,Asia/Shanghai
+CN,Yangshuo,24.7808,110.4897,Asia/Shanghai
+CN,Yangzhou,32.3972,119.4358,Asia/Shanghai
+CN,Yanji,42.8882,129.5024,Asia/Shanghai
+CN,Yantai,37.4765,121.4408,Asia/Shanghai
+CN,Yan’an,36.5989,109.4917,Asia/Shanghai
+CN,Yibin,28.7593,104.6399,Asia/Shanghai
+CN,Yichang,30.7144,111.2847,Asia/Shanghai
+CN,Yichun,27.8333,114.4,Asia/Shanghai
+CN,Yinchuan,38.4681,106.2731,Asia/Shanghai
+CN,Yingkou,40.6647,122.2318,Asia/Shanghai
+CN,Yiwu,29.3151,120.0768,Asia/Shanghai
+CN,Yixing,31.3606,119.8202,Asia/Shanghai
+CN,Yongji,34.8661,110.4403,Asia/Shanghai
+CN,Yongzhou,26.4239,111.6131,Asia/Shanghai
+CN,Yueyang,29.3745,113.0948,Asia/Shanghai
+CN,Yulin,22.6305,110.1469,Asia/Shanghai
+CN,Yuncheng,35.0231,110.9928,Asia/Shanghai
+CN,Yunfu,22.9279,112.0381,Asia/Shanghai
+CN,Yunlong,34.2528,117.2517,Asia/Shanghai
+CN,Zaozhuang,34.8647,117.5542,Asia/Shanghai
+CN,Zhabei,31.2586,121.4597,Asia/Shanghai
+CN,Zhangjiagang,31.865,120.5389,Asia/Shanghai
+CN,Zhangjiajie,29.1294,110.4783,Asia/Shanghai
+CN,Zhangjiakou,40.7834,114.8714,Asia/Shanghai
+CN,Zhangye,38.9342,100.4517,Asia/Shanghai
+CN,Zhangzhou,24.5133,117.6556,Asia/Shanghai
+CN,Zhanjiang,21.2339,110.3875,Asia/Shanghai
+CN,Zhaoqing,23.0489,112.4609,Asia/Shanghai
+CN,Zhaotong,27.3167,103.7167,Asia/Shanghai
+CN,Zhengzhou,34.7578,113.6486,Asia/Shanghai
+CN,Zhenjiang,32.2109,119.4551,Asia/Shanghai
+CN,Zhongshan,22.5231,113.3791,Asia/Shanghai
+CN,Zhongwei,37.5113,105.1907,Asia/Shanghai
+CN,Zhoukou,33.6333,114.6333,Asia/Shanghai
+CN,Zhoushan,29.9887,122.2049,Asia/Shanghai
+CN,Zhu Cheng City,35.995,119.4026,Asia/Shanghai
+CN,Zhucheng,35.9947,119.3975,Asia/Shanghai
+CN,Zhuhai,22.2769,113.5678,Asia/Shanghai
+CN,Zhumadian,32.9838,114.0259,Asia/Shanghai
+CN,Zhuzhou,27.8333,113.15,Asia/Shanghai
+CN,Zibo,36.7906,118.0633,Asia/Shanghai
+CN,Zigong,29.3416,104.7769,Asia/Shanghai
+CN,Ziyang,30.1211,104.6481,Asia/Shanghai
+CN,Zunyi,27.6867,106.9072,Asia/Shanghai
+CN,Ürümqi,43.801,87.6005,Asia/Urumqi
+CO,Armenia,4.5366,-75.6726,America/Bogota
+CO,Barranquilla,10.9685,-74.7813,America/Bogota
+CO,Bello,6.3373,-75.558,America/Bogota
+CO,Bogotá,4.6097,-74.0817,America/Bogota
+CO,Bucaramanga,7.125,-73.1189,America/Bogota
+CO,Buenaventura,3.5833,-77.0,America/Bogota
+CO,Cali,3.4305,-76.5199,America/Bogota
+CO,Cartagena,10.3982,-75.4933,America/Bogota
+CO,Cúcuta,7.9074,-72.5049,America/Bogota
+CO,Ibagué,4.4357,-75.2029,America/Bogota
+CO,Kennedy,4.6165,-74.146,America/Bogota
+CO,Manizales,5.0668,-75.5068,America/Bogota
+CO,Medellín,6.245,-75.5715,America/Bogota
+CO,Montería,8.7508,-75.8782,America/Bogota
+CO,Neiva,2.93,-75.2797,America/Bogota
+CO,Palmira,3.5394,-76.3036,America/Bogota
+CO,Pasto,1.2146,-77.2785,America/Bogota
+CO,Pereira,4.8143,-75.6949,America/Bogota
+CO,Popayán,2.4382,-76.6132,America/Bogota
+CO,Santa Marta,11.2386,-74.1943,America/Bogota
+CO,Soacha,4.5794,-74.2168,America/Bogota
+CO,Soledad,10.9184,-74.7646,America/Bogota
+CO,Valledupar,10.4654,-73.2531,America/Bogota
+CO,Villavicencio,4.1324,-73.6256,America/Bogota
+CR,San José,9.9339,-84.0849,America/Costa_Rica
+CU,Camagüey,21.3808,-77.9169,America/Havana
+CU,Havana,23.133,-82.383,America/Havana
+CU,Holguín,20.8872,-76.2631,America/Havana
+CU,Santiago de Cuba,20.0229,-75.8217,America/Havana
+CZ,Brno,49.1952,16.608,Europe/Prague
+CZ,Prague,50.088,14.4208,Europe/Prague
+DE,Augsburg,48.3715,10.8985,Europe/Berlin
+DE,Berlin,52.5244,13.4105,Europe/Berlin
+DE,Bielefeld,52.0333,8.5333,Europe/Berlin
+DE,Bochum,51.4817,7.2165,Europe/Berlin
+DE,Bonn,50.7344,7.0955,Europe/Berlin
+DE,Bremen,53.0758,8.8072,Europe/Berlin
+DE,Dortmund,51.5149,7.466,Europe/Berlin
+DE,Dresden,51.0509,13.7383,Europe/Berlin
+DE,Duisburg,51.4325,6.7652,Europe/Berlin
+DE,Düsseldorf,51.2232,6.7793,Europe/Berlin
+DE,Essen,51.4566,7.0123,Europe/Berlin
+DE,Frankfurt am Main,50.1155,8.6842,Europe/Berlin
+DE,Hamburg,53.5507,9.993,Europe/Berlin
+DE,Hamburg-Mitte,53.55,10.0167,Europe/Berlin
+DE,Hamburg-Nord,53.5894,9.984,Europe/Berlin
+DE,Hannover,52.3705,9.7332,Europe/Berlin
+DE,Köln,50.9333,6.95,Europe/Berlin
+DE,Leipzig,51.3396,12.3713,Europe/Berlin
+DE,Mannheim,49.4891,8.4669,Europe/Berlin
+DE,Munich,48.1374,11.5755,Europe/Berlin
+DE,Münster,51.9624,7.6257,Europe/Berlin
+DE,Nuremberg,49.4542,11.0775,Europe/Berlin
+DE,Stuttgart,48.7823,9.177,Europe/Berlin
+DE,Wandsbek,53.5833,10.0831,Europe/Berlin
+DE,Wuppertal,51.2563,7.1482,Europe/Berlin
+DJ,Balbala,11.5619,43.1067,Africa/Djibouti
+DJ,Djibouti,11.589,43.145,Africa/Djibouti
+DK,Copenhagen,55.6759,12.5655,Europe/Copenhagen
+DO,Santiago de los Caballeros,19.4504,-70.6908,America/Santo_Domingo
+DO,Santo Domingo,18.4719,-69.8923,America/Santo_Domingo
+DO,Santo Domingo Este,18.4851,-69.8476,America/Santo_Domingo
+DO,Santo Domingo Oeste,18.5,-70.0,America/Santo_Domingo
+DZ,Algiers,36.7323,3.0875,Africa/Algiers
+DZ,Annaba,36.9,7.7667,Africa/Algiers
+DZ,Blida,36.47,2.8277,Africa/Algiers
+DZ,Constantine,36.365,6.6147,Africa/Algiers
+DZ,Oran,35.6991,-0.6359,Africa/Algiers
+EC,Ambato,-1.2491,-78.6167,America/Guayaquil
+EC,Cuenca,-2.8953,-78.9963,America/Guayaquil
+EC,Eloy Alfaro,-2.1692,-79.8399,America/Guayaquil
+EC,Guayaquil,-2.1962,-79.8862,America/Guayaquil
+EC,Portoviejo,-1.0576,-80.4514,America/Guayaquil
+EC,Quito,-0.2298,-78.525,America/Guayaquil
+EC,Santo Domingo de los Colorados,-0.2537,-79.1763,America/Guayaquil
+EE,Tallinn,59.437,24.7535,Europe/Tallinn
+EG,6th of October City,29.8167,31.05,Africa/Cairo
+EG,Al Fayyum,29.31,30.8418,Africa/Cairo
+EG,Al Khuşūş,30.1529,31.315,Africa/Cairo
+EG,Al Mansurah,31.0364,31.3807,Africa/Cairo
+EG,Al Maḩallah al Kubrá,30.9706,31.1669,Africa/Cairo
+EG,Al Qāhirah al Jadīdah,30.0421,31.4445,Africa/Cairo
+EG,Alexandria,31.2018,29.9158,Africa/Cairo
+EG,Assiut,27.181,31.1837,Africa/Cairo
+EG,Aswān,24.0908,32.8994,Africa/Cairo
+EG,Cairo,30.0626,31.2497,Africa/Cairo
+EG,Damanhur,31.0341,30.4682,Africa/Cairo
+EG,Damietta,31.4165,31.8133,Africa/Cairo
+EG,Esna,25.2934,32.554,Africa/Cairo
+EG,Giza,30.0094,31.2086,Africa/Cairo
+EG,Ismailia,30.6043,32.2722,Africa/Cairo
+EG,Kom Ombo,24.4767,32.9463,Africa/Cairo
+EG,Luxor,25.6989,32.6421,Africa/Cairo
+EG,Madīnat an Naşr,30.0667,31.3,Africa/Cairo
+EG,New Cairo,30.03,31.47,Africa/Cairo
+EG,Port Said,31.2653,32.3019,Africa/Cairo
+EG,Rosetta,31.3995,30.4172,Africa/Cairo
+EG,Shubrā al Khaymah,30.1251,31.2505,Africa/Cairo
+EG,Suez,29.9737,32.5263,Africa/Cairo
+EG,Tanta,30.7885,31.0019,Africa/Cairo
+EG,Zagazig,30.5877,31.502,Africa/Cairo
+EG,Ḩadā’iq al Qubbah,30.0884,31.2835,Africa/Cairo
+ER,Asmara,15.3381,38.9318,Africa/Asmara
+ES,Alicante,38.3452,-0.4815,Europe/Madrid
+ES,Barcelona,41.3888,2.159,Europe/Madrid
+ES,Bilbao,43.2627,-2.9253,Europe/Madrid
+ES,Córdoba,37.8916,-4.7728,Europe/Madrid
+ES,Las Palmas de Gran Canaria,28.1018,-15.4157,Atlantic/Canary
+ES,Madrid,40.4165,-3.7026,Europe/Madrid
+ES,Murcia,37.987,-1.13,Europe/Madrid
+ES,Málaga,36.7202,-4.4203,Europe/Madrid
+ES,Palma,39.5694,2.6502,Europe/Madrid
+ES,Sevilla,37.3828,-5.9732,Europe/Madrid
+ES,Valencia,39.4739,-0.3797,Europe/Madrid
+ES,Valladolid,41.6554,-4.7235,Europe/Madrid
+ES,Zaragoza,41.6561,-0.8773,Europe/Madrid
+ET,Addis Ababa,9.025,38.7469,Africa/Addis_Ababa
+ET,Awasa,7.0621,38.4763,Africa/Addis_Ababa
+ET,Bahir Dar,11.5936,37.3908,Africa/Addis_Ababa
+ET,Dire Dawa,9.5931,41.8661,Africa/Addis_Ababa
+ET,Gonder,12.6,37.4667,Africa/Addis_Ababa
+ET,Jijiga,9.35,42.8,Africa/Addis_Ababa
+ET,Mek'ele,13.4967,39.4753,Africa/Addis_Ababa
+ET,Nazrēt,8.55,39.2667,Africa/Addis_Ababa
+ET,Warder,6.9744,45.3408,Africa/Addis_Ababa
+FI,Espoo,60.2052,24.6522,Europe/Helsinki
+FI,Helsinki,60.1695,24.9354,Europe/Helsinki
+FR,Lyon,45.7491,4.8479,Europe/Paris
+FR,Marne La Vallée,48.8358,2.6424,Europe/Paris
+FR,Marseille,43.297,5.3811,Europe/Paris
+FR,Nantes,47.2172,-1.5534,Europe/Paris
+FR,Nice,43.7031,7.2661,Europe/Paris
+FR,Paris,48.8534,2.3488,Europe/Paris
+FR,Toulouse,43.6043,1.4437,Europe/Paris
+GA,Libreville,0.3924,9.4536,Africa/Libreville
+GB,Belfast,54.5968,-5.9254,Europe/London
+GB,Birkenhead,53.3934,-3.0148,Europe/London
+GB,Birmingham,52.4814,-1.8998,Europe/London
+GB,Bradford,53.7939,-1.7521,Europe/London
+GB,Brent,51.5531,-0.3023,Europe/London
+GB,Bristol,51.4552,-2.5966,Europe/London
+GB,Cardiff,51.48,-3.18,Europe/London
+GB,Coventry,52.4066,-1.5122,Europe/London
+GB,Edinburgh,55.9521,-3.1965,Europe/London
+GB,Glasgow,55.8651,-4.2576,Europe/London
+GB,Islington,51.5362,-0.103,Europe/London
+GB,Kingston upon Hull,53.7446,-0.3352,Europe/London
+GB,Leeds,53.7965,-1.5478,Europe/London
+GB,Leicester,52.6386,-1.1317,Europe/London
+GB,Liverpool,53.4106,-2.9779,Europe/London
+GB,London,51.5085,-0.1257,Europe/London
+GB,Manchester,53.4809,-2.2374,Europe/London
+GB,Newcastle upon Tyne,54.9733,-1.614,Europe/London
+GB,Nottingham,52.9536,-1.1505,Europe/London
+GB,Preston,53.7628,-2.7045,Europe/London
+GB,Reading,51.4562,-0.9711,Europe/London
+GB,Sheffield,53.383,-1.4659,Europe/London
+GB,Swansea,51.6208,-3.9432,Europe/London
+GE,Tbilisi,41.6914,44.8341,Asia/Tbilisi
+GH,Accra,5.556,-0.1969,Africa/Accra
+GH,Kumasi,6.6885,-1.6244,Africa/Accra
+GH,Takoradi,4.8982,-1.7603,Africa/Accra
+GH,Tamale,9.4008,-0.8393,Africa/Accra
+GM,Serekunda,13.4383,-16.6781,Africa/Banjul
+GN,Camayenne,9.535,-13.6878,Africa/Conakry
+GN,Conakry,9.538,-13.6773,Africa/Conakry
+GR,Athens,37.9838,23.7278,Europe/Athens
+GR,Thessaloníki,40.6407,22.9349,Europe/Athens
+GT,Guatemala City,14.6407,-90.5133,America/Guatemala
+GT,Mixco,14.6308,-90.6071,America/Guatemala
+GT,Villa Nueva,14.5251,-90.5854,America/Guatemala
+GW,Bissau,11.8636,-15.5977,Africa/Bissau
+HK,Hong Kong,22.2783,114.1747,Asia/Hong_Kong
+HK,Hong Kong Island,22.263,114.1842,Asia/Hong_Kong
+HK,Kowloon,22.3167,114.1833,Asia/Hong_Kong
+HK,Kowloon City,22.3305,114.1922,Asia/Hong_Kong
+HK,Kwai Chung,22.3683,114.1388,Asia/Hong_Kong
+HK,New Territories,22.4244,114.111,Asia/Hong_Kong
+HK,Sha Tin,22.3833,114.1833,Asia/Hong_Kong
+HK,Sham Shui Po,22.3302,114.1595,Asia/Hong_Kong
+HK,Tseung Kwan O,22.3279,114.2499,Asia/Hong_Kong
+HK,Tsuen Wan,22.3714,114.1133,Asia/Hong_Kong
+HK,Tuen Mun,22.3917,113.9716,Asia/Hong_Kong
+HK,Victoria,22.2875,114.1442,Asia/Hong_Kong
+HK,Wong Tai Sin,22.35,114.1833,Asia/Hong_Kong
+HN,San Pedro Sula,15.5059,-88.0259,America/Tegucigalpa
+HN,Tegucigalpa,14.0818,-87.2068,America/Tegucigalpa
+HR,Zagreb,45.8144,15.978,Europe/Zagreb
+HT,Carrefour,18.5333,-72.4,America/Port-au-Prince
+HT,Delmas,18.5448,-72.3004,America/Port-au-Prince
+HT,Port-au-Prince,18.5435,-72.3388,America/Port-au-Prince
+HT,Port-de-Paix,19.9398,-72.8304,America/Port-au-Prince
+HT,Pétionville,18.5125,-72.2853,America/Port-au-Prince
+HU,Buda,47.5,19.0333,Europe/Budapest
+HU,Budapest,47.4984,19.0404,Europe/Budapest
+HU,Pest,47.5,19.0833,Europe/Budapest
+ID,Ambon,-3.6958,128.1833,Asia/Jayapura
+ID,Balikpapan,-1.2675,116.8289,Asia/Makassar
+ID,Bandar Lampung,-5.4292,105.2611,Asia/Jakarta
+ID,Bandung,-6.9222,107.6069,Asia/Jakarta
+ID,Banjarmasin,-3.3199,114.5907,Asia/Makassar
+ID,Batam,1.1494,104.0249,Asia/Jakarta
+ID,Bekasi,-6.2349,106.9896,Asia/Jakarta
+ID,Bengkulu,-3.8004,102.2655,Asia/Jakarta
+ID,Bogor,-6.5944,106.7892,Asia/Jakarta
+ID,Cibinong,-6.4817,106.8542,Asia/Jakarta
+ID,Cilegon,-6.0144,106.0542,Asia/Jakarta
+ID,Cimahi,-6.8722,107.5425,Asia/Jakarta
+ID,Cirebon,-6.7063,108.557,Asia/Jakarta
+ID,Denpasar,-8.65,115.2167,Asia/Makassar
+ID,Depok,-6.4,106.8186,Asia/Jakarta
+ID,Dumai,1.6671,101.4432,Asia/Jakarta
+ID,Jakarta,-6.2146,106.8451,Asia/Jakarta
+ID,Jambi City,-1.6,103.6167,Asia/Jakarta
+ID,Jayapura,-2.5337,140.7181,Asia/Jayapura
+ID,Jepara,-6.5924,110.671,Asia/Jakarta
+ID,Karawang,-6.3053,107.3197,Asia/Jakarta
+ID,Kediri,-7.8167,112.0167,Asia/Jakarta
+ID,Kendari,-3.9778,122.5151,Asia/Makassar
+ID,Kupang,-10.1708,123.6069,Asia/Makassar
+ID,Makassar,-5.1486,119.4319,Asia/Makassar
+ID,Malang,-7.9797,112.6304,Asia/Jakarta
+ID,Manado,1.4822,124.8489,Asia/Makassar
+ID,Mataram,-8.5833,116.1167,Asia/Makassar
+ID,Medan,3.5833,98.6667,Asia/Jakarta
+ID,Padang,-0.9492,100.3543,Asia/Jakarta
+ID,Palangkaraya,-2.2083,113.9167,Asia/Pontianak
+ID,Palembang,-2.9167,104.7458,Asia/Jakarta
+ID,Palu,-0.9083,119.8708,Asia/Makassar
+ID,Pekalongan,-6.8886,109.6753,Asia/Jakarta
+ID,Pekanbaru,0.5167,101.4417,Asia/Jakarta
+ID,Percut,3.6253,98.864,Asia/Jakarta
+ID,Pontianak,-0.0319,109.325,Asia/Pontianak
+ID,Samarinda,-0.4917,117.1458,Asia/Makassar
+ID,Semarang,-6.9931,110.4208,Asia/Jakarta
+ID,Serang,-6.1153,106.1542,Asia/Jakarta
+ID,Situbondo,-7.7062,114.0098,Asia/Jakarta
+ID,South Tangerang,-6.2886,106.7179,Asia/Jakarta
+ID,Sukabumi,-6.9181,106.9267,Asia/Jakarta
+ID,Surabaya,-7.2492,112.7508,Asia/Jakarta
+ID,Surakarta,-7.5561,110.8317,Asia/Jakarta
+ID,Tangerang,-6.1781,106.63,Asia/Jakarta
+ID,Tasikmalaya,-7.3274,108.2207,Asia/Jakarta
+ID,Yogyakarta,-7.8014,110.3647,Asia/Jakarta
+IE,Dublin,53.3331,-6.2489,Europe/Dublin
+IE,South Dublin,53.2903,-6.3415,Europe/Dublin
+IL,Jerusalem,31.769,35.2163,Asia/Jerusalem
+IL,Tel Aviv,32.0809,34.7806,Asia/Jerusalem
+IL,West Jerusalem,31.782,35.2196,Asia/Jerusalem
+IN,Agartala,23.8361,91.2794,Asia/Kolkata
+IN,Agra,27.1833,78.0167,Asia/Kolkata
+IN,Ahilyanagar,19.0946,74.7384,Asia/Kolkata
+IN,Ahmedabad,23.0258,72.5873,Asia/Kolkata
+IN,Ajmer,26.4521,74.6387,Asia/Kolkata
+IN,Akola,20.7096,76.9981,Asia/Kolkata
+IN,Alwar,27.5625,76.625,Asia/Kolkata
+IN,Alīgarh,27.8815,78.0746,Asia/Kolkata
+IN,Ambattur,13.0982,80.1615,Asia/Kolkata
+IN,Amravati,20.9333,77.75,Asia/Kolkata
+IN,Amritsar,31.6223,74.8753,Asia/Kolkata
+IN,Aurangabad,19.8776,75.3423,Asia/Kolkata
+IN,Avadi,13.1147,80.1098,Asia/Kolkata
+IN,Ballari,15.142,76.924,Asia/Kolkata
+IN,Barddhamān,23.2557,87.8569,Asia/Kolkata
+IN,Bareilly,28.3668,79.4317,Asia/Kolkata
+IN,Belagavi,15.8521,74.5045,Asia/Kolkata
+IN,Bengaluru,12.9719,77.5937,Asia/Kolkata
+IN,Bhavnagar,21.7629,72.1533,Asia/Kolkata
+IN,Bhayandar,19.3016,72.8511,Asia/Kolkata
+IN,Bhilai,21.2092,81.4285,Asia/Kolkata
+IN,Bhilwara,25.3471,74.6408,Asia/Kolkata
+IN,Bhiwandi,19.3002,73.0588,Asia/Kolkata
+IN,Bhopal,23.2547,77.4029,Asia/Kolkata
+IN,Bhubaneswar,20.2724,85.8338,Asia/Kolkata
+IN,Bhāgalpur,25.2445,86.9718,Asia/Kolkata
+IN,Bhātpāra,22.8664,88.4011,Asia/Kolkata
+IN,Bikaner,28.0176,73.3149,Asia/Kolkata
+IN,Bilimora,20.7696,72.9613,Asia/Kolkata
+IN,Bilāspur,22.08,82.1554,Asia/Kolkata
+IN,Bokāro,23.6693,86.1516,Asia/Kolkata
+IN,Borivli,19.235,72.8598,Asia/Kolkata
+IN,Brahmapur,19.3115,84.7929,Asia/Kolkata
+IN,Chandigarh,30.7363,76.7884,Asia/Kolkata
+IN,Chennai,13.0878,80.2785,Asia/Kolkata
+IN,Chānda,19.9508,79.2952,Asia/Kolkata
+IN,Coimbatore,11.0055,76.9661,Asia/Kolkata
+IN,Cuttack,20.465,85.8793,Asia/Kolkata
+IN,Davangere,14.4669,75.9269,Asia/Kolkata
+IN,Dehradun,30.3244,78.0339,Asia/Kolkata
+IN,Delhi,28.6519,77.2315,Asia/Kolkata
+IN,Dhanbad,23.7976,86.4299,Asia/Kolkata
+IN,Dhule,20.9013,74.7774,Asia/Kolkata
+IN,Dhārāvi,19.05,72.8667,Asia/Kolkata
+IN,Dombivali,19.2167,73.0833,Asia/Kolkata
+IN,Durgapur,23.5158,87.308,Asia/Kolkata
+IN,Erode,11.3428,77.7274,Asia/Kolkata
+IN,Faridabad,28.4112,77.3132,Asia/Kolkata
+IN,Fīrozābād,27.1509,78.3978,Asia/Kolkata
+IN,Gaya,24.7969,85.0038,Asia/Kolkata
+IN,Ghāziābād,28.6654,77.4391,Asia/Kolkata
+IN,Gorakhpur,29.4477,75.6721,Asia/Kolkata
+IN,Gundupālaiyam,11.941,79.8029,Asia/Kolkata
+IN,Guntur,16.2997,80.4573,Asia/Kolkata
+IN,Gurugram,28.4601,77.0263,Asia/Kolkata
+IN,Guwahati,26.1844,91.7458,Asia/Kolkata
+IN,Gwalior,26.2298,78.1734,Asia/Kolkata
+IN,Hisar,29.1539,75.7229,Asia/Kolkata
+IN,Howrah,22.5769,88.3186,Asia/Kolkata
+IN,Hubballi,15.3478,75.1338,Asia/Kolkata
+IN,Hyderabad,17.384,78.4564,Asia/Kolkata
+IN,Indore,22.7179,75.8333,Asia/Kolkata
+IN,Jabalpur,23.167,79.9501,Asia/Kolkata
+IN,Jaipur,26.9196,75.7878,Asia/Kolkata
+IN,Jalandhar,31.3256,75.5792,Asia/Kolkata
+IN,Jalgaon,21.0029,75.566,Asia/Kolkata
+IN,Jammu,32.7353,74.8617,Asia/Kolkata
+IN,Jamnagar,22.4729,70.0667,Asia/Kolkata
+IN,Jamshedpur,22.8028,86.1855,Asia/Kolkata
+IN,Jhānsi,25.4589,78.5799,Asia/Kolkata
+IN,Jodhpur,26.2684,73.0059,Asia/Kolkata
+IN,Jājmau,26.4304,80.4095,Asia/Kolkata
+IN,Jūnāgadh,21.5197,70.4598,Asia/Kolkata
+IN,Kadapa,14.48,78.8235,Asia/Kolkata
+IN,Kalaburagi,17.3358,76.8376,Asia/Kolkata
+IN,Kallakurichi,11.7338,78.9592,Asia/Kolkata
+IN,Kalyān,19.2437,73.1355,Asia/Kolkata
+IN,Kanayannur,9.9667,76.2667,Asia/Kolkata
+IN,Kanpur,26.4652,80.3498,Asia/Kolkata
+IN,Karnāl,29.692,76.9845,Asia/Kolkata
+IN,Karol Bāgh,28.6514,77.1907,Asia/Kolkata
+IN,Kochi,9.9399,76.2602,Asia/Kolkata
+IN,Kolhāpur,16.6956,74.2317,Asia/Kolkata
+IN,Kolkata,22.5626,88.363,Asia/Kolkata
+IN,Kollam,8.8811,76.5847,Asia/Kolkata
+IN,Korba,22.3458,82.6963,Asia/Kolkata
+IN,Kota,25.1825,75.8391,Asia/Kolkata
+IN,Kozhikode,11.248,75.7804,Asia/Kolkata
+IN,Kukatpally,17.4849,78.4138,Asia/Kolkata
+IN,Kulti,23.7317,86.8437,Asia/Kolkata
+IN,Kurnool,15.8289,78.036,Asia/Kolkata
+IN,Kākināda,16.9604,82.2381,Asia/Kolkata
+IN,Kāmārhāti,22.6711,88.3747,Asia/Kolkata
+IN,Latur,18.3972,76.5678,Asia/Kolkata
+IN,Loni,28.7514,77.2902,Asia/Kolkata
+IN,Lucknow,26.8393,80.9231,Asia/Kolkata
+IN,Ludhiana,30.912,75.8538,Asia/Kolkata
+IN,Madurai,9.919,78.1195,Asia/Kolkata
+IN,Maheshtala,22.5086,88.2532,Asia/Kolkata
+IN,Malegaon,20.5497,74.5346,Asia/Kolkata
+IN,Mangaluru,12.9172,74.856,Asia/Kolkata
+IN,Mathura,27.5035,77.6722,Asia/Kolkata
+IN,Meerut,28.98,77.7064,Asia/Kolkata
+IN,Morādābād,28.8389,78.7768,Asia/Kolkata
+IN,Mumbai,19.0728,72.8826,Asia/Kolkata
+IN,Muzaffarnagar,29.4709,77.7033,Asia/Kolkata
+IN,Muzaffarpur,26.1226,85.3906,Asia/Kolkata
+IN,Mysuru,12.2979,76.6393,Asia/Kolkata
+IN,Nagpur,21.1463,79.0849,Asia/Kolkata
+IN,Najafgarh,28.6092,76.9798,Asia/Kolkata
+IN,Nanded,19.1602,77.315,Asia/Kolkata
+IN,Narela,28.8527,77.0929,Asia/Kolkata
+IN,Nashik,19.9973,73.791,Asia/Kolkata
+IN,Navi Mumbai,19.0368,73.0158,Asia/Kolkata
+IN,Nellore,14.4499,79.987,Asia/Kolkata
+IN,New Delhi,28.6214,77.2148,Asia/Kolkata
+IN,Nizāmābād,18.6715,78.0988,Asia/Kolkata
+IN,Nowrangapur,19.2311,82.5483,Asia/Kolkata
+IN,Parbhani,19.2686,76.7708,Asia/Kolkata
+IN,Patiāla,30.3362,76.3922,Asia/Kolkata
+IN,Patna,25.5941,85.1356,Asia/Kolkata
+IN,Pimpri,18.6229,73.807,Asia/Kolkata
+IN,Pimpri-Chinchwad,18.6187,73.8037,Asia/Kolkata
+IN,Prayagraj,25.4448,81.8432,Asia/Kolkata
+IN,Puducherry,11.9338,79.8298,Asia/Kolkata
+IN,Pune,18.5196,73.8554,Asia/Kolkata
+IN,Punāsa,22.2351,76.3933,Asia/Kolkata
+IN,Pānihāti,22.6909,88.374,Asia/Kolkata
+IN,Raipur,21.2333,81.6333,Asia/Kolkata
+IN,Rajamahendravaram,17.0052,81.7778,Asia/Kolkata
+IN,Rajpur Sonarpur,22.4382,88.4321,Asia/Kolkata
+IN,Ranchi,23.3432,85.3094,Asia/Kolkata
+IN,Rasapūdipalem,17.7331,83.3162,Asia/Kolkata
+IN,Rohini,28.7432,77.0678,Asia/Kolkata
+IN,Rohtak,28.8945,76.5892,Asia/Kolkata
+IN,Rājkot,22.2916,70.7932,Asia/Kolkata
+IN,Rāmgundam,18.8008,79.4521,Asia/Kolkata
+IN,Sahāranpur,29.9679,77.5452,Asia/Kolkata
+IN,Salem,11.6538,78.1554,Asia/Kolkata
+IN,Shivaji Nagar,18.5302,73.8526,Asia/Kolkata
+IN,Shivamogga,13.9316,75.5679,Asia/Kolkata
+IN,Sholapur,17.6715,75.9104,Asia/Kolkata
+IN,Shyamnagar,22.8333,88.3667,Asia/Kolkata
+IN,Shāhjānpur,27.8817,79.9092,Asia/Kolkata
+IN,Siliguri,26.71,88.4285,Asia/Kolkata
+IN,Srinagar,34.0857,74.8055,Asia/Kolkata
+IN,Surat,21.1959,72.8302,Asia/Kolkata
+IN,Sāngli,16.8544,74.5642,Asia/Kolkata
+IN,Teni,10.0112,77.4777,Asia/Kolkata
+IN,Thiruvananthapuram,8.4855,76.9492,Asia/Kolkata
+IN,Thoothukudi,8.7674,78.1342,Asia/Kolkata
+IN,Thrissur,10.5167,76.2167,Asia/Kolkata
+IN,Thāne,19.197,72.9635,Asia/Kolkata
+IN,Tiruchirappalli,10.8155,78.6965,Asia/Kolkata
+IN,Tirunelveli,8.7274,77.6838,Asia/Kolkata
+IN,Tiruppur,11.1154,77.3546,Asia/Kolkata
+IN,Tumkūr,13.3414,77.1022,Asia/Kolkata
+IN,Udaipur,24.5858,73.7135,Asia/Kolkata
+IN,Ujjain,23.1824,75.7764,Asia/Kolkata
+IN,Ulhasnagar,19.2167,73.15,Asia/Kolkata
+IN,Vadodara,22.2994,73.2081,Asia/Kolkata
+IN,Varanasi,25.3167,83.0104,Asia/Kolkata
+IN,Vellore,12.9184,79.1325,Asia/Kolkata
+IN,Vijayapura,16.8244,75.7154,Asia/Kolkata
+IN,Vijayawada,16.5074,80.6466,Asia/Kolkata
+IN,Virār,19.4559,72.8114,Asia/Kolkata
+IN,Visakhapatnam,17.6801,83.2016,Asia/Kolkata
+IN,Warangal,18.0,79.5833,Asia/Kolkata
+IN,Āsansol,23.6833,86.9833,Asia/Kolkata
+IQ,Abū al-Kahṣīb,30.4431,47.878,Asia/Baghdad
+IQ,Abū Ghurayb,33.3056,44.1848,Asia/Baghdad
+IQ,Al Başrah al Qadīmah,30.5032,47.8151,Asia/Baghdad
+IQ,Al Diwaniyah,31.9929,44.9255,Asia/Baghdad
+IQ,Al Hillah,32.4637,44.4196,Asia/Baghdad
+IQ,Al Mawşil al Jadīdah,36.3327,43.1056,Asia/Baghdad
+IQ,Al Maḩmūdīyah,33.0622,44.3656,Asia/Baghdad
+IQ,Al ‘Amārah,31.8356,47.1448,Asia/Baghdad
+IQ,Al-Kut,32.5128,45.8182,Asia/Baghdad
+IQ,Baghdad,33.3406,44.4009,Asia/Baghdad
+IQ,Basrah,30.5085,47.7804,Asia/Baghdad
+IQ,Dihok,36.8661,42.9879,Asia/Baghdad
+IQ,Erbil,36.1912,44.0094,Asia/Baghdad
+IQ,Karbala,32.616,44.0249,Asia/Baghdad
+IQ,Kirkuk,35.4681,44.3922,Asia/Baghdad
+IQ,Mosul,36.335,43.1189,Asia/Baghdad
+IQ,Najaf,32.0259,44.3462,Asia/Baghdad
+IQ,Nasiriyah,31.058,46.2573,Asia/Baghdad
+IQ,Sadr City,33.3889,44.4583,Asia/Baghdad
+IQ,Sulaymaniyah,35.565,45.4329,Asia/Baghdad
+IR,Ahvaz,31.319,48.6842,Asia/Tehran
+IR,Ardabīl,38.2498,48.2933,Asia/Tehran
+IR,Arāk,34.0949,49.6981,Asia/Tehran
+IR,Bandar Abbas,27.1865,56.2808,Asia/Tehran
+IR,Eslamshahr,35.5522,51.235,Asia/Tehran
+IR,Hamadān,34.7992,48.5146,Asia/Tehran
+IR,Isfahan,32.6525,51.6746,Asia/Tehran
+IR,Karaj,35.8327,50.9915,Asia/Tehran
+IR,Kashan,33.9824,51.4277,Asia/Tehran
+IR,Kerman,30.2832,57.0788,Asia/Tehran
+IR,Kermanshah,34.3142,47.065,Asia/Tehran
+IR,Khorramabad,33.4878,48.3558,Asia/Tehran
+IR,Khorramshahr,30.4408,48.1843,Asia/Tehran
+IR,Kāshān,34.0023,51.4388,Asia/Tehran
+IR,Mashhad,36.2981,59.6057,Asia/Tehran
+IR,Orūmīyeh,37.5527,45.0761,Asia/Tehran
+IR,Qazvin,36.2688,50.0041,Asia/Tehran
+IR,Qods,35.7214,51.109,Asia/Tehran
+IR,Qom,34.6401,50.8764,Asia/Tehran
+IR,Rasht,37.2761,49.5886,Asia/Tehran
+IR,Sanandaj,35.315,46.9988,Asia/Tehran
+IR,Shahrīār,35.6588,51.0577,Asia/Tehran
+IR,Shiraz,29.6103,52.5311,Asia/Tehran
+IR,Tabriz,38.08,46.2919,Asia/Tehran
+IR,Tehran,35.6944,51.4215,Asia/Tehran
+IR,Yazd,31.8972,54.3675,Asia/Tehran
+IR,Zahedan,29.4963,60.8629,Asia/Tehran
+IR,Zanjan,36.6764,48.4963,Asia/Tehran
+IT,Bari,41.1207,16.8698,Europe/Rome
+IT,Bologna,44.4938,11.3387,Europe/Rome
+IT,Catania,37.4922,15.0704,Europe/Rome
+IT,Florence,43.7792,11.2463,Europe/Rome
+IT,Genoa,44.4048,8.9444,Europe/Rome
+IT,Milan,45.4643,9.1895,Europe/Rome
+IT,Naples,40.8522,14.2681,Europe/Rome
+IT,Palermo,38.1166,13.3636,Europe/Rome
+IT,Rome,41.8919,12.5113,Europe/Rome
+IT,Turin,45.0705,7.6868,Europe/Rome
+JM,Kingston,17.997,-76.7936,America/Jamaica
+JM,New Kingston,18.0075,-76.7832,America/Jamaica
+JO,Amman,31.9552,35.945,Asia/Amman
+JO,Irbid,32.5556,35.85,Asia/Amman
+JO,Zarqa,32.0727,36.088,Asia/Amman
+JP,Adachi,35.7632,139.8076,Asia/Tokyo
+JP,Aihara,35.6,139.3167,Asia/Tokyo
+JP,Akashi,34.6552,135.0069,Asia/Tokyo
+JP,Akita,39.7167,140.1167,Asia/Tokyo
+JP,Amagasaki,34.7167,135.4167,Asia/Tokyo
+JP,Asahikawa,43.7706,142.3649,Asia/Tokyo
+JP,Chiba,35.6,140.1167,Asia/Tokyo
+JP,Edogawe,35.6923,139.8731,Asia/Tokyo
+JP,Fujisawa,35.3493,139.4767,Asia/Tokyo
+JP,Fukuoka,33.6,130.4167,Asia/Tokyo
+JP,Fukuyama,34.4833,133.3667,Asia/Tokyo
+JP,Gifu,35.4229,136.7604,Asia/Tokyo
+JP,Hachiōji,35.6558,139.3239,Asia/Tokyo
+JP,Hamamatsu,34.7,137.7333,Asia/Tokyo
+JP,Higashiosaka,34.6667,135.5833,Asia/Tokyo
+JP,Himeji,34.8167,134.7,Asia/Tokyo
+JP,Hirakata,34.8135,135.6491,Asia/Tokyo
+JP,Hiroshima,34.4,132.45,Asia/Tokyo
+JP,Honchō,35.7013,139.9865,Asia/Tokyo
+JP,Ichikawa,35.7341,139.9065,Asia/Tokyo
+JP,Ichinomiya,35.3,136.8,Asia/Tokyo
+JP,Itabashi,35.7489,139.715,Asia/Tokyo
+JP,Iwaki,37.05,140.8833,Asia/Tokyo
+JP,Kagoshima,31.5667,130.55,Asia/Tokyo
+JP,Kanazawa,36.6,136.6167,Asia/Tokyo
+JP,Kashiwa,35.8622,139.9773,Asia/Tokyo
+JP,Kasugai,35.2476,136.9723,Asia/Tokyo
+JP,Katsushika,35.7333,139.85,Asia/Tokyo
+JP,Kawagoe,35.9086,139.4853,Asia/Tokyo
+JP,Kawaguchi,35.8052,139.7107,Asia/Tokyo
+JP,Kawasaki,35.5206,139.7172,Asia/Tokyo
+JP,Kita,35.7526,139.7335,Asia/Tokyo
+JP,Kitakyushu,33.8518,130.8503,Asia/Tokyo
+JP,Kobe,34.6913,135.183,Asia/Tokyo
+JP,Kochi,33.55,133.5333,Asia/Tokyo
+JP,Koshigaya,35.8903,139.7892,Asia/Tokyo
+JP,Kotō,32.7786,130.7454,Asia/Tokyo
+JP,Kumamoto,32.8059,130.6918,Asia/Tokyo
+JP,Kurashiki,34.5833,133.7667,Asia/Tokyo
+JP,Kurume,33.3167,130.5167,Asia/Tokyo
+JP,Kyoto,35.0211,135.7538,Asia/Tokyo
+JP,Kōriyama,37.4,140.3833,Asia/Tokyo
+JP,Machida,35.5403,139.4508,Asia/Tokyo
+JP,Maebashi,36.4,139.0833,Asia/Tokyo
+JP,Matsudo,35.7799,139.9014,Asia/Tokyo
+JP,Matsuyama,33.8392,132.7657,Asia/Tokyo
+JP,Minato,34.2152,135.1501,Asia/Tokyo
+JP,Miyazaki,31.9167,131.4167,Asia/Tokyo
+JP,Nagano,36.65,138.1833,Asia/Tokyo
+JP,Nagasaki,32.75,129.8833,Asia/Tokyo
+JP,Nagoya,35.1815,136.9064,Asia/Tokyo
+JP,Naha,26.213,127.6785,Asia/Tokyo
+JP,Nakano,35.7045,139.6695,Asia/Tokyo
+JP,Nara-shi,34.685,135.8048,Asia/Tokyo
+JP,Niigata,37.9226,139.0412,Asia/Tokyo
+JP,Nishinomiya,34.7156,135.332,Asia/Tokyo
+JP,Okayama,34.65,133.9333,Asia/Tokyo
+JP,Okazaki,34.95,137.1667,Asia/Tokyo
+JP,Osaka,34.6938,135.5011,Asia/Tokyo
+JP,Sagamihara,35.5671,139.2417,Asia/Tokyo
+JP,Saitama,35.9081,139.6566,Asia/Tokyo
+JP,Sakai,34.5822,135.4665,Asia/Tokyo
+JP,Sapporo,43.0667,141.35,Asia/Tokyo
+JP,Sendai,38.2667,140.8667,Asia/Tokyo
+JP,Setagaya,35.6419,139.6472,Asia/Tokyo
+JP,Shinagawa,33.6363,133.0057,Asia/Tokyo
+JP,Shinjuku,35.6912,139.7085,Asia/Tokyo
+JP,Shizuoka,34.9833,138.3833,Asia/Tokyo
+JP,Suginami,36.2013,140.2841,Asia/Tokyo
+JP,Suita,34.7614,135.5157,Asia/Tokyo
+JP,Takamatsu,34.3333,134.05,Asia/Tokyo
+JP,Takasaki,36.3333,139.0167,Asia/Tokyo
+JP,Takatsuki,34.8483,135.6168,Asia/Tokyo
+JP,Tokorozawa,35.7992,139.469,Asia/Tokyo
+JP,Tokyo,35.6895,139.6917,Asia/Tokyo
+JP,Toshima,35.7613,139.7449,Asia/Tokyo
+JP,Toyama,36.7,137.2167,Asia/Tokyo
+JP,Toyohashi,34.7667,137.3833,Asia/Tokyo
+JP,Toyonaka,34.7824,135.4693,Asia/Tokyo
+JP,Toyota,35.0833,137.15,Asia/Tokyo
+JP,Utsunomiya,36.5667,139.8833,Asia/Tokyo
+JP,Wakayama,34.2333,135.1667,Asia/Tokyo
+JP,Yokkaichi,34.9667,136.6167,Asia/Tokyo
+JP,Yokohama,35.4333,139.65,Asia/Tokyo
+JP,Yokosuka,35.2836,139.6672,Asia/Tokyo
+JP,Ōita,33.2333,131.6,Asia/Tokyo
+JP,Ōta,35.5613,139.716,Asia/Tokyo
+JP,Ōtsu,35.0,135.8667,Asia/Tokyo
+KE,Eldoret,0.5204,35.2699,Africa/Nairobi
+KE,Kakamega,0.2842,34.7523,Africa/Nairobi
+KE,Kikuyu,-1.2463,36.6629,Africa/Nairobi
+KE,Kisumu,-0.1022,34.7617,Africa/Nairobi
+KE,Mombasa,-4.0547,39.6636,Africa/Nairobi
+KE,Nairobi,-1.2833,36.8167,Africa/Nairobi
+KE,Nakuru,-0.3072,36.0722,Africa/Nairobi
+KE,Ruiru,-1.1466,36.9609,Africa/Nairobi
+KG,Bishkek,42.87,74.59,Asia/Bishkek
+KG,Osh,40.5283,72.7985,Asia/Bishkek
+KH,Phnom Penh,11.5625,104.916,Asia/Phnom_Penh
+KH,Takeo,10.9908,104.785,Asia/Phnom_Penh
+KP,Chongjin,41.7956,129.7758,Asia/Pyongyang
+KP,Hamhŭng,39.9183,127.5364,Asia/Pyongyang
+KP,Hŭngnam,39.842,127.6321,Asia/Pyongyang
+KP,Kaech’ŏn,39.7006,125.8933,Asia/Pyongyang
+KP,Kaesŏng,37.9708,126.5544,Asia/Pyongyang
+KP,Man’gyŏngdae-ri,38.9918,125.6587,Asia/Pyongyang
+KP,Namp’o,38.7375,125.4078,Asia/Pyongyang
+KP,Pyongyang,39.0339,125.7543,Asia/Pyongyang
+KP,Sariwŏn-si,38.5072,125.7558,Asia/Pyongyang
+KP,Sunch’ŏn,39.4317,125.9328,Asia/Pyongyang
+KP,Wŏnsan,39.1528,127.4436,Asia/Pyongyang
+KR,Ansan-si,37.3236,126.8219,Asia/Seoul
+KR,Anyang-si,37.3925,126.9269,Asia/Seoul
+KR,Bucheon-si,37.4989,126.7831,Asia/Seoul
+KR,Busan,35.1017,129.03,Asia/Seoul
+KR,Changwon,35.2281,128.6811,Asia/Seoul
+KR,Cheonan,36.8065,127.1522,Asia/Seoul
+KR,Cheongju-si,36.6372,127.4897,Asia/Seoul
+KR,Chinju,35.1928,128.0847,Asia/Seoul
+KR,Daegu,35.8703,128.5911,Asia/Seoul
+KR,Daejeon,36.3491,127.3849,Asia/Seoul
+KR,Goyang-si,37.6564,126.835,Asia/Seoul
+KR,Gumi,36.1136,128.336,Asia/Seoul
+KR,Gwangju,35.1547,126.9156,Asia/Seoul
+KR,Gwangmyeong,37.4772,126.8664,Asia/Seoul
+KR,Hwaseong-si,37.2068,126.8169,Asia/Seoul
+KR,Iksan,35.9439,126.9544,Asia/Seoul
+KR,Incheon,37.4565,126.7052,Asia/Seoul
+KR,Jeju City,33.5097,126.5219,Asia/Seoul
+KR,Jeonju,35.8219,127.1489,Asia/Seoul
+KR,Kimhae,35.2342,128.8811,Asia/Seoul
+KR,Masan,35.1272,126.8315,Asia/Seoul
+KR,Pohang,36.0292,129.3648,Asia/Seoul
+KR,Pyeongtaek,36.9947,127.0889,Asia/Seoul
+KR,Sejong,36.5924,127.2922,Asia/Seoul
+KR,Seongnam-si,37.4386,127.1378,Asia/Seoul
+KR,Seoul,37.566,126.9784,Asia/Seoul
+KR,Suwon,37.2911,127.0089,Asia/Seoul
+KR,Uijeongbu-si,37.7415,127.0474,Asia/Seoul
+KR,Ulsan,35.5372,129.3167,Asia/Seoul
+KR,Wŏnju,37.3514,127.9453,Asia/Seoul
+KR,Yangsan,35.342,129.0336,Asia/Seoul
+KW,Al Aḩmadī,29.0769,48.0839,Asia/Kuwait
+KZ,Aktobe,50.2797,57.2072,Asia/Aqtobe
+KZ,Almaty,43.2525,76.9115,Asia/Almaty
+KZ,Astana,51.1801,71.446,Asia/Almaty
+KZ,Karagandy,49.8019,73.1021,Asia/Almaty
+KZ,Kyzylorda,44.8528,65.5092,Asia/Qyzylorda
+KZ,Oral,51.246,51.4256,Asia/Oral
+KZ,Pavlodar,52.276,76.9688,Asia/Almaty
+KZ,Shymkent,42.3099,69.6004,Asia/Almaty
+KZ,Taraz,42.898,71.3733,Asia/Almaty
+KZ,Ust-Kamenogorsk,49.9714,82.6059,Asia/Almaty
+LA,Vientiane,17.9667,102.6,Asia/Vientiane
+LB,Beirut,33.8933,35.5016,Asia/Beirut
+LB,Ra’s Bayrūt,33.9,35.4833,Asia/Beirut
+LK,Colombo,6.9355,79.8487,Asia/Colombo
+LR,Monrovia,6.3005,-10.7969,Africa/Monrovia
+LS,Maseru,-29.3167,27.4833,Africa/Maseru
+LT,Vilnius,54.6892,25.2798,Europe/Vilnius
+LV,Riga,56.946,24.1059,Europe/Riga
+LY,Benghazi,32.1149,20.0686,Africa/Tripoli
+LY,Misratah,32.3753,15.0925,Africa/Tripoli
+LY,Tripoli,32.8874,13.1873,Africa/Tripoli
+MA,Agadir,30.4202,-9.5982,Africa/Casablanca
+MA,Al Hoceïma,35.2516,-3.9372,Africa/Casablanca
+MA,Casablanca,33.5883,-7.6114,Africa/Casablanca
+MA,Fes,34.0331,-5.0003,Africa/Casablanca
+MA,Kenitra,34.261,-6.5802,Africa/Casablanca
+MA,Marrakesh,31.6342,-7.9999,Africa/Casablanca
+MA,Meknes,33.8935,-5.5473,Africa/Casablanca
+MA,Oujda,34.6814,-1.9086,Africa/Casablanca
+MA,Rabat,34.0132,-6.8326,Africa/Casablanca
+MA,Safi,32.2994,-9.2372,Africa/Casablanca
+MA,Salé,34.0531,-6.7985,Africa/Casablanca
+MA,Tangier,35.7673,-5.7998,Africa/Casablanca
+MA,Temara,33.9287,-6.9066,Africa/Casablanca
+MA,Tétouan,35.5784,-5.3684,Africa/Casablanca
+MD,Chisinau,47.009,28.8594,Europe/Chisinau
+MG,Antananarivo,-18.9137,47.5361,Indian/Antananarivo
+MG,Toamasina,-18.1492,49.4023,Indian/Antananarivo
+MK,Skopje,41.9965,21.4314,Europe/Skopje
+ML,Bamako,12.6091,-7.9752,Africa/Bamako
+ML,Sikasso,11.3176,-5.6665,Africa/Bamako
+MM,Hlaingthaya,16.85,96.0667,Asia/Yangon
+MM,Kalemyo,23.1901,94.064,Asia/Yangon
+MM,Mandalay,21.9747,96.0836,Asia/Yangon
+MM,Mawlamyine,16.4905,97.6282,Asia/Yangon
+MM,Nay Pyi Taw,19.745,96.1297,Asia/Yangon
+MM,Yangon,16.8053,96.1561,Asia/Yangon
+MN,Ulan Bator,47.9077,106.8832,Asia/Ulaanbaatar
+MO,Macau,22.2006,113.5461,Asia/Macau
+MR,Nouakchott,18.0858,-15.9785,Africa/Nouakchott
+MW,Blantyre,-15.785,35.0085,Africa/Blantyre
+MW,Lilongwe,-13.9669,33.7873,Africa/Blantyre
+MX,Acapulco de Juárez,16.8494,-99.9089,America/Mexico_City
+MX,Aguascalientes,21.8826,-102.2843,America/Mexico_City
+MX,Azcapotzalco,19.487,-99.1859,America/Mexico_City
+MX,Benito Juarez,19.3984,-99.1577,America/Mexico_City
+MX,Benito Juárez,19.3727,-99.1564,America/Mexico_City
+MX,Cancún,21.1743,-86.8466,America/Cancun
+MX,Celaya,20.5218,-100.814,America/Mexico_City
+MX,Chihuahua,28.6353,-106.0889,America/Chihuahua
+MX,Ciudad Apodaca,25.7814,-100.1891,America/Monterrey
+MX,Ciudad Benito Juárez,25.6466,-100.0914,America/Monterrey
+MX,Ciudad General Escobedo,25.7966,-100.3177,America/Monterrey
+MX,Ciudad Juárez,31.7202,-106.4608,America/Ciudad_Juarez
+MX,Ciudad López Mateos,19.5579,-99.2567,America/Mexico_City
+MX,Ciudad Nezahualcoyotl,19.4006,-99.0148,America/Mexico_City
+MX,Ciudad Obregón,27.4864,-109.9408,America/Hermosillo
+MX,Ciudad Victoria,23.7406,-99.1436,America/Monterrey
+MX,Coatzacoalcos,18.149,-94.4447,America/Mexico_City
+MX,Coyoacán,19.3467,-99.1617,America/Mexico_City
+MX,Cuauhtémoc,19.4451,-99.1461,America/Mexico_City
+MX,Cuautitlán Izcalli,19.6439,-99.216,America/Mexico_City
+MX,Cuernavaca,18.9261,-99.2308,America/Mexico_City
+MX,Culiacán,24.8021,-107.3942,America/Mazatlan
+MX,Ecatepec de Morelos,19.6049,-99.0606,America/Mexico_City
+MX,Ensenada,31.8715,-116.6007,America/Tijuana
+MX,Guadalajara,20.6774,-103.3475,America/Mexico_City
+MX,Guadalupe,25.6766,-100.2591,America/Monterrey
+MX,Gustavo Adolfo Madero,19.4939,-99.1107,America/Mexico_City
+MX,Hermosillo,29.0887,-110.9668,America/Hermosillo
+MX,Heroica Matamoros,25.8797,-97.5042,America/Matamoros
+MX,Irapuato,20.671,-101.3558,America/Mexico_City
+MX,Ixtapaluca,19.3156,-98.8828,America/Mexico_City
+MX,Iztacalco,19.3953,-99.0978,America/Mexico_City
+MX,Iztapalapa,19.3553,-99.0622,America/Mexico_City
+MX,León de los Aldama,21.1218,-101.6825,America/Mexico_City
+MX,Mazatlán,23.2216,-106.4189,America/Mazatlan
+MX,Mexicali,32.6278,-115.4545,America/Tijuana
+MX,Mexico City,19.4285,-99.1277,America/Mexico_City
+MX,Miguel Hidalgo,19.4341,-99.2002,America/Mexico_City
+MX,Monterrey,25.6843,-100.3172,America/Monterrey
+MX,Morelia,19.7008,-101.1844,America/Mexico_City
+MX,Mérida,20.967,-89.6232,America/Merida
+MX,Naucalpan de Juárez,19.4785,-99.2396,America/Mexico_City
+MX,Nuevo Laredo,27.4763,-99.5164,America/Matamoros
+MX,Ojo de Agua,19.6803,-99.01,America/Mexico_City
+MX,Puebla,19.0478,-98.2072,America/Mexico_City
+MX,Reynosa,26.08,-98.2846,America/Matamoros
+MX,Saltillo,25.426,-100.9796,America/Monterrey
+MX,San Luis Potosí,22.1523,-100.9714,America/Monterrey
+MX,San Nicolás de los Garza,25.7417,-100.3022,America/Monterrey
+MX,Santa Catarina,25.6732,-100.4581,America/Monterrey
+MX,Santiago de Querétaro,20.5881,-100.3881,America/Mexico_City
+MX,Soledad de Graciano Sánchez,22.1891,-100.9379,America/Mexico_City
+MX,Tampico,22.2852,-97.8778,America/Monterrey
+MX,Tapachula,14.9054,-92.2589,America/Merida
+MX,Tepic,21.5073,-104.8933,America/Mazatlan
+MX,Tijuana,32.5027,-117.0037,America/Tijuana
+MX,Tlalnepantla,19.5401,-99.1954,America/Mexico_City
+MX,Tlalpan,19.2951,-99.1621,America/Mexico_City
+MX,Tlaquepaque,20.6412,-103.2934,America/Mexico_City
+MX,Tláhuac,19.2869,-99.0051,America/Mexico_City
+MX,Toluca,19.2879,-99.6532,America/Mexico_City
+MX,Tonalá,20.6226,-103.2417,America/Mexico_City
+MX,Torreón,25.5439,-103.419,America/Monterrey
+MX,Tuxtla,16.7536,-93.1158,America/Merida
+MX,Venustiano Carranza,19.4436,-99.105,America/Mexico_City
+MX,Veracruz,19.1809,-96.1429,America/Mexico_City
+MX,Victoria de Durango,24.0203,-104.6576,America/Monterrey
+MX,Villahermosa,17.9862,-92.9393,America/Merida
+MX,Xalapa de Enríquez,19.5312,-96.9159,America/Mexico_City
+MX,Xico,19.2703,-98.9509,America/Mexico_City
+MX,Xochimilco,19.2547,-99.1036,America/Mexico_City
+MX,Zapopan,20.7211,-103.3874,America/Mexico_City
+MX,Álvaro Obregón,19.3587,-99.2033,America/Mexico_City
+MY,Alor Setar,6.121,100.3601,Asia/Kuala_Lumpur
+MY,Bukit Rahman Putra,3.2173,101.5608,Asia/Kuala_Lumpur
+MY,Ipoh,4.5841,101.0829,Asia/Kuala_Lumpur
+MY,Iskandar Puteri,1.3932,103.6232,Asia/Kuala_Lumpur
+MY,Johor Bahru,1.4655,103.7578,Asia/Kuala_Lumpur
+MY,Kampung Baru Subang,3.15,101.5333,Asia/Kuala_Lumpur
+MY,Kampung Kangkar Teberau,1.532,103.7549,Asia/Kuala_Lumpur
+MY,Kampung Larkin Lama,1.5024,103.744,Asia/Kuala_Lumpur
+MY,Kluang,2.0305,103.3169,Asia/Kuala_Lumpur
+MY,Kota Bharu,6.1236,102.2433,Asia/Kuala_Lumpur
+MY,Kota Damansara,3.1545,101.5802,Asia/Kuala_Lumpur
+MY,Kota Kinabalu,5.9749,116.0724,Asia/Kuching
+MY,Kota Kuala Muda,5.5882,100.3709,Asia/Kuala_Lumpur
+MY,Kuala Lumpur,3.1412,101.6865,Asia/Kuala_Lumpur
+MY,Kuala Terengganu,5.3302,103.1408,Asia/Kuala_Lumpur
+MY,Kuantan,3.8077,103.326,Asia/Kuala_Lumpur
+MY,Kuching,1.55,110.3333,Asia/Kuching
+MY,Malacca,2.196,102.2405,Asia/Kuala_Lumpur
+MY,Miri,4.3993,113.9916,Asia/Kuching
+MY,Muar,2.0442,102.5689,Asia/Kuala_Lumpur
+MY,Mukim Pulai,1.5333,103.6667,Asia/Kuala_Lumpur
+MY,Pasir Gudang,1.462,103.9053,Asia/Kuala_Lumpur
+MY,Pelentong,1.5243,103.824,Asia/Kuala_Lumpur
+MY,Petaling Jaya,3.1073,101.6067,Asia/Kuala_Lumpur
+MY,Puchong,3.0,101.6167,Asia/Kuala_Lumpur
+MY,Sandakan,5.8402,118.1179,Asia/Kuching
+MY,Selayang Baru Utara,3.2549,101.6668,Asia/Kuala_Lumpur
+MY,Seremban,2.7297,101.9381,Asia/Kuala_Lumpur
+MY,Setapak,3.207,101.727,Asia/Kuala_Lumpur
+MY,Shah Alam,3.0851,101.5328,Asia/Kuala_Lumpur
+MY,Subang Jaya,3.0438,101.5806,Asia/Kuala_Lumpur
+MY,Sungai Petani,5.647,100.4877,Asia/Kuala_Lumpur
+MY,Taman Petaling,3.1992,101.6498,Asia/Kuala_Lumpur
+MY,Tawau,4.2448,117.8911,Asia/Kuching
+MZ,Beira,-19.8436,34.8389,Africa/Maputo
+MZ,Chimoio,-19.1164,33.4833,Africa/Maputo
+MZ,Maputo,-25.9655,32.5832,Africa/Maputo
+MZ,Matola,-25.9622,32.4589,Africa/Maputo
+MZ,Nampula,-15.1165,39.2666,Africa/Maputo
+MZ,Quelimane,-17.8786,36.8883,Africa/Maputo
+MZ,Tete,-16.1564,33.5867,Africa/Maputo
+NA,Windhoek,-22.5594,17.0832,Africa/Windhoek
+NE,Maradi,13.5,7.1017,Africa/Niamey
+NE,Niamey,13.5137,2.1098,Africa/Niamey
+NE,Zinder,13.8072,8.9881,Africa/Niamey
+NG,Aba,5.1066,7.3667,Africa/Lagos
+NG,Abeokuta,7.1557,3.3451,Africa/Lagos
+NG,Abuja,9.0579,7.4951,Africa/Lagos
+NG,Ado-Ekiti,7.6233,5.2209,Africa/Lagos
+NG,Agege,6.6156,3.3334,Africa/Lagos
+NG,Ajegunle,6.452,3.3312,Africa/Lagos
+NG,Akowonjo,6.6101,3.3097,Africa/Lagos
+NG,Akure,7.2526,5.1931,Africa/Lagos
+NG,Alimosho,6.6066,3.3024,Africa/Lagos
+NG,Bauchi,10.3103,9.8439,Africa/Lagos
+NG,Benin City,6.3381,5.6258,Africa/Lagos
+NG,Bida,9.0804,6.0099,Africa/Lagos
+NG,Calabar,4.9589,8.327,Africa/Lagos
+NG,Ebute Ikorodu,6.6009,3.4882,Africa/Lagos
+NG,Enugu,6.4413,7.4988,Africa/Lagos
+NG,Gboko,7.3228,9.0011,Africa/Lagos
+NG,Gombe,10.2897,11.1673,Africa/Lagos
+NG,Ibadan,7.3776,3.9059,Africa/Lagos
+NG,Ijebu Ode,6.8194,3.9173,Africa/Lagos
+NG,Ikare,7.5259,5.7534,Africa/Lagos
+NG,Ikeja,6.5965,3.342,Africa/Lagos
+NG,Ile-Ife,7.4824,4.5603,Africa/Lagos
+NG,Ilesa,7.6279,4.7416,Africa/Lagos
+NG,Ilorin,8.4966,4.5421,Africa/Lagos
+NG,Iseyin,7.9702,3.5963,Africa/Lagos
+NG,Jos,9.9285,8.8921,Africa/Lagos
+NG,Kaduna,10.5264,7.4388,Africa/Lagos
+NG,Kano,12.0001,8.5167,Africa/Lagos
+NG,Katsina,12.9908,7.6018,Africa/Lagos
+NG,Lagos,6.4541,3.3947,Africa/Lagos
+NG,Lekki,6.4463,3.4772,Africa/Lagos
+NG,Maiduguri,11.8469,13.1571,Africa/Lagos
+NG,Makurdi,7.7337,8.5214,Africa/Lagos
+NG,Minna,9.6152,6.5478,Africa/Lagos
+NG,Obalende,6.4469,3.4153,Africa/Lagos
+NG,Ogbomoso,8.1337,4.2401,Africa/Lagos
+NG,Okene,7.5512,6.2359,Africa/Lagos
+NG,Ondo,7.0932,4.8353,Africa/Lagos
+NG,Onitsha,6.1498,6.7857,Africa/Lagos
+NG,Osogbo,7.771,4.557,Africa/Lagos
+NG,Owerri,5.4836,7.0332,Africa/Lagos
+NG,Oyo,7.8537,3.9324,Africa/Lagos
+NG,Port Harcourt,4.7774,7.0134,Africa/Lagos
+NG,Sapele,5.8941,5.6767,Africa/Lagos
+NG,Sokoto,13.0627,5.2432,Africa/Lagos
+NG,Umuahia,5.5249,7.4946,Africa/Lagos
+NG,Uyo,5.0513,7.9335,Africa/Lagos
+NG,Warri,5.5174,5.7501,Africa/Lagos
+NG,Yenagoa,4.9268,6.2676,Africa/Lagos
+NG,Yola,9.2084,12.4815,Africa/Lagos
+NG,Zaria,11.1113,7.7227,Africa/Lagos
+NI,Managua,12.1328,-86.2504,America/Managua
+NL,Amsterdam,52.374,4.8897,Europe/Amsterdam
+NL,Rotterdam,51.9225,4.4792,Europe/Amsterdam
+NL,The Hague,52.0767,4.2986,Europe/Amsterdam
+NL,Utrecht,52.0908,5.1222,Europe/Amsterdam
+NO,Oslo,59.9127,10.7461,Europe/Oslo
+NP,Bharatpur,27.6803,84.4365,Asia/Kathmandu
+NP,Kathmandu,27.7017,85.3206,Asia/Kathmandu
+NP,Pokhara,28.2669,83.9685,Asia/Kathmandu
+NZ,Auckland,-36.8485,174.7635,Pacific/Auckland
+NZ,Christchurch,-43.5333,172.6333,Pacific/Auckland
+NZ,Manukau City,-36.9928,174.8799,Pacific/Auckland
+NZ,Wellington,-41.2866,174.7756,Pacific/Auckland
+OM,Bawshar,23.5777,58.3998,Asia/Muscat
+OM,Muscat,23.5841,58.4078,Asia/Muscat
+OM,Seeb,23.6703,58.1891,Asia/Muscat
+PA,Panama City,8.9936,-79.5197,America/Panama
+PA,San Miguelito,9.0503,-79.4707,America/Panama
+PE,Arequipa,-16.399,-71.5375,America/Lima
+PE,Callao,-12.0516,-77.1345,America/Lima
+PE,Chiclayo,-6.7701,-79.855,America/Lima
+PE,Chimbote,-9.0751,-78.5937,America/Lima
+PE,Cusco,-13.5319,-71.967,America/Lima
+PE,Huancayo,-12.0687,-75.2103,America/Lima
+PE,Iquitos,-3.7481,-73.2529,America/Lima
+PE,Lima,-12.0432,-77.0282,America/Lima
+PE,Piura,-5.1819,-80.6572,America/Lima
+PE,Pucallpa,-8.3791,-74.5539,America/Lima
+PE,Trujillo,-8.116,-79.03,America/Lima
+PH,Angeles City,15.15,120.5833,Asia/Manila
+PH,Antipolo,14.6258,121.1225,Asia/Manila
+PH,Bacolod City,10.6667,122.95,Asia/Manila
+PH,Bacoor,14.459,120.9385,Asia/Manila
+PH,Biñan,14.3427,121.0807,Asia/Manila
+PH,Budta,7.2042,124.4397,Asia/Manila
+PH,Butuan,8.9492,125.5436,Asia/Manila
+PH,Cabanatuan City,15.4859,120.9665,Asia/Manila
+PH,Cabuyao,14.2726,121.1262,Asia/Manila
+PH,Cagayan de Oro,8.4822,124.6472,Asia/Manila
+PH,Calamba,14.2117,121.1653,Asia/Manila
+PH,Caloocan,14.6495,120.9679,Asia/Manila
+PH,Cebu City,10.3167,123.8907,Asia/Manila
+PH,Cotabato,7.2236,124.2464,Asia/Manila
+PH,Dasmariñas,14.3294,120.9367,Asia/Manila
+PH,Davao,7.0731,125.6128,Asia/Manila
+PH,General Santos,6.1128,125.1717,Asia/Manila
+PH,Iligan,8.2289,124.2434,Asia/Manila
+PH,Iligan City,8.25,124.4,Asia/Manila
+PH,Iloilo,10.6969,122.5644,Asia/Manila
+PH,Imus,14.4297,120.9367,Asia/Manila
+PH,Lapu-Lapu City,10.3103,123.9494,Asia/Manila
+PH,Las Piñas,14.4506,120.9828,Asia/Manila
+PH,Makati City,14.5503,121.0327,Asia/Manila
+PH,Malabon,14.6733,120.9397,Asia/Manila
+PH,Malingao,7.1608,124.475,Asia/Manila
+PH,Mandaluyong,14.5784,121.0352,Asia/Manila
+PH,Mandaluyong City,14.5832,121.0409,Asia/Manila
+PH,Mandaue City,10.3236,123.9222,Asia/Manila
+PH,Manila,14.6042,120.9822,Asia/Manila
+PH,Mansilingan,10.6311,122.9789,Asia/Manila
+PH,Marikina City,14.6481,121.1133,Asia/Manila
+PH,Muntinlupa,14.3903,121.0475,Asia/Manila
+PH,Paranaque City,14.4816,121.0175,Asia/Manila
+PH,Pasay,14.5375,121.0014,Asia/Manila
+PH,Pasig City,14.5869,121.0614,Asia/Manila
+PH,Quezon City,14.6488,121.0509,Asia/Manila
+PH,San Jose del Monte,14.8139,121.0453,Asia/Manila
+PH,San Pablo,14.0683,121.3256,Asia/Manila
+PH,San Pedro,14.3595,121.0473,Asia/Manila
+PH,Taguig,14.5243,121.0792,Asia/Manila
+PH,Tarlac City,15.4802,120.5979,Asia/Manila
+PH,Valenzuela,14.7,120.9667,Asia/Manila
+PH,Zamboanga,6.9103,122.0739,Asia/Manila
+PK,Arifwala,30.2906,73.0657,Asia/Karachi
+PK,Bahawalpur,29.3978,71.6752,Asia/Karachi
+PK,Bannu,32.9853,70.604,Asia/Karachi
+PK,Battagram,34.6772,73.0233,Asia/Karachi
+PK,Bhawana,31.5688,72.6492,Asia/Karachi
+PK,Burewala,30.1667,72.65,Asia/Karachi
+PK,Chak Jhumra,31.5681,73.1832,Asia/Karachi
+PK,Chiniot,31.7209,72.9784,Asia/Karachi
+PK,Chunian,30.9662,73.9791,Asia/Karachi
+PK,Dera Ghazi Khan,30.0459,70.6403,Asia/Karachi
+PK,Dera Ismail Khan,31.8313,70.9017,Asia/Karachi
+PK,Faisalabad,31.4155,73.0897,Asia/Karachi
+PK,Gujranwala,32.1557,74.187,Asia/Karachi
+PK,Gujrat,32.5742,74.0754,Asia/Karachi
+PK,Hafizabad,32.071,73.688,Asia/Karachi
+PK,Hyderabad,25.3969,68.3772,Asia/Karachi
+PK,Islamabad,33.7215,73.0433,Asia/Karachi
+PK,Jalalpur Pirwala,29.5051,71.222,Asia/Karachi
+PK,Jhang Sadr,31.2698,72.3169,Asia/Karachi
+PK,Karachi,24.8608,67.0104,Asia/Karachi
+PK,Kasur,31.1187,74.4502,Asia/Karachi
+PK,Lahore,31.558,74.3507,Asia/Karachi
+PK,Larkana,27.559,68.212,Asia/Karachi
+PK,Malir Cantonment,24.9434,67.2059,Asia/Karachi
+PK,Mardan,34.1979,72.0496,Asia/Karachi
+PK,Mingora,34.7795,72.3627,Asia/Karachi
+PK,Multan,30.1968,71.4782,Asia/Karachi
+PK,Muzaffarābād,34.37,73.4708,Asia/Karachi
+PK,Nawabshah,26.2394,68.4037,Asia/Karachi
+PK,Okara,30.8103,73.4515,Asia/Karachi
+PK,Peshawar,34.008,71.5785,Asia/Karachi
+PK,Pindi Bhattian,31.8984,73.2734,Asia/Karachi
+PK,Quetta,30.1841,67.0014,Asia/Karachi
+PK,Rahim Yar Khan,28.4199,70.3034,Asia/Karachi
+PK,Rawalpindi,33.5973,73.0479,Asia/Karachi
+PK,Sahiwal,31.9739,72.3311,Asia/Karachi
+PK,Sargodha,32.0859,72.6742,Asia/Karachi
+PK,Shekhupura,31.7129,73.9856,Asia/Karachi
+PK,Sialkot,32.4927,74.5313,Asia/Karachi
+PK,Sinjhoro,26.0301,68.8087,Asia/Karachi
+PK,Sukkur,27.7032,68.8589,Asia/Karachi
+PK,Tando Allahyar,25.4605,68.7174,Asia/Karachi
+PK,Tando Bago,24.7891,68.9654,Asia/Karachi
+PK,Wah Cantt,33.7709,72.7512,Asia/Karachi
+PL,Bydgoszcz,53.1235,18.0076,Europe/Warsaw
+PL,Gdańsk,54.3523,18.6491,Europe/Warsaw
+PL,Kraków,50.0614,19.9366,Europe/Warsaw
+PL,Lublin,51.2506,22.5701,Europe/Warsaw
+PL,Poznań,52.4069,16.9299,Europe/Warsaw
+PL,Szczecin,53.4289,14.553,Europe/Warsaw
+PL,Warsaw,52.2298,21.0118,Europe/Warsaw
+PL,Wrocław,51.1029,17.0301,Europe/Warsaw
+PL,Łódź,51.7706,19.4739,Europe/Warsaw
+PR,San Juan,18.4663,-66.1057,America/Puerto_Rico
+PS,East Jerusalem,31.7834,35.2339,Asia/Hebron
+PS,Gaza,31.5016,34.4667,Asia/Gaza
+PT,Lisbon,38.7251,-9.1498,Europe/Lisbon
+PY,Asunción,-25.2865,-57.647,America/Asuncion
+PY,Ciudad del Este,-25.5036,-54.6507,America/Asuncion
+QA,Doha,25.2855,51.531,Asia/Qatar
+RO,Bucharest,44.4323,26.1063,Europe/Bucharest
+RO,Constanţa,44.1807,28.6343,Europe/Bucharest
+RO,Iaşi,47.1667,27.6,Europe/Bucharest
+RO,Sector 3,44.4234,26.1687,Europe/Bucharest
+RO,Sector 6,44.4358,26.0165,Europe/Bucharest
+RS,Belgrade,44.804,20.4651,Europe/Belgrade
+RU,Arkhangel’sk,64.5461,40.5518,Europe/Moscow
+RU,Astrakhan,46.3497,48.0408,Europe/Astrakhan
+RU,Barnaul,53.362,83.7279,Asia/Barnaul
+RU,Belgorod,50.6034,36.5809,Europe/Moscow
+RU,Bryansk,53.271,34.3214,Europe/Moscow
+RU,Cheboksary,56.1322,47.246,Europe/Moscow
+RU,Chelyabinsk,55.1611,61.4288,Asia/Yekaterinburg
+RU,Cherepovets,59.1333,37.9,Europe/Moscow
+RU,Chita,52.0431,113.4917,Asia/Chita
+RU,Irkutsk,52.2957,104.2908,Asia/Irkutsk
+RU,Ivanovo,56.9999,40.9726,Europe/Moscow
+RU,Izhevsk,56.8522,53.1986,Europe/Samara
+RU,Kaliningrad,54.7064,20.511,Europe/Kaliningrad
+RU,Kalininskiy,59.9967,30.3899,Europe/Moscow
+RU,Kaluga,54.5306,36.27,Europe/Moscow
+RU,Kazan,55.7887,49.1221,Europe/Moscow
+RU,Kemerovo,55.3542,86.1043,Asia/Novokuznetsk
+RU,Khabarovsk,48.462,135.0971,Asia/Vladivostok
+RU,Kirov,58.5981,49.6578,Europe/Kirov
+RU,Krasnodar,45.0453,38.9818,Europe/Moscow
+RU,Krasnogvargeisky,59.9731,30.4761,Europe/Moscow
+RU,Krasnoyarsk,56.0374,92.9314,Asia/Krasnoyarsk
+RU,Kurgan,55.449,65.3434,Asia/Yekaterinburg
+RU,Kursk,51.7269,36.1846,Europe/Moscow
+RU,Lipetsk,52.5876,39.5515,Europe/Moscow
+RU,Magnitogorsk,53.3981,59.0066,Asia/Yekaterinburg
+RU,Makhachkala,42.9778,47.5003,Europe/Moscow
+RU,Moscow,55.752,37.6178,Europe/Moscow
+RU,Naberezhnyye Chelny,55.7372,52.4196,Europe/Moscow
+RU,Nizhniy Novgorod,56.3287,44.002,Europe/Moscow
+RU,Nizhny Tagil,57.9194,59.965,Asia/Yekaterinburg
+RU,Novokuznetsk,53.7575,87.136,Asia/Novokuznetsk
+RU,Novosibirsk,55.0226,82.9317,Asia/Novosibirsk
+RU,Omsk,54.9924,73.3686,Asia/Omsk
+RU,Orenburg,51.7671,55.0988,Asia/Yekaterinburg
+RU,Orël,52.9688,36.0791,Europe/Moscow
+RU,Penza,53.1957,45.0108,Europe/Moscow
+RU,Perm,58.0105,56.2502,Asia/Yekaterinburg
+RU,Rostov-on-Don,47.22,39.7077,Europe/Moscow
+RU,Ryazan’,54.627,39.7041,Europe/Moscow
+RU,Saint Petersburg,59.9386,30.3141,Europe/Moscow
+RU,Samara,53.2077,50.1355,Europe/Samara
+RU,Saransk,54.1848,45.1717,Europe/Moscow
+RU,Saratov,51.5405,45.9901,Europe/Saratov
+RU,Smolensk,54.7783,32.0509,Europe/Moscow
+RU,Sochi,43.597,39.7248,Europe/Moscow
+RU,Stavropol,45.0344,41.9642,Europe/Moscow
+RU,Surgut,61.2576,73.4177,Asia/Yekaterinburg
+RU,Tolyatti,53.5303,49.3461,Europe/Samara
+RU,Tomsk,56.5005,84.9822,Asia/Tomsk
+RU,Tula,54.1961,37.6182,Europe/Moscow
+RU,Tver,56.8584,35.9006,Europe/Moscow
+RU,Tyumen,57.1522,65.5272,Asia/Yekaterinburg
+RU,Ufa,54.7431,55.9678,Asia/Yekaterinburg
+RU,Ulan-Ude,51.8265,107.5998,Asia/Irkutsk
+RU,Ulyanovsk,54.3282,48.3866,Europe/Ulyanovsk
+RU,Vladikavkaz,43.041,44.6699,Europe/Moscow
+RU,Vladimir,56.1385,40.3998,Europe/Moscow
+RU,Vladivostok,43.1056,131.8735,Asia/Vladivostok
+RU,Volgograd,48.7138,44.4976,Europe/Volgograd
+RU,Vologda,59.2239,39.884,Europe/Moscow
+RU,Volzhsky,48.7858,44.7797,Europe/Volgograd
+RU,Voronezh,51.6683,39.192,Europe/Moscow
+RU,Yaroslavl,57.6299,39.8737,Europe/Moscow
+RU,Yekaterinburg,56.8573,60.6153,Asia/Yekaterinburg
+RW,Kigali,-1.95,30.0588,Africa/Kigali
+SA,Al Kharj,24.1554,47.3346,Asia/Riyadh
+SA,Buraydah,26.326,43.975,Asia/Riyadh
+SA,Dammam,26.4344,50.1033,Asia/Riyadh
+SA,Ha'il,27.5219,41.6907,Asia/Riyadh
+SA,Jeddah,21.4901,39.1862,Asia/Riyadh
+SA,Khamis Mushait,18.3,42.7333,Asia/Riyadh
+SA,Madinah,24.4686,39.6142,Asia/Riyadh
+SA,Makkah,21.4266,39.8256,Asia/Riyadh
+SA,Najrān,17.4933,44.1277,Asia/Riyadh
+SA,Riyadh,24.6877,46.7219,Asia/Riyadh
+SA,Sulţānah,24.4926,39.5857,Asia/Riyadh
+SA,Tabuk,28.3998,36.5715,Asia/Riyadh
+SA,Ta’if,21.2703,40.4158,Asia/Riyadh
+SD,Al Qadarif,14.0349,35.3834,Africa/Khartoum
+SD,El Obeid,13.1842,30.2167,Africa/Khartoum
+SD,Kassala,15.451,36.4,Africa/Khartoum
+SD,Khartoum,15.5518,32.5324,Africa/Khartoum
+SD,Khartoum North,15.6493,32.5346,Africa/Khartoum
+SD,Kosti,13.1629,32.6635,Africa/Khartoum
+SD,Nyala,12.0489,24.8807,Africa/Khartoum
+SD,Omdurman,15.6445,32.4777,Africa/Khartoum
+SD,Port Sudan,19.6175,37.2164,Africa/Khartoum
+SD,Wad Medani,14.4012,33.5199,Africa/Khartoum
+SE,Gothenburg,57.7072,11.9668,Europe/Stockholm
+SE,Malmö,55.6059,13.0007,Europe/Stockholm
+SE,Stockholm,59.3294,18.0687,Europe/Stockholm
+SG,Singapore,1.2897,103.8501,Asia/Singapore
+SK,Bratislava,48.1482,17.1067,Europe/Bratislava
+SL,Freetown,8.4871,-13.2356,Africa/Freetown
+SN,Dakar,14.6937,-17.4441,Africa/Dakar
+SN,Guédiawaye,14.7745,-17.4021,Africa/Dakar
+SN,Pikine,14.7646,-17.3907,Africa/Dakar
+SN,Thiès,14.7894,-16.926,Africa/Dakar
+SN,Touba,14.8623,-15.8753,Africa/Dakar
+SO,Borama,9.9361,43.1828,Africa/Mogadishu
+SO,Hargeysa,9.56,44.065,Africa/Mogadishu
+SO,Mogadishu,2.0371,45.3438,Africa/Mogadishu
+SS,Juba,4.8517,31.5825,Africa/Juba
+SS,Winejok,9.0122,27.5708,Africa/Juba
+SV,San Salvador,13.6893,-89.1872,America/El_Salvador
+SV,Soyapango,13.7102,-89.1399,America/El_Salvador
+SY,Al Ḩasakah,36.5024,40.7477,Asia/Damascus
+SY,Aleppo,36.2012,37.1612,Asia/Damascus
+SY,Ar Raqqah,35.9528,39.0079,Asia/Damascus
+SY,Damascus,33.5102,36.2913,Asia/Damascus
+SY,Homs,34.724,36.7256,Asia/Damascus
+SY,Latakia,35.5312,35.7909,Asia/Damascus
+SY,Ţarţūs,34.889,35.8866,Asia/Damascus
+SY,Ḩamāh,35.1318,36.7578,Asia/Damascus
+TD,N'Djamena,12.1067,15.0444,Africa/Ndjamena
+TG,Lomé,6.1287,1.2215,Africa/Lome
+TH,Bangkok,13.754,100.5014,Asia/Bangkok
+TH,Samut Prakan,13.5976,100.5972,Asia/Bangkok
+TJ,Dushanbe,38.5358,68.779,Asia/Dushanbe
+TM,Ashgabat,37.95,58.3833,Asia/Ashgabat
+TN,Tunis,36.819,10.1658,Africa/Tunis
+TR,Adana,36.9862,35.3253,Europe/Istanbul
+TR,Aksaray,38.3725,34.0254,Europe/Istanbul
+TR,Alanya,36.5438,31.9998,Europe/Istanbul
+TR,Ankara,39.9199,32.8543,Europe/Istanbul
+TR,Antakya,36.2066,36.1572,Europe/Istanbul
+TR,Antalya,36.9081,30.6956,Europe/Istanbul
+TR,Ataşehir,40.9833,29.1167,Europe/Istanbul
+TR,Bahçelievler,41.0023,28.8598,Europe/Istanbul
+TR,Batikent,39.9683,32.7308,Europe/Istanbul
+TR,Batman,37.8874,41.1322,Europe/Istanbul
+TR,Bağcılar,41.039,28.8567,Europe/Istanbul
+TR,Beylikdüzü,40.982,28.6399,Europe/Istanbul
+TR,Bursa,40.1956,29.0601,Europe/Istanbul
+TR,Denizli,37.7742,29.0875,Europe/Istanbul
+TR,Diyarbakır,37.9136,40.2172,Europe/Istanbul
+TR,Elazığ,38.6743,39.2232,Europe/Istanbul
+TR,Erzurum,39.9086,41.2769,Europe/Istanbul
+TR,Esenler,41.0435,28.8762,Europe/Istanbul
+TR,Esenyurt,41.027,28.6773,Europe/Istanbul
+TR,Eskişehir,39.7767,30.5206,Europe/Istanbul
+TR,Fatih,41.0225,28.9408,Europe/Istanbul
+TR,Gaziantep,37.0594,37.3825,Europe/Istanbul
+TR,Istanbul,41.0138,28.9497,Europe/Istanbul
+TR,İzmir,38.4127,27.1384,Europe/Istanbul
+TR,Kahramanmaraş,37.5847,36.9264,Europe/Istanbul
+TR,Karabağlar,38.382,27.132,Europe/Istanbul
+TR,Karşıyaka,38.4577,27.1142,Europe/Istanbul
+TR,Kayseri,38.7322,35.4853,Europe/Istanbul
+TR,Konak,38.4,27.1,Europe/Istanbul
+TR,Konya,37.8713,32.4846,Europe/Istanbul
+TR,Küçükçekmece,40.991,28.7712,Europe/Istanbul
+TR,Malatya,38.3502,38.3167,Europe/Istanbul
+TR,Maltepe,40.9357,29.1551,Europe/Istanbul
+TR,Mersin,36.812,34.6389,Europe/Istanbul
+TR,Muratpaşa,36.8916,30.765,Europe/Istanbul
+TR,Nilüfer,40.214,28.9157,Europe/Istanbul
+TR,Samsun,41.2798,36.3361,Europe/Istanbul
+TR,Sancaktepe,41.0024,29.2319,Europe/Istanbul
+TR,Sultanbeyli,40.9607,29.2707,Europe/Istanbul
+TR,Sultangazi,41.1065,28.8685,Europe/Istanbul
+TR,Tarsus,36.9177,34.8928,Europe/Istanbul
+TR,Umraniye,41.0164,29.1248,Europe/Istanbul
+TR,Uşak,38.6735,29.4058,Europe/Istanbul
+TR,Van,38.4946,43.3832,Europe/Istanbul
+TR,Çankaya,39.9179,32.8627,Europe/Istanbul
+TR,Üsküdar,41.0227,29.0137,Europe/Istanbul
+TR,Şanlıurfa,37.1671,38.7939,Europe/Istanbul
+TR,Şişli,41.0605,28.9872,Europe/Istanbul
+TW,Banqiao,25.0143,121.4672,Asia/Taipei
+TW,Fengshan,22.6266,120.3613,Asia/Taipei
+TW,Hsinchu,24.8036,120.9686,Asia/Taipei
+TW,Kaohsiung,22.6163,120.3133,Asia/Taipei
+TW,Keelung,25.1309,121.7409,Asia/Taipei
+TW,New Taipei City,25.062,121.457,Asia/Taipei
+TW,Taichung,24.1469,120.6839,Asia/Taipei
+TW,Tainan,22.9908,120.2133,Asia/Taipei
+TW,Taipei,25.0531,121.5264,Asia/Taipei
+TW,Taoyuan,24.9937,121.297,Asia/Taipei
+TZ,Arusha,-3.3667,36.6833,Africa/Dar_es_Salaam
+TZ,Dar es Salaam,-6.8235,39.2695,Africa/Dar_es_Salaam
+TZ,Dodoma,-6.1722,35.7395,Africa/Dar_es_Salaam
+TZ,Geita,-2.8725,32.2325,Africa/Dar_es_Salaam
+TZ,Kahama,-3.8333,32.6,Africa/Dar_es_Salaam
+TZ,Mbeya,-8.9,33.45,Africa/Dar_es_Salaam
+TZ,Morogoro,-6.821,37.6612,Africa/Dar_es_Salaam
+TZ,Mwanza,-2.5167,32.9,Africa/Dar_es_Salaam
+TZ,Sumbawanga,-7.9667,31.6167,Africa/Dar_es_Salaam
+TZ,Tabora,-5.0162,32.8266,Africa/Dar_es_Salaam
+TZ,Tanga,-5.0689,39.0988,Africa/Dar_es_Salaam
+TZ,Zanzibar,-6.1639,39.1979,Africa/Dar_es_Salaam
+UA,Darnytsya,50.416,30.6953,Europe/Kyiv
+UA,Desna,50.5221,30.6823,Europe/Kyiv
+UA,Dnipro,48.4666,35.0407,Europe/Kyiv
+UA,Dniprovskyi,50.4537,30.6015,Europe/Kyiv
+UA,Donetsk,48.023,37.8022,Europe/Kyiv
+UA,Kharkiv,49.9818,36.2548,Europe/Kyiv
+UA,Kryvyy Rih,47.9057,33.394,Europe/Kyiv
+UA,Kyiv,50.4547,30.5238,Europe/Kyiv
+UA,Luhansk,48.5681,39.3055,Europe/Kyiv
+UA,Lviv,49.8383,24.0232,Europe/Kyiv
+UA,Makiyivka,48.0478,37.9258,Europe/Kyiv
+UA,Mykolayiv,46.9763,31.993,Europe/Kyiv
+UA,Odesa,46.4857,30.7438,Europe/Kyiv
+UA,Pravyi Bereh,47.115,37.5852,Europe/Kyiv
+UA,Saltivka,50.0221,36.349,Europe/Kyiv
+UA,Sevastopol,44.608,33.5213,Europe/Simferopol
+UA,Simferopol,44.9572,34.1108,Europe/Simferopol
+UA,Vinnytsya,49.2322,28.4687,Europe/Kyiv
+UA,Zaporizhzhya,47.8517,35.1171,Europe/Kyiv
+UG,Bunamwaya,0.2534,32.5572,Africa/Kampala
+UG,Kampala,0.3163,32.5822,Africa/Kampala
+UG,Kira,0.4,32.6333,Africa/Kampala
+UG,Nansana,0.3639,32.5286,Africa/Kampala
+US,Abilene,32.4487,-99.7331,America/Chicago
+US,Akron,41.0814,-81.519,America/New_York
+US,Albany,42.6526,-73.7562,America/New_York
+US,Albuquerque,35.0845,-106.6511,America/Denver
+US,Alexandria,38.8048,-77.0469,America/New_York
+US,Alhambra,33.4984,-112.1343,America/Phoenix
+US,Allentown,40.6084,-75.4902,America/New_York
+US,Amarillo,35.222,-101.8313,America/Chicago
+US,Amherst,42.9784,-78.7998,America/New_York
+US,Anaheim,33.8353,-117.9145,America/Los_Angeles
+US,Anchorage,61.2181,-149.9003,America/Anchorage
+US,Ann Arbor,42.2776,-83.7409,America/Detroit
+US,Antioch,38.0049,-121.8058,America/Los_Angeles
+US,Arlington,32.7357,-97.1081,America/Chicago
+US,Arvada,39.8028,-105.0875,America/Denver
+US,Astoria,40.7721,-73.9301,America/New_York
+US,Athens,33.9609,-83.3779,America/New_York
+US,Atlanta,33.749,-84.388,America/New_York
+US,Aurora,39.7294,-104.8319,America/Denver
+US,Austin,30.2672,-97.7431,America/Chicago
+US,Bakersfield,35.3733,-119.0187,America/Los_Angeles
+US,Baltimore,39.2904,-76.6122,America/New_York
+US,Baton Rouge,30.4433,-91.1875,America/Chicago
+US,Beaumont,30.0861,-94.1018,America/Chicago
+US,Bellevue,47.6104,-122.2007,America/Los_Angeles
+US,Berkeley,37.8716,-122.2728,America/Los_Angeles
+US,Billings,45.7833,-108.5007,America/Denver
+US,Birmingham,33.5207,-86.8025,America/Chicago
+US,Boise,43.6135,-116.2035,America/Boise
+US,Borough Park,40.634,-73.9968,America/New_York
+US,Boston,42.3584,-71.0598,America/New_York
+US,Boulder,40.015,-105.2706,America/Denver
+US,Brandon,27.9378,-82.2859,America/New_York
+US,Bridgeport,41.1792,-73.1894,America/New_York
+US,Broken Arrow,36.0526,-95.7908,America/Chicago
+US,Brooklyn,40.6501,-73.9496,America/New_York
+US,Brownsville,25.9017,-97.4975,America/Chicago
+US,Buffalo,42.8865,-78.8784,America/New_York
+US,Burbank,34.1808,-118.309,America/Los_Angeles
+US,Bushwick,40.6943,-73.9188,America/New_York
+US,Cambridge,42.3751,-71.1056,America/New_York
+US,Cape Coral,26.5629,-81.9495,America/New_York
+US,Carlsbad,33.1581,-117.3506,America/Los_Angeles
+US,Carrollton,32.9537,-96.8903,America/Chicago
+US,Cary,35.7915,-78.7811,America/New_York
+US,Cedar Rapids,42.0083,-91.6441,America/Chicago
+US,Centennial,39.5792,-104.8769,America/Denver
+US,Chandler,33.3062,-111.8413,America/Phoenix
+US,Charleston,32.7763,-79.9327,America/New_York
+US,Charlotte,35.2271,-80.8431,America/New_York
+US,Chattanooga,35.0456,-85.3097,America/New_York
+US,Chesapeake,36.819,-76.2749,America/New_York
+US,Chicago,41.85,-87.65,America/Chicago
+US,Chico,39.7285,-121.8375,America/Los_Angeles
+US,Chinatown,37.7966,-122.4086,America/Los_Angeles
+US,Chula Vista,32.6401,-117.0842,America/Los_Angeles
+US,Cincinnati,39.1271,-84.5144,America/New_York
+US,Clarksville,36.5298,-87.3594,America/Chicago
+US,Clearwater,27.9658,-82.8001,America/New_York
+US,Cleveland,41.4995,-81.6954,America/New_York
+US,Clovis,36.8252,-119.7029,America/Los_Angeles
+US,College Station,30.628,-96.3344,America/Chicago
+US,Colorado Springs,38.8339,-104.8214,America/Denver
+US,Columbia,34.0007,-81.0348,America/New_York
+US,Columbus,39.9612,-82.9988,America/New_York
+US,Concord,37.978,-122.0311,America/Los_Angeles
+US,Coral Springs,26.2712,-80.2706,America/New_York
+US,Corona,33.8753,-117.5664,America/Los_Angeles
+US,Corpus Christi,27.8006,-97.3964,America/Chicago
+US,Costa Mesa,33.6411,-117.9187,America/Los_Angeles
+US,Cypress,29.9691,-95.6972,America/Chicago
+US,Dallas,32.7831,-96.8067,America/Chicago
+US,Daly City,37.7058,-122.4619,America/Los_Angeles
+US,Davenport,41.5236,-90.5776,America/Chicago
+US,Davie,26.0629,-80.2331,America/New_York
+US,Dayton,39.7589,-84.1916,America/New_York
+US,Deer Valley,33.6839,-112.1349,America/Phoenix
+US,Denton,33.2148,-97.1331,America/Chicago
+US,Denver,39.7392,-104.9847,America/Denver
+US,Des Moines,41.6005,-93.6091,America/Chicago
+US,Detroit,42.3314,-83.0457,America/Detroit
+US,Downey,33.94,-118.1326,America/Los_Angeles
+US,Durham,35.994,-78.8986,America/New_York
+US,East Chattanooga,35.0654,-85.2491,America/New_York
+US,East Flatbush,40.6537,-73.9304,America/New_York
+US,East Hampton,37.0374,-76.3316,America/New_York
+US,East Harlem,40.7947,-73.9425,America/New_York
+US,East Independence,39.0956,-94.3552,America/Chicago
+US,East Los Angeles,34.0239,-118.172,America/Los_Angeles
+US,East New York,40.6668,-73.8824,America/New_York
+US,Edison,40.5187,-74.4121,America/New_York
+US,El Cajon,32.7948,-116.9625,America/Los_Angeles
+US,El Monte,34.0686,-118.0276,America/Los_Angeles
+US,El Paso,31.7587,-106.4869,America/Denver
+US,Elgin,42.0373,-88.2812,America/Chicago
+US,Elizabeth,40.664,-74.2107,America/New_York
+US,Elk Grove,38.4088,-121.3716,America/Los_Angeles
+US,Elmhurst,40.7365,-73.8779,America/New_York
+US,Enterprise,36.0252,-115.2419,America/Los_Angeles
+US,Escondido,33.1192,-117.0864,America/Los_Angeles
+US,Eugene,44.0521,-123.0867,America/Los_Angeles
+US,Evansville,37.9748,-87.5559,America/Chicago
+US,Everett,47.979,-122.2021,America/Los_Angeles
+US,Fairfield,38.2494,-122.04,America/Los_Angeles
+US,Fargo,46.8772,-96.7898,America/Chicago
+US,Fayetteville,35.0527,-78.8784,America/New_York
+US,Fontana,34.0922,-117.4351,America/Los_Angeles
+US,Fort Collins,40.5853,-105.0844,America/Denver
+US,Fort Lauderdale,26.1223,-80.1434,America/New_York
+US,Fort Wayne,41.1306,-85.1289,America/Indiana/Indianapolis
+US,Fort Worth,32.7254,-97.3208,America/Chicago
+US,Fremont,37.5483,-121.9886,America/Los_Angeles
+US,Fresno,36.7477,-119.7724,America/Los_Angeles
+US,Frisco,33.1507,-96.8236,America/Chicago
+US,Fullerton,33.8703,-117.9253,America/Los_Angeles
+US,Gainesville,29.6516,-82.3248,America/New_York
+US,Garden Grove,33.7739,-117.9415,America/Los_Angeles
+US,Garland,32.9126,-96.6389,America/Chicago
+US,Gilbert,33.3528,-111.789,America/Phoenix
+US,Glendale,33.5386,-112.186,America/Phoenix
+US,Grand Prairie,32.746,-96.9978,America/Chicago
+US,Grand Rapids,42.9634,-85.6681,America/Detroit
+US,Gravesend,40.5976,-73.9651,America/New_York
+US,Greeley,40.4233,-104.7091,America/Denver
+US,Green Bay,44.5192,-88.0198,America/Chicago
+US,Greensboro,36.0726,-79.792,America/New_York
+US,Gresham,45.4982,-122.4315,America/Los_Angeles
+US,Hampton,37.0299,-76.3452,America/New_York
+US,Harlem,40.8079,-73.9454,America/New_York
+US,Hartford,41.7637,-72.6851,America/New_York
+US,Hayward,37.6688,-122.0808,America/Los_Angeles
+US,Henderson,36.0397,-114.9819,America/Los_Angeles
+US,Hialeah,25.8576,-80.2781,America/New_York
+US,High Point,35.9557,-80.0053,America/New_York
+US,Hillsboro,45.5229,-122.9898,America/Los_Angeles
+US,Hollywood,34.0983,-118.3267,America/Los_Angeles
+US,Honolulu,21.3069,-157.8583,Pacific/Honolulu
+US,Houston,29.7633,-95.3633,America/Chicago
+US,Huntington Beach,33.6603,-117.9992,America/Los_Angeles
+US,Huntsville,34.7304,-86.5859,America/Chicago
+US,Independence,39.0911,-94.4155,America/Chicago
+US,Indianapolis,39.7684,-86.158,America/Indiana/Indianapolis
+US,Inglewood,33.9617,-118.3531,America/Los_Angeles
+US,Irvine,33.6695,-117.8231,America/Los_Angeles
+US,Irving,32.814,-96.9489,America/Chicago
+US,Jackson,32.2988,-90.1848,America/Chicago
+US,Jacksonville,30.3322,-81.6556,America/New_York
+US,Jamaica,40.6915,-73.8057,America/New_York
+US,Jersey City,40.7282,-74.0776,America/New_York
+US,Joliet,41.5252,-88.0834,America/Chicago
+US,Kansas City,39.0997,-94.5786,America/Chicago
+US,Kent,47.3809,-122.2348,America/Los_Angeles
+US,Killeen,31.1171,-97.7278,America/Chicago
+US,Knoxville,35.9606,-83.9207,America/New_York
+US,Koreatown,34.0578,-118.3009,America/Los_Angeles
+US,Lafayette,30.2241,-92.0198,America/Chicago
+US,Lakeland,28.0395,-81.9498,America/New_York
+US,Lakewood,39.7047,-105.0814,America/Denver
+US,Lancaster,34.698,-118.1367,America/Los_Angeles
+US,Lansing,42.7325,-84.5555,America/Detroit
+US,Laredo,27.5064,-99.5075,America/Chicago
+US,Las Cruces,32.3123,-106.7783,America/Denver
+US,Las Vegas,36.175,-115.1372,America/Los_Angeles
+US,Lewisville,33.0462,-96.9942,America/Chicago
+US,Lexington,37.9887,-84.4777,America/New_York
+US,Lexington-Fayette,38.0498,-84.4586,America/New_York
+US,Lincoln,40.8,-96.667,America/Chicago
+US,Little Rock,34.7465,-92.2896,America/Chicago
+US,Long Beach,33.767,-118.1892,America/Los_Angeles
+US,Los Angeles,34.0522,-118.2437,America/Los_Angeles
+US,Louisville,38.2542,-85.7594,America/Kentucky/Louisville
+US,Lowell,42.6334,-71.3162,America/New_York
+US,Lubbock,33.5779,-101.8552,America/Chicago
+US,Madison,43.0731,-89.4012,America/Chicago
+US,Manchester,42.9956,-71.4548,America/New_York
+US,Manhattan,40.7834,-73.9663,America/New_York
+US,Maryvale,33.502,-112.1776,America/Phoenix
+US,McAllen,26.2034,-98.23,America/Chicago
+US,McKinney,33.1976,-96.6153,America/Chicago
+US,Meads,38.4126,-82.7091,America/New_York
+US,Memphis,35.1495,-90.049,America/Chicago
+US,Mesa,33.4223,-111.8226,America/Phoenix
+US,Mesquite,32.7668,-96.5992,America/Chicago
+US,Metairie,29.9841,-90.1529,America/Chicago
+US,Metairie Terrace,29.9785,-90.164,America/Chicago
+US,Miami,25.7743,-80.1937,America/New_York
+US,Miami Gardens,25.942,-80.2456,America/New_York
+US,Midland,31.9974,-102.0779,America/Chicago
+US,Milwaukee,43.0389,-87.9065,America/Chicago
+US,Minneapolis,44.98,-93.2638,America/Chicago
+US,Miramar,25.9873,-80.2323,America/New_York
+US,Mobile,30.6944,-88.043,America/Chicago
+US,Modesto,37.6391,-120.9969,America/Los_Angeles
+US,Montgomery,32.3668,-86.3,America/Chicago
+US,Moreno Valley,33.9375,-117.2306,America/Los_Angeles
+US,Murfreesboro,35.8456,-86.3903,America/Chicago
+US,Murrieta,33.5539,-117.2139,America/Los_Angeles
+US,Naperville,41.7859,-88.1473,America/Chicago
+US,Nashville,36.1659,-86.7844,America/Chicago
+US,New Bedford,41.6353,-70.927,America/New_York
+US,New Haven,41.3081,-72.9282,America/New_York
+US,New Orleans,29.9547,-90.0751,America/Chicago
+US,New South Memphis,35.0868,-90.0568,America/Chicago
+US,New York City,40.7143,-74.006,America/New_York
+US,Newark,40.7357,-74.1724,America/New_York
+US,Newport News,36.9804,-76.4297,America/New_York
+US,Norfolk,36.8468,-76.2852,America/New_York
+US,Norman,35.2226,-97.4395,America/Chicago
+US,North Charleston,32.8546,-79.9748,America/New_York
+US,North Las Vegas,36.1989,-115.1175,America/Los_Angeles
+US,North Peoria,40.7175,-89.5843,America/Chicago
+US,North Stamford,41.1382,-73.5435,America/New_York
+US,Norwalk,33.9022,-118.0817,America/Los_Angeles
+US,Oakland,37.8044,-122.2708,America/Los_Angeles
+US,Oceanside,33.1959,-117.3795,America/Los_Angeles
+US,Odessa,31.8457,-102.3676,America/Chicago
+US,Oklahoma City,35.4676,-97.5164,America/Chicago
+US,Olathe,38.8814,-94.8191,America/Chicago
+US,Omaha,41.2563,-95.9404,America/Chicago
+US,Ontario,34.0633,-117.6509,America/Los_Angeles
+US,Orange,33.7878,-117.8531,America/Los_Angeles
+US,Orlando,28.5383,-81.3792,America/New_York
+US,Overland Park,38.9822,-94.6708,America/Chicago
+US,Oxnard,34.1975,-119.177,America/Los_Angeles
+US,Palm Bay,28.0345,-80.5887,America/New_York
+US,Palmdale,34.5794,-118.1165,America/Los_Angeles
+US,Paradise,36.0972,-115.1467,America/Los_Angeles
+US,Pasadena,29.6911,-95.2091,America/Chicago
+US,Paterson,40.9168,-74.1718,America/New_York
+US,Pearland,29.5636,-95.2861,America/Chicago
+US,Pembroke Pines,26.0032,-80.2239,America/New_York
+US,Peoria,33.5806,-112.2374,America/Phoenix
+US,Philadelphia,39.9524,-75.1636,America/New_York
+US,Phoenix,33.4484,-112.074,America/Phoenix
+US,Pittsburgh,40.4406,-79.9959,America/New_York
+US,Plano,33.0198,-96.6989,America/Chicago
+US,Pomona,34.0553,-117.7523,America/Los_Angeles
+US,Pompano Beach,26.2379,-80.1248,America/New_York
+US,Port Saint Lucie,27.2939,-80.3503,America/New_York
+US,Portland,45.5234,-122.6762,America/Los_Angeles
+US,Providence,41.824,-71.4128,America/New_York
+US,Provo,40.2338,-111.6585,America/Denver
+US,Pueblo,38.2544,-104.6091,America/Denver
+US,Queens,40.6815,-73.8365,America/New_York
+US,Raleigh,35.7721,-78.6386,America/New_York
+US,Rancho Cucamonga,34.1064,-117.5931,America/Los_Angeles
+US,Reno,39.5296,-119.8138,America/Los_Angeles
+US,Renton,47.4829,-122.2171,America/Los_Angeles
+US,Rialto,34.1064,-117.3703,America/Los_Angeles
+US,Richardson,32.9482,-96.7297,America/Chicago
+US,Richmond,37.5538,-77.4603,America/New_York
+US,Riverside,33.9534,-117.3962,America/Los_Angeles
+US,Roanoke,37.271,-79.9414,America/New_York
+US,Rochester,43.1548,-77.6156,America/New_York
+US,Rockford,42.2711,-89.094,America/Chicago
+US,Roseville,38.7521,-121.288,America/Los_Angeles
+US,Round Rock,30.5083,-97.6789,America/Chicago
+US,Sacramento,38.5816,-121.4944,America/Los_Angeles
+US,Saint Paul,44.9444,-93.0933,America/Chicago
+US,Salem,44.9429,-123.0351,America/Los_Angeles
+US,Salinas,36.6777,-121.6555,America/Los_Angeles
+US,Salt Lake City,40.7608,-111.8911,America/Denver
+US,San Antonio,29.4241,-98.4936,America/Chicago
+US,San Bernardino,34.1083,-117.2898,America/Los_Angeles
+US,San Diego,32.7157,-117.1647,America/Los_Angeles
+US,San Francisco,37.7749,-122.4194,America/Los_Angeles
+US,San Jose,37.3394,-121.895,America/Los_Angeles
+US,San Mateo,37.563,-122.3255,America/Los_Angeles
+US,Sandy Springs,33.9243,-84.3785,America/New_York
+US,Santa Ana,33.7456,-117.8678,America/Los_Angeles
+US,Santa Clara,37.3541,-121.9552,America/Los_Angeles
+US,Santa Clarita,34.3917,-118.5426,America/Los_Angeles
+US,Santa Maria,34.953,-120.4357,America/Los_Angeles
+US,Santa Rosa,38.4405,-122.7144,America/Los_Angeles
+US,Savannah,32.0835,-81.0998,America/New_York
+US,Scottsdale,33.5092,-111.899,America/Phoenix
+US,Seattle,47.6062,-122.3321,America/Los_Angeles
+US,Sheepshead Bay,40.5912,-73.9446,America/New_York
+US,Shreveport,32.5251,-93.7502,America/Chicago
+US,Simi Valley,34.2694,-118.7815,America/Los_Angeles
+US,Sioux Falls,43.5437,-96.728,America/Chicago
+US,South Bend,41.6834,-86.25,America/Indiana/Indianapolis
+US,South Boston,42.3334,-71.0495,America/New_York
+US,South Fulton,33.5926,-84.6729,America/New_York
+US,Spokane,47.6597,-117.4291,America/Los_Angeles
+US,Spring Valley,36.108,-115.245,America/Los_Angeles
+US,Springfield,37.2153,-93.2982,America/Chicago
+US,St. Louis,38.6273,-90.1979,America/Chicago
+US,St. Petersburg,27.7709,-82.6793,America/New_York
+US,Stamford,41.0534,-73.5387,America/New_York
+US,Staten Island,40.5623,-74.1399,America/New_York
+US,Sterling Heights,42.5803,-83.0302,America/Detroit
+US,Stockton,37.9577,-121.2908,America/Los_Angeles
+US,Sunnyvale,37.3688,-122.0363,America/Los_Angeles
+US,Sunrise Manor,36.2111,-115.0731,America/Los_Angeles
+US,Sunset Park,40.6455,-74.0124,America/New_York
+US,Surprise,33.6306,-112.3332,America/Phoenix
+US,Syracuse,43.0481,-76.1474,America/New_York
+US,Tacoma,47.2529,-122.4443,America/Los_Angeles
+US,Tallahassee,30.4383,-84.2807,America/New_York
+US,Tampa,27.9475,-82.4584,America/New_York
+US,Temecula,33.4936,-117.1484,America/Los_Angeles
+US,Tempe,33.4148,-111.9093,America/Phoenix
+US,Tempe Junction,33.4142,-111.9435,America/Phoenix
+US,The Bronx,40.8499,-73.8664,America/New_York
+US,Thornton,39.868,-104.9719,America/Denver
+US,Thousand Oaks,34.1706,-118.8376,America/Los_Angeles
+US,Toledo,41.6639,-83.5552,America/New_York
+US,Topeka,39.0483,-95.678,America/Chicago
+US,Torrance,33.8359,-118.3406,America/Los_Angeles
+US,Tri-Cities,46.2454,-119.1962,America/Los_Angeles
+US,Tucson,32.2217,-110.9265,America/Phoenix
+US,Tulsa,36.154,-95.9928,America/Chicago
+US,Tuscaloosa,33.2098,-87.5692,America/Chicago
+US,Tyler,32.3513,-95.3011,America/Chicago
+US,Universal City,34.1389,-118.3534,America/Los_Angeles
+US,Upper West Side,40.7871,-73.9754,America/New_York
+US,Valencia,34.4436,-118.6095,America/Los_Angeles
+US,Vallejo,38.1041,-122.2566,America/Los_Angeles
+US,Van Nuys,34.1867,-118.449,America/Los_Angeles
+US,Vancouver,45.6387,-122.6615,America/Los_Angeles
+US,Victorville,34.5361,-117.2912,America/Los_Angeles
+US,Virginia Beach,36.8529,-75.978,America/New_York
+US,Visalia,36.3302,-119.2921,America/Los_Angeles
+US,Vista,33.2,-117.2425,America/Los_Angeles
+US,Waco,31.5493,-97.1467,America/Chicago
+US,Warren,42.4904,-83.013,America/Detroit
+US,Washington,38.8951,-77.0364,America/New_York
+US,Washington Heights,40.8501,-73.9354,America/New_York
+US,Waterbury,41.5581,-73.0515,America/New_York
+US,West Covina,34.0686,-117.939,America/Los_Angeles
+US,West Jordan,40.6097,-111.9391,America/Denver
+US,West Palm Beach,26.7153,-80.0534,America/New_York
+US,West Raleigh,35.7868,-78.6639,America/New_York
+US,West Valley City,40.6916,-112.0011,America/Denver
+US,Westminster,39.8366,-105.0372,America/Denver
+US,Wichita,37.6922,-97.3375,America/Chicago
+US,Wichita Falls,33.9137,-98.4934,America/Chicago
+US,Wilmington,34.2356,-77.946,America/New_York
+US,Winston-Salem,36.0999,-80.2442,America/New_York
+US,Worcester,42.2626,-71.8023,America/New_York
+US,Yonkers,40.9304,-73.8979,America/New_York
+UY,Montevideo,-34.9033,-56.1882,America/Montevideo
+UZ,Andijon,40.7834,72.3507,Asia/Tashkent
+UZ,Namangan,40.9983,71.6726,Asia/Tashkent
+UZ,Nukus,42.4586,59.6058,Asia/Samarkand
+UZ,Samarkand,39.6546,66.9644,Asia/Samarkand
+UZ,Tashkent,41.2647,69.2163,Asia/Tashkent
+UZ,Yunusobod,41.3714,69.2794,Asia/Tashkent
+VE,Barcelona,10.1384,-64.6877,America/Caracas
+VE,Barinas,8.6206,-70.231,America/Caracas
+VE,Barquisimeto,10.0647,-69.357,America/Caracas
+VE,Cabimas,10.3991,-71.4521,America/Caracas
+VE,Caracas,10.488,-66.8792,America/Caracas
+VE,Ciudad Bolívar,8.1237,-63.5469,America/Caracas
+VE,Ciudad Guayana,8.3512,-62.641,America/Caracas
+VE,Cumaná,10.4639,-64.1786,America/Caracas
+VE,Maracaibo,10.6423,-71.6109,America/Caracas
+VE,Maracay,10.2497,-67.5948,America/Caracas
+VE,Maturín,9.7457,-63.1832,America/Caracas
+VE,Mérida,8.579,-71.1692,America/Caracas
+VE,Petare,10.4768,-66.8079,America/Caracas
+VE,Puerto La Cruz,10.2138,-64.6328,America/Caracas
+VE,Turmero,10.2286,-67.4742,America/Caracas
+VE,Valencia,10.1615,-68.0004,America/Caracas
+VN,An Nhơn,13.8858,109.1082,Asia/Ho_Chi_Minh
+VN,Biên Hòa,10.9447,106.8243,Asia/Ho_Chi_Minh
+VN,Buôn Ma Thuột,12.6675,108.0378,Asia/Ho_Chi_Minh
+VN,Bình Thạnh,10.811,106.706,Asia/Ho_Chi_Minh
+VN,Bắc Giang,21.2731,106.1946,Asia/Bangkok
+VN,Bắc Từ Liêm,21.0653,105.7466,Asia/Ho_Chi_Minh
+VN,Bến Cát,11.15,106.6,Asia/Ho_Chi_Minh
+VN,Chợ Lớn,10.75,106.65,Asia/Ho_Chi_Minh
+VN,Cần Thơ,10.0371,105.7883,Asia/Ho_Chi_Minh
+VN,Da Nang,16.0678,108.2208,Asia/Ho_Chi_Minh
+VN,Dĩ An,10.9068,106.7694,Asia/Ho_Chi_Minh
+VN,Gia Lâm,21.02,105.939,Asia/Bangkok
+VN,Hai Bà Trưng,21.0134,105.8477,Asia/Bangkok
+VN,Haiphong,20.8648,106.6834,Asia/Bangkok
+VN,Hanoi,21.0245,105.8412,Asia/Bangkok
+VN,Ho Chi Minh City,10.823,106.6296,Asia/Ho_Chi_Minh
+VN,Huế,16.4619,107.5955,Asia/Bangkok
+VN,Long Bien,21.0333,105.9,Asia/Bangkok
+VN,Nam Định,20.4339,106.1773,Asia/Bangkok
+VN,Nghi Sơn,19.3275,105.8214,Asia/Bangkok
+VN,Nha Trang,12.2451,109.1943,Asia/Ho_Chi_Minh
+VN,Qui Nhon,13.7765,109.2237,Asia/Ho_Chi_Minh
+VN,Quận Mười,10.7682,106.6663,Asia/Ho_Chi_Minh
+VN,Quận Mười Một,10.7638,106.6436,Asia/Ho_Chi_Minh
+VN,Rạch Giá,10.0124,105.0809,Asia/Ho_Chi_Minh
+VN,Thanh Hóa,19.8,105.7667,Asia/Bangkok
+VN,Thuận An,10.9239,106.7143,Asia/Ho_Chi_Minh
+VN,Thái Nguyên,21.5942,105.8482,Asia/Bangkok
+VN,Thủ Dầu Một,10.9804,106.6519,Asia/Ho_Chi_Minh
+VN,Thủ Đức,10.8486,106.7721,Asia/Ho_Chi_Minh
+VN,Vinh,18.6734,105.6923,Asia/Bangkok
+VN,Việt Trì,21.3227,105.402,Asia/Bangkok
+VN,Vũng Tàu,10.346,107.0843,Asia/Ho_Chi_Minh
+VN,Đống Đa,21.013,105.825,Asia/Bangkok
+XK,Pristina,42.6727,21.1669,Europe/Belgrade
+YE,Aden,12.7796,45.0385,Asia/Aden
+YE,Al Ḩudaydah,14.7978,42.9545,Asia/Aden
+YE,Ibb,13.9667,44.1833,Asia/Aden
+YE,Mukalla,14.5425,49.1242,Asia/Aden
+YE,Sanaa,15.3545,44.2065,Asia/Aden
+YE,Taiz,13.5795,44.0209,Asia/Aden
+ZA,Benoni,-26.1885,28.3208,Africa/Johannesburg
+ZA,Bloemfontein,-29.1211,26.214,Africa/Johannesburg
+ZA,Boksburg,-26.212,28.2596,Africa/Johannesburg
+ZA,Botshabelo,-29.2674,26.726,Africa/Johannesburg
+ZA,Brakpan,-26.2366,28.3694,Africa/Johannesburg
+ZA,Cape Town,-33.9258,18.4232,Africa/Johannesburg
+ZA,Diepsloot,-25.9331,28.0121,Africa/Johannesburg
+ZA,Durban,-29.8579,31.0292,Africa/Johannesburg
+ZA,East London,-33.0153,27.9116,Africa/Johannesburg
+ZA,Emalahleni,-25.8713,29.2332,Africa/Johannesburg
+ZA,Evaton,-26.5333,27.85,Africa/Johannesburg
+ZA,Gqeberha,-33.9611,25.6149,Africa/Johannesburg
+ZA,Johannesburg,-26.2023,28.0436,Africa/Johannesburg
+ZA,Krugersdorp,-26.0858,27.7752,Africa/Johannesburg
+ZA,Newcastle,-27.758,29.9318,Africa/Johannesburg
+ZA,Pietermaritzburg,-29.6168,30.3928,Africa/Johannesburg
+ZA,Pretoria,-25.7449,28.1878,Africa/Johannesburg
+ZA,Randburg,-26.0941,28.0012,Africa/Johannesburg
+ZA,Roodepoort,-26.1625,27.8725,Africa/Johannesburg
+ZA,Rustenburg,-25.6676,27.2421,Africa/Johannesburg
+ZA,Soshanguve,-25.4729,28.0992,Africa/Johannesburg
+ZA,Soweto,-26.2678,27.8585,Africa/Johannesburg
+ZA,Thembisa,-25.9964,28.2268,Africa/Johannesburg
+ZA,Vereeniging,-26.6731,27.9261,Africa/Johannesburg
+ZA,Welkom,-27.9774,26.7351,Africa/Johannesburg
+ZM,Chipata,-13.6333,32.65,Africa/Lusaka
+ZM,Kitwe,-12.8024,28.2132,Africa/Lusaka
+ZM,Lusaka,-15.4067,28.2871,Africa/Lusaka
+ZM,Ndola,-12.9587,28.6366,Africa/Lusaka
+ZM,Solwezi,-12.1688,26.3894,Africa/Lusaka
+ZW,Bulawayo,-20.15,28.5833,Africa/Harare
+ZW,Chitungwiza,-18.0127,31.0755,Africa/Harare
+ZW,Harare,-17.8277,31.0534,Africa/Harare
