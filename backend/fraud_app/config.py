@@ -1,13 +1,27 @@
 from functools import lru_cache
+from typing import Annotated, Literal
 
-from pydantic_settings import BaseSettings
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode
 
 
 class Settings(BaseSettings):
-    """Read from environment variables. No defaults, so a missing value stops the app."""
+    """Read from environment variables. A missing required value stops the app."""
 
     database_url: str
     cache_url: str
+    # Addresses the web page is served from. Requests that change data must come from one.
+    allowed_origins: Annotated[list[str], NoDecode]
+    # "local" keeps accounts in our own database, for development. AWS uses Cognito (stage 5).
+    sign_in: Literal["local"]
+    demo_show_risk: bool = False
+    # Turned off only for http://localhost, where Safari refuses Secure cookies.
+    cookie_secure: bool = True
+
+    @field_validator("allowed_origins", mode="before")
+    @classmethod
+    def split(cls, value: str | list[str]) -> list[str]:
+        return value.split(",") if isinstance(value, str) else value
 
 
 @lru_cache

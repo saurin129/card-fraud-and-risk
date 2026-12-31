@@ -5,10 +5,12 @@ charges take the same path as a real submission. Running it again adds nothing.
 """
 
 import os
+import uuid
 from datetime import UTC, date, datetime, timedelta
 
 import psycopg
 
+from fraud_app.auth.local import SCHEMA, hash_password
 from fraud_app.db.charges import add_history, check_charge
 from fraud_app.db.session import acting_as
 from fraud_app.scoring.places import find_place
@@ -52,7 +54,24 @@ def seed(owner_url: str, app_url: str, day: date) -> bool:
     return True
 
 
+def add_local_accounts(owner_url: str, password: str) -> None:
+    """Let the mock people sign in on this computer, all with the same password."""
+    with psycopg.connect(owner_url) as connection:
+        connection.execute(SCHEMA)
+        waiting = connection.execute("SELECT id, username FROM users WHERE cognito_sub IS NULL")
+        for user_id, username in waiting.fetchall():
+            sub = str(uuid.uuid4())
+            connection.execute(
+                "INSERT INTO local_accounts (sub, username, email, password_hash, confirmed) "
+                "VALUES (%s, %s, %s, %s, true)",
+                [sub, username, f"{username}@example.com", hash_password(password)],
+            )
+            connection.execute("UPDATE users SET cognito_sub = %s WHERE id = %s", [sub, user_id])
+
+
 if __name__ == "__main__":
     yesterday = datetime.now(UTC).date() - timedelta(days=1)
     added = seed(os.environ["OWNER_DATABASE_URL"], os.environ["DATABASE_URL"], yesterday)
+    if local_password := os.environ.get("LOCAL_DEMO_PASSWORD"):
+        add_local_accounts(os.environ["OWNER_DATABASE_URL"], local_password)
     print("Mock data added." if added else "Mock data is already there.")

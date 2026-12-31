@@ -4,7 +4,7 @@ Everything here runs inside `acting_as(...)`, so the database itself limits it t
 """
 
 from collections.abc import Iterable
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from psycopg.types.json import Jsonb
@@ -37,6 +37,20 @@ def _values(t: Transaction, user_id: int, status: str, source: str, key: str) ->
     ]
 
 
+def lock_person(db: Connection, user_id: int) -> None:
+    """Make other saves for this person wait until this database transaction ends."""
+    db.execute("SELECT pg_advisory_xact_lock(7262, %s)", [user_id % 2**31])
+
+
+def all_charges(db: Connection, user_id: int) -> list[Transaction]:
+    rows = db.execute(
+        f"SELECT occurred_at, local_offset_minutes, {_COLUMNS} "  # noqa: S608 - fixed names
+        "FROM transactions WHERE user_id = %s",
+        [user_id],
+    )
+    return [_transaction(row) for row in rows]
+
+
 def add_history(
     db: Connection, user_id: int, rows: Iterable[tuple[str, Transaction]], source: str
 ) -> None:
@@ -51,6 +65,14 @@ def _transaction(row: dict[str, Any]) -> Transaction:
     return Transaction(occurred_at=row["occurred_at"].astimezone(local), **fields)
 
 
+def _is_normal(row: dict[str, Any], day_before: datetime) -> bool:
+    if row["status"] != "posted" or row["state"] == "open":
+        return False
+    # A charge we checked waits a day unless an analyst cleared it. Otherwise the first small
+    # purchase of a run of fraud would make the next ones look familiar.
+    return not row["checked"] or row["state"] == "cleared" or row["occurred_at"] < day_before
+
+
 def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     """What was known just before the given charge. Charges at the same moment go by id."""
     user = db.execute("SELECT * FROM users WHERE id = %s", [user_id]).fetchone()
@@ -63,8 +85,10 @@ def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     at = charge["occurred_at"]
     rows = db.execute(
         f"""
-        SELECT t.occurred_at, t.local_offset_minutes, t.status, f.state, {_COLUMNS}
+        SELECT t.occurred_at, t.local_offset_minutes, t.status, f.state,
+               a.id IS NOT NULL AS checked, {_COLUMNS}
         FROM transactions t LEFT JOIN app_own_flag_states() f ON f.transaction_id = t.id
+             LEFT JOIN assessments a ON a.transaction_id = t.id
         WHERE t.user_id = %s AND (t.occurred_at, t.id) < (%s, %s)
           AND f.state IS DISTINCT FROM 'confirmed'
         ORDER BY t.occurred_at, t.id
@@ -81,9 +105,7 @@ def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     day_before = at - timedelta(hours=24)
     return Context(
         home=Home(home.country, user["home_currency"], home.lat, home.lon),
-        history=tuple(
-            _transaction(r) for r in rows if r["status"] == "posted" and r["state"] != "open"
-        ),
+        history=tuple(_transaction(r) for r in rows if _is_normal(r, day_before)),
         recent=tuple(_transaction(r) for r in rows if r["occurred_at"] >= day_before),
         prior_flags=prior["n"],
     )
@@ -93,6 +115,8 @@ def check_charge(
     db: Connection, user_id: int, charge: Transaction, *, source: str, dedupe_key: str
 ) -> tuple[int, Assessment] | None:
     """Save a pending charge with its scores and flag. None when the key was already used."""
+    # One charge at a time per person, so two at once cannot miss each other in the rules.
+    lock_person(db, user_id)
     row = db.execute(
         _INSERT + " RETURNING id", _values(charge, user_id, "pending", source, dedupe_key)
     ).fetchone()
@@ -132,4 +156,5 @@ def check_charge(
             "INSERT INTO flags (transaction_id, trigger, reason_codes) VALUES (%s, %s, %s)",
             [transaction_id, result.flag, [s.code for s in result.signals]],
         )
+    db.execute("SELECT app_post_if_low(%s)", [transaction_id])
     return transaction_id, result

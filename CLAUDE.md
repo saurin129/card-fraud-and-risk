@@ -1,6 +1,6 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stages 0 and 1 built (local setup, scoring, database, mock data). Next is stage 2. No AWS resources exist yet.**
+Single source of truth for this project. **Status: stages 0 to 2 built (local setup, scoring, database, mock data, API and sign-in). Next is stage 3, the pages. No AWS resources exist yet.**
 Last updated: 2026-12-31.
 
 ## 0. How to use this file
@@ -189,9 +189,9 @@ Columns, used for both upload and download:
 - `transaction_time` is ISO 8601 with an offset, for example `2026-11-03T18:42:00-06:00`.
 - `service_charge` is `yes` or `no`: whether the purchase amount already includes one. Blank means `no`.
 - `status` is `posted` or `pending`. **Posted rows are history. Pending rows are checked.** Blank means `posted`.
-- Limits: UTF-8, 5 MB, 5,000 rows. A sample file can be downloaded.
+- Limits: UTF-8, 5 MB, 5,000 rows, 50 pending rows, because each is scored during the request. 100 pending rows with a full history took 15 seconds on a fast computer, and API Gateway stops at 30. A sample file can be downloaded.
 - Upload shows a preview with row-level errors first. On confirm, valid rows are imported and rejected rows can be downloaded with reasons.
-- Uploading the same file twice adds nothing. The duplicate key includes an occurrence number, so two genuine identical purchases in one file are both kept.
+- Uploading the same file twice adds nothing, and neither does uploading a download, because rows are compared with every charge the person already has. The duplicate key includes an occurrence number, so two genuine identical purchases in one file are both kept.
 - Reject the file if a value looks like a real card number (13-19 digits that pass the Luhn check).
 - Download adds fraud score, fraud band and tip result. Risk is in the analyst's download only, even in demo mode.
 - On download, text cells starting with `=`, `+`, `-` or `@` are escaped so spreadsheets do not run them.
@@ -265,7 +265,7 @@ Tip percent = tip / purchase before tip. No tip gives no result. Checked in this
 ### What counts as history
 Only `posted` transactions of the same user, dated before the charge, and not confirmed as fraud. A flagged charge stays out until cleared, so fraud cannot teach the system that it is normal.
 
-**When a checked charge becomes `posted` (Default, built in stage 2):** Low band charges post when the final check finishes. Review and flagged charges stay `pending` and out of history. Clearing a flag posts the charge.
+**When a checked charge becomes `posted` (Default):** Low band charges post when the check finishes, but join history only 24 hours after the charge. Otherwise the first small purchase in a run of fraud would make the next ones look normal; a test caught this. Review and flagged charges stay `pending` and out of history. Clearing a flag posts the charge and it joins history at once.
 
 ## 7. Agentic AI flow
 
@@ -309,12 +309,12 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 |---|---|---|
 | Sign-in sessions | Yes | Main reason. Expire after 30 idle minutes, 8 hours at most |
 | Rate limits and daily agent caps | Yes | Must be counted across all instances |
-| Idempotency keys | Yes | Double-clicking Submit creates one charge; keep 24 hours |
-| Spending baseline per user | Yes | 10-minute expiry, cleared when history changes |
+| Idempotency keys | No | The unique `dedupe_key` in PostgreSQL does this and cannot expire |
+| Spending baseline per user | No | Reading the history takes milliseconds at this size. Add only if measured to be slow |
 | Recent-purchase counters | No | An indexed query is fast enough and always correct |
 | Exchange rates | No | Fixed table in the repository for the demo |
 
-If Valkey is lost, users sign in again and baselines come from PostgreSQL. No permanent data lives only in the cache.
+If Valkey is lost, users sign in again. No permanent data lives only in the cache.
 
 ## 10. Data model
 
@@ -327,11 +327,13 @@ If Valkey is lost, users sign in again and baselines come from PostgreSQL. No pe
 | `assessment_signals` | assessment_id, code, points, evidence |
 | `flags` | id, transaction_id, trigger (fraud, risk, both), reason_codes, state (open, cleared, confirmed) |
 | `flag_reviews` | flag_id, reviewer, decision, note, time. Analysts only, one row per decision, so earlier decisions are kept |
-| `imports` | id, user_id, s3_key, state, row counts, row errors |
+| `imports` | id, user_id, state, csv_text, summary, row_errors |
 | `agent_runs` | id, assessment_id, model, tool calls, tokens, duration, outcome |
 | `audit_log` | time, actor, action, target |
 
-- Built so far: `users`, `transactions`, `assessments`, `assessment_signals`, `bank_risk`, `flags`. Each other table is added in the stage that uses it.
+- All built except `agent_runs`, which comes in stage 4.
+- `imports` holds the uploaded text only between preview and confirm. Files are parsed and saved in the API for now. Decide in stage 5 whether S3 and the worker are still needed for uploads.
+- `local_accounts` exists only on a development computer (section 11).
 - `flags.trigger` shows whether risk caused a flag, so the API must leave it out of cardholder answers when `DEMO_SHOW_RISK` is off.
 - Tables are created by numbered SQL files in `backend/fraud_app/db/migrations/`, each run once. Never edit one that has been released; add a new one.
 - Money is stored as whole minor units with its currency. Some currencies have 0 or 3 decimals, so never assume 2.
@@ -346,15 +348,23 @@ If Valkey is lost, users sign in again and baselines come from PostgreSQL. No pe
 | `POST /api/auth/signup`, `/confirm`, `/login`, `/logout`, `/forgot`, `/reset` | Accounts | Public |
 | `GET /api/auth/username-available` | Live check, rate limited | Public |
 | `GET /api/me` | Current user and role | Signed in |
+| `PUT /api/me/home` | Home city and currency, asked after the first sign-in. Needed before a charge or upload | Cardholder |
+| `GET /api/reference` | Categories, currencies and cities for the form | Signed in |
 | `POST /api/charges` | Submit a charge, returns rule-based result | Cardholder |
 | `GET /api/assessments/{id}` | Poll for the final result | Owner, analyst |
 | `GET /api/transactions` | List and filter | Owner, analyst |
 | `GET /api/transactions/export` | CSV download | Owner, analyst |
-| `POST /api/imports`, `GET /api/imports/{id}`, `POST /api/imports/{id}/confirm` | CSV upload, preview, confirm | Cardholder |
-| `GET /api/analyst/flags`, `POST /api/analyst/flags/{id}/decision` | Queue and decision | Analyst |
+| `POST /api/imports`, `GET /api/imports/{id}`, `POST /api/imports/{id}/confirm` | CSV upload, preview, confirm. The request body is the file itself | Cardholder |
+| `GET /api/imports/{id}/errors`, `GET /api/imports/sample` | Rejected rows with reasons, sample file | Cardholder |
+| `GET /api/analyst/flags`, `GET /api/analyst/flags/{id}`, `POST /api/analyst/flags/{id}/decision` | Queue, case detail and decision | Analyst |
 | `GET /healthz` | Load balancer check | Internal |
 
-Asking for someone else's record returns 404, not 403, so IDs cannot be probed.
+Asking for someone else's record returns 404, not 403, so IDs cannot be probed. Analyst pages also return 404 to cardholders.
+
+- **Charges** need an `Idempotency-Key` header. Amounts are text, such as `"45.00"`.
+- **Errors** have `detail`: a sentence, or `{field, message}`, or a list of those. They never repeat what was typed.
+- **Sign-in service:** the API talks to a small interface, `auth/identity.py`. On a development computer `auth/local.py` keeps accounts in PostgreSQL and writes emailed codes to the API log (`make logs`). The Cognito version is written in stage 5, when there is a pool to test it against. The local version must never run on AWS.
+- **Limits:** sign-in 5 tries per username and address, 30 per address and 50 per username in 15 minutes; 5 code guesses in 15 minutes; 10 sign-ups an hour per address; 30 charges a minute and 20 uploads an hour per person.
 
 ## 12. Security
 
@@ -381,7 +391,7 @@ Asking for someone else's record returns 404, not 403, so IDs cannot be probed.
 **Application**
 - Session cookie holds a random ID only: `HttpOnly`, `Secure`, `SameSite=Lax`, new ID after sign-in. State-changing requests also check the `Origin` header.
 - Role comes from our database and is checked on the server for every request. Sign-up can only create cardholders.
-- Five failed sign-ins in 15 minutes slows that username and IP address.
+- Five failed sign-ins in 15 minutes blocks that username from that address until the time is up. A password reset ends every session.
 - Encryption at rest on RDS, S3, SQS, Valkey and disks; TLS for every connection. S3 blocks public access; uploads are deleted after 7 days.
 - No SSH. Administration uses Systems Manager Session Manager. Instances require IMDSv2.
 - Logs never contain passwords, session IDs, CSV contents or full prompts.
@@ -454,8 +464,8 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 |---|---|---|
 | 0 (**built**, not yet run on the Mac) | Repository, tools, local Docker Compose | One command starts app, PostgreSQL and Valkey on the Mac |
 | 1 (**built**) | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
-| 2 (**next**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
-| 3 | Front end | All screens and states work locally, including CSV both ways |
+| 2 (**built**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
+| 3 (**next**) | Front end | All screens and states work locally, including CSV both ways |
 | 4 | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
 | 5 | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
@@ -467,6 +477,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 **Monitoring:** CloudWatch logs and alarms for errors, unhealthy instances, dead-letter messages and agent fallbacks.
 
 ### Known hiccups to avoid
+- On a Mac, `docker` can be installed without the Compose plugin, which shows as "unknown flag: --volumes". The Makefile checks for this and the README has the fix.
 - In the existing AWS account, confirm Bedrock access to Claude Opus 5.6 early. If the account is on the newer free plan, it is suspended when its credit or 6 months runs out.
 - Submit the Bedrock use case form and set data retention before stage 4.
 - Start the domain steps in section 3 early in stage 5. DNS changes can take from minutes to 48 hours to be seen everywhere.
@@ -511,3 +522,6 @@ None open. Items marked Default can still be changed, most of all the points in 
 | 2026-12-31 | Name, domain and registrar kept out of the public files, in `CLAUDE.local.md` | Default |
 | 2026-12-31 | High band and fraud flag moved from 70 to 60 after calibration; the risk flag stays at 70 | Default |
 | 2026-12-31 | Service charge is a yes or no, not an amount; cleared flags do not raise risk; analyst notes in their own table; Low charges post by themselves | Default |
+| 2026-12-31 | The coordinator chose one pull request per stage; the owner merges | Default |
+| 2026-12-31 | Checked charges join history after 24 hours; at most 50 pending rows per file; no cached baselines or idempotency keys | Default |
+| 2026-12-31 | Local accounts for development; Cognito version moved to stage 5; home city is asked after the first sign-in | Default |
