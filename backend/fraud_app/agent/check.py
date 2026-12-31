@@ -1,6 +1,7 @@
 """Run the agents on a small set of made-up charges and show what they say: make agent-check
 
-With AGENTS=bedrock this calls Claude and costs money, roughly a dollar or less. Nothing is saved.
+With AGENTS=bedrock this calls Claude and costs money: roughly a dollar with
+Opus 5.6, a few cents with Haiku 5.5. Nothing is saved.
 Use it before changing the model, its effort or the instructions.
 """
 
@@ -13,15 +14,15 @@ from fraud_app.agent import flow
 from fraud_app.agent.client import make_client
 from fraud_app.agent.flow import AgentFailed, Facts, Run
 from fraud_app.agent.limits import allowed_adjustment
+from fraud_app.agent.models import cost_usd
 from fraud_app.config import AgentSettings
 from fraud_app.scoring.assess import assess, band_for
 from fraud_app.scoring.models import Context, Home, Transaction
 from fraud_app.scoring.places import find_place
 from fraud_app.seed.generate import demos, make, make_history
 
-# Bedrock's price for Claude Opus 5.6 in us-east-1 on 2026-12-29, US dollars per million tokens.
-# Cached input is cheaper, so the estimate is a little high.
-INPUT_USD, OUTPUT_USD = 4.40, 22
+# A wrong key, model name or setting. Trying the next charge would not help.
+REFUSED = {f"service error {code}" for code in (400, 401, 403, 404)}
 
 
 @dataclass(frozen=True)
@@ -65,6 +66,13 @@ def cases() -> list[Case]:
     return made
 
 
+def dollars(model: str, tokens_in: int, tokens_out: int) -> str:
+    if not tokens_in:
+        return "free"
+    usd = cost_usd(model, tokens_in, tokens_out)
+    return "price not known" if usd is None else f"about ${usd:.4f}"
+
+
 def main() -> int:
     settings = AgentSettings()
     client, model = make_client(settings)
@@ -72,7 +80,7 @@ def main() -> int:
         print("Agents are off. Set AGENTS=bedrock in .env. See README.md.")
         return 1
     print(f"Model: {model}, effort: {settings.agent_effort}")
-    failed, cost, checked = 0, 0.0, 0
+    failed, checked, tokens_in, tokens_out = 0, 0, 0, 0
     for case in cases():
         rules = assess(case.charge, case.context)
         print(f"\n== {case.name}: score {rules.fraud_score}, {[s.code for s in rules.signals]}")
@@ -95,19 +103,23 @@ def main() -> int:
         except AgentFailed as error:
             failed += 1
             print(f"FAILED: {error}")
+            if str(error) in REFUSED:
+                print("Stopped here, because the other charges would be refused in the same way.")
+                break
             continue
         good = case.lowest <= found.adjustment <= case.highest
         failed += not good
         checked += 1
-        usd = (run.input_tokens * INPUT_USD + run.output_tokens * OUTPUT_USD) / 1e6
-        cost += usd
+        tokens_in += run.input_tokens
+        tokens_out += run.output_tokens
         print(f"Looked up: {', '.join(s['tool'] for s in run.steps) or 'nothing'}")
         print(f"Asked for {found.adjustment:+d}, used {used:+d}. {'OK' if good else 'UNEXPECTED'}")
         print(f"For the analyst: {found.summary}\nFor the cardholder: {text}")
+        price = dollars(model, run.input_tokens, run.output_tokens)
         print(f"{time.monotonic() - run.started:.1f} s, {run.input_tokens:,} tokens in, "
-              f"{run.output_tokens:,} out, about ${usd:.3f}")  # fmt: skip
+              f"{run.output_tokens:,} out, {price}")  # fmt: skip
     if checked and settings.agents == "bedrock":
-        print(f"\nAbout ${cost:.2f} in total, ${cost / checked:.3f} for each charge.")
+        print(f"\nIn total: {dollars(model, tokens_in, tokens_out)}, for {checked} charges.")
     print(f"{failed} problem(s).")
     return 1 if failed else 0
 

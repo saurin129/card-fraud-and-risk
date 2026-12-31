@@ -9,6 +9,7 @@ import pytest
 
 from fraud_app.agent import flow
 from fraud_app.agent.limits import allowed_adjustment
+from fraud_app.agent.models import cost_usd, options
 from fraud_app.agent.stand_in import StandIn
 from fraud_app.agent.tools import DEFINITIONS
 from fraud_app.db.session import acting_as
@@ -353,3 +354,51 @@ def test_only_the_owner_can_queue_or_finish_a_review(browser, agents, services, 
         assert db.execute("SELECT * FROM agent_runs").fetchall() == []
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("SELECT * FROM agent_jobs")
+
+
+@pytest.mark.parametrize(
+    ("model", "effort", "version"),
+    [
+        ("us.anthropic.claude-opus-5-6", "medium", anthropic._constants.ANTHROPIC_API_VERSION),
+        ("us.anthropic.claude-haiku-5-5", "medium", anthropic._constants.ANTHROPIC_API_VERSION),
+        ("us.anthropic.claude-sonnet-4-6", "medium", "bedrock-2023-05-31"),
+        ("us.anthropic.claude-haiku-4-5-20251001-v1:0", None, "bedrock-2023-05-31"),
+    ],
+)
+def test_the_request_fits_the_model(model, effort, version):
+    """What the real client sends, without sending it."""
+    sent = []
+
+    def answer(request):
+        sent.append(json.loads(request.content))
+        return httpx2.Response(
+            200,
+            json={
+                "id": "m",
+                "type": "message",
+                "role": "assistant",
+                "model": model,
+                "content": [{"type": "text", "text": '{"text": "Hello."}'}],
+                "stop_reason": "end_turn",
+                "stop_sequence": None,
+                "usage": {"input_tokens": 1, "output_tokens": 1},
+            },
+        )
+
+    client = anthropic.AnthropicBedrock(
+        aws_region="us-east-1",
+        api_key="made-up",
+        max_retries=0,
+        http_client=httpx2.Client(transport=httpx2.MockTransport(answer)),
+    )
+    shape = flow._schema({"text": {"type": "string"}})
+    request = options(model, "medium", shape)
+    flow._ask(client, flow.Run(model), messages=[{"role": "user", "content": "x"}], **request)
+    assert sent[0]["output_config"].get("effort") == effort
+    assert sent[0]["output_config"]["format"]["type"] == "json_schema"
+    assert sent[0]["anthropic_version"] == version
+
+
+def test_cost_is_only_given_for_known_models():
+    assert cost_usd("us.anthropic.claude-haiku-5-5", 1_000_000, 1_000_000) == pytest.approx(0.66)
+    assert cost_usd("us.anthropic.something-new", 1, 1) is None
