@@ -1,0 +1,68 @@
+# Local development. Only the web page is reachable from outside Docker.
+name: card-fraud-and-risk
+
+services:
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: ./backend
+    command: uvicorn fraud_app.api.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir fraud_app
+    environment:
+      DATABASE_URL: postgresql://fraud_app:${POSTGRES_PASSWORD:-local-only-password}@db:5432/fraud_app
+      CACHE_URL: redis://cache:6379/0
+    volumes:
+      - ./backend/fraud_app:/app/fraud_app
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: fraud_app
+      POSTGRES_DB: fraud_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-password}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # -h avoids passing during first start, when only the socket is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fraud_app -d fraud_app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  cache:
+    image: valkey/valkey:8.1-alpine
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Used by "make test". They need no database or cache.
+  api-test:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+
+  web-test:
+    profiles: ["test"]
+    build: ./frontend
+    command: sh -c "npm run build && npm test"
+
+volumes:
+  db-data:

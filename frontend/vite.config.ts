@@ -1,0 +1,12 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: true,
+    // The browser talks to one address, as it will behind CloudFront.
+    proxy: { "/api": process.env.API_URL ?? "http://localhost:8000" },
+  },
+  test: { environment: "jsdom" },
+});
