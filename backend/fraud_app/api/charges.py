@@ -18,12 +18,15 @@ from fraud_app.db.charges import (
     normal_charges,
 )
 from fraud_app.db.views import SELECT, amount, charge_json, local_time, one_charge, tip_json
+from fraud_app.scoring import rules
 from fraud_app.scoring.models import CATEGORIES, ENTRY_METHODS
 from fraud_app.scoring.money import CURRENCIES
 from fraud_app.scoring.places import all_places
 from fraud_app.scoring.tips import check_tip_against
 
 router = APIRouter(prefix="/api")
+
+AGENT_REVIEWS_PER_FILE = 20
 
 Text = Annotated[str, Field(max_length=200)]
 
@@ -74,7 +77,8 @@ def submit_charge(
     key = f"form:{idempotency_key}"
     with database_for(services, user) as db:
         # A second click sends the same key, saves nothing and gets the first answer again.
-        check_charge(db, user.id, charge, source="form", dedupe_key=key)
+        agents_from = None if services.settings.agents == "off" else 0
+        check_charge(db, user.id, charge, source="form", dedupe_key=key, agents_from=agents_from)
         saved = db.execute(
             "SELECT id FROM transactions WHERE user_id = %s AND dedupe_key = %s", [user.id, key]
         ).fetchone()
@@ -294,8 +298,14 @@ def confirm_import(import_id: int, services: Svc, user: Cardholder) -> dict[str,
             pending = [(key, r.charge) for key, r in keyed if r.status == "pending"]
             if posted:
                 add_history(db, user.id, posted, "csv")
+            reviews = 0 if services.settings.agents == "off" else AGENT_REVIEWS_PER_FILE
             for key, charge in sorted(pending, key=lambda item: item[1].occurred_at):
-                check_charge(db, user.id, charge, source="csv", dedupe_key=key)
+                agents_from = rules.REVIEW_FROM if reviews else None
+                checked = check_charge(
+                    db, user.id, charge, source="csv", dedupe_key=key, agents_from=agents_from
+                )
+                if reviews and checked and checked[1].fraud_score >= rules.REVIEW_FROM:
+                    reviews -= 1
             result = {"added_rows": len(new), "already_present": len(parsed.rows) - len(new)}
             row = db.execute(
                 "UPDATE imports SET state = 'done', csv_text = NULL, summary = summary || %s "

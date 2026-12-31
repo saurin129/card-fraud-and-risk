@@ -1,4 +1,4 @@
-.PHONY: up down reset logs test calibrate
+.PHONY: up down reset logs test calibrate agent-check
 
 # Without the Compose plugin, Docker only says "unknown flag", which explains nothing.
 ifneq ($(shell docker compose version >/dev/null 2>&1 && echo ok),ok)
@@ -26,3 +26,6 @@ test:
 
 calibrate: ## Show how much made-up fraud the rules catch
 	docker compose run --rm --no-deps --build setup python -m fraud_app.calibration
+
+agent-check: ## Try the agents on a few made-up charges. Costs money when AGENTS=bedrock
+	docker compose run --rm --no-deps --build worker python -m fraud_app.agent.check

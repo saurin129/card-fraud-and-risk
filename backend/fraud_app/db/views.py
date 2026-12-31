@@ -12,8 +12,8 @@ from fraud_app.scoring.money import CURRENCIES
 SELECT = """
     SELECT t.*, u.username, a.id AS assessment_id, a.base_fraud, a.agent_adjustment,
            a.final_fraud, a.fraud_band, a.confidence, a.tip_result, a.rules_version,
-           a.agent_status, r.risk_score, r.risk_parts, f.id AS flag_id, f.trigger,
-           f.state AS flag_state, f.created_at AS flagged_at
+           a.agent_status, a.cardholder_text, r.risk_score, r.risk_parts, f.id AS flag_id,
+           f.trigger, f.state AS flag_state, f.created_at AS flagged_at
     FROM transactions t
     JOIN users u ON u.id = t.user_id
     LEFT JOIN assessments a ON a.transaction_id = t.id
@@ -68,6 +68,8 @@ def charge_json(row: dict[str, Any], *, analyst: bool) -> dict[str, Any]:
             "band": row["fraud_band"],
             "confidence": row["confidence"],
             "tip": tip_json(row["tip_result"], currency),
+            "agent_status": row["agent_status"],
+            "explanation": row["cardholder_text"],
         }
         if row["risk_score"] is not None:
             result["assessment"]["bank_risk"] = {
@@ -90,6 +92,15 @@ def signals(db: Connection, assessment_id: int) -> list[dict[str, Any]]:
     ).fetchall()
 
 
+def agent_run(db: Connection, assessment_id: int) -> dict[str, Any] | None:
+    """What the agents did, for analysts."""
+    return db.execute(
+        "SELECT model, outcome, summary, proposed, steps, input_tokens, output_tokens, "
+        "duration_ms FROM agent_runs WHERE assessment_id = %s ORDER BY id DESC LIMIT 1",
+        [assessment_id],
+    ).fetchone()
+
+
 def one_charge(db: Connection, transaction_id: int, *, analyst: bool) -> dict[str, Any] | None:
     """A charge with its reasons. None when it does not exist or belongs to someone else."""
     row = db.execute(SELECT + " WHERE t.id = %s", [transaction_id]).fetchone()
@@ -104,7 +115,7 @@ def one_charge(db: Connection, transaction_id: int, *, analyst: bool) -> dict[st
                 "signals": found,
                 "base_fraud_score": row["base_fraud"],
                 "agent_adjustment": row["agent_adjustment"],
-                "agent_status": row["agent_status"],
+                "agent_run": agent_run(db, row["assessment_id"]),
                 "rules_version": row["rules_version"],
             }
     return result

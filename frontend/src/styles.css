@@ -537,6 +537,25 @@ dd {
 .code {
   color: var(--soft);
 }
+.steps {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+.steps li {
+  margin-bottom: 0.35rem;
+}
+.steps summary {
+  cursor: pointer;
+}
+.steps pre {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 0.4rem 0;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  background: var(--bank);
+  border-radius: 4px;
+}
 .decisions {
   display: grid;
   gap: 0.6rem;

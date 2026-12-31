@@ -98,8 +98,22 @@ test("a new cardholder and the analyst, from sign-up to a decision", async ({ pa
     expect(text).not.toContain("risk"); // the bank's score stays out, even in the demo
   });
 
-  await test.step("check a charge with a mistaken tip", async () => {
+  await test.step("a flagged charge gets a detailed review", async () => {
     await page.getByRole("link", { name: "Check a charge" }).click();
+    await page.getByLabel("Merchant").fill("Harbor Electronics");
+    await page.getByLabel("Category").selectOption("electronics");
+    await page.getByLabel("How the card was used").selectOption("keyed");
+    await page.getByLabel("Purchase").fill("2400");
+    await page.getByLabel("Country").selectOption("MX");
+    await page.getByLabel("City").selectOption("Mexico City");
+    await press(page, "Check this charge");
+    await page.getByRole("heading", { name: "Harbor Electronics, $2,400.00" }).waitFor();
+    // The local stand-in writes this sentence after the first result is already on the page.
+    await expect(page.getByText("If you did not make this charge, contact your bank.")).toBeVisible();
+    await press(page, "Check another charge");
+  });
+
+  await test.step("check a charge with a mistaken tip", async () => {
     await page.getByLabel("Merchant").fill("Noodle House");
     await page.getByLabel("Category").selectOption("restaurant");
     await page.getByLabel("Purchase").fill("45");
@@ -111,6 +125,7 @@ test("a new cardholder and the analyst, from sign-up to a decision", async ({ pa
     await expect(page.getByText("$53.55")).toBeVisible();
     await press(page, "Check this charge");
     await expect(page.getByRole("heading", { name: "Noodle House, $53.55" })).toBeFocused();
+    await expect(page.getByText("Reviewing details")).toBeHidden();
     expect(await wide()).toBeLessThanOrEqual(0);
   });
 
@@ -130,8 +145,14 @@ test("a new cardholder and the analyst, from sign-up to a decision", async ({ pa
   await test.step("the analyst clears the flag", async () => {
     await signIn(page, "analyst.demo", DEMO_PASSWORD);
     await page.getByLabel("Cardholder username").fill(name);
-    await expect(page.getByText("1 to 1 of 1")).toBeVisible();
+    await expect(page.getByText("1 to 2 of 2")).toBeVisible();
     expect(await wide()).toBeLessThanOrEqual(0);
+    await page.getByRole("link", { name: "Harbor Electronics" }).click();
+    await expect(page.getByText("This is a scripted stand-in, not AI.")).toBeVisible();
+    await page.getByText("Places and trips").click();
+    expect(await wide()).toBeLessThanOrEqual(0);
+    await page.getByRole("link", { name: "Back to the queue" }).click();
+    await page.getByLabel("Cardholder username").fill(name);
     await page.getByRole("link", { name: "Bayside Electronics" }).click();
     await expect(page.getByRole("button", { name: "Clear this charge" })).toBeDisabled();
     await page.getByLabel("Note").fill("Called the cardholder. They were on a trip.");

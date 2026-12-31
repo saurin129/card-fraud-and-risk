@@ -32,7 +32,7 @@ def urls() -> tuple[str, str]:
 @pytest.fixture(scope="session")
 def seeded(urls) -> dict[str, int]:
     """Migrated and filled with the mock people. Returns username to id."""
-    assert len(migrate(*urls)) == 2
+    assert len(migrate(*urls)) == 3
     assert seed(*urls, DAY)
     add_local_accounts(urls[0], PASSWORD)
     with psycopg.connect(urls[0]) as connection:

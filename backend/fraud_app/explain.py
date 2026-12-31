@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from fraud_app.scoring.models import TipCheck
+
 
 def _usd(value: float) -> str:
     return f"${value:,.2f}"
@@ -57,3 +59,18 @@ def reason(code: str, e: dict[str, Any]) -> str:
         case "F11":
             return f"The tip is {e['tip_percent']:g}% of the purchase, which looks like a mistake."
     raise ValueError(f"No sentence for signal {code}")
+
+
+def tip_sentence(tip: TipCheck) -> str | None:
+    """What to tell someone about their tip. None when there is nothing to say."""
+    match tip.outcome:
+        case "likely_mistake":
+            return (
+                f"The tip is {tip.percent:g}% and looks like a mistake. "
+                f"The usual tip is about {tip.usual_percent:g}%."
+            )
+        case "already_included":
+            return f"The bill already has a service charge, and the tip adds {tip.percent:g}%."
+        case "higher_than_usual":
+            return f"The tip is {tip.percent:g}%, above the usual {tip.usual_percent:g}%."
+    return None

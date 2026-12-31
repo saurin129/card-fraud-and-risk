@@ -1,6 +1,6 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stages 0 to 3 built (local setup, scoring, database, mock data, API, sign-in and web pages). Next is stage 4, the agents. No AWS resources exist yet.**
+Single source of truth for this project. **Status: stages 0 to 4 built (local setup, scoring, database, mock data, API, sign-in, web pages and agents). Stage 4 has not yet run against the real Claude: that needs a Bedrock key from the owner (section 15). Next is stage 5, AWS. No AWS resources exist yet.**
 Last updated: 2026-12-31.
 
 ## 0. How to use this file
@@ -134,7 +134,7 @@ Considered and dropped: Vercel hosting, the free `cloudfront.net` address as the
 
 ### What happens when a charge is checked
 1. Browser sends the charge with an idempotency key. The API checks session, input and rate limit.
-2. API saves the charge as `pending`, runs the scoring rules, saves the scores and flag, and queues agent work.
+2. API saves the charge as `pending`, runs the scoring rules, saves the scores and flag, and queues agent work when at least one signal fired.
 3. API returns at once with the rule-based result. The page shows it, labelled "Reviewing details".
 4. The worker runs the agent flow, applies the limits in section 7 and saves the final result.
 5. The page polls every 2 seconds and updates. After 60 seconds it stops and keeps the rule-based result with "Detailed review unavailable".
@@ -182,7 +182,8 @@ Never ask for a card number, expiry date or security code.
 - A session that ends opens a sign-in box over the page. The first load after signing out shows the sign-in page.
 - The tip warning appears while typing, before the charge is sent, with a button that changes it to the usual tip.
 - The demo panel shows how the risk score adds up.
-- "Reviewing details" and the 60-second polling (section 3) come with the agents in stage 4.
+- If the detailed review changes the score, the page says from what to what.
+- The analyst's case page shows the agent's summary, any change to the score, each lookup with what it found, and the time and tokens used.
 - Color is never the only signal: each band also has a word. All controls work by keyboard and on a phone.
 
 ## 5. CSV rules
@@ -269,7 +270,7 @@ Tip percent = tip / purchase before tip. No tip gives no result. Checked in this
 ### What counts as history
 Only `posted` transactions of the same user, dated before the charge, and not confirmed as fraud. A flagged charge stays out until cleared, so fraud cannot teach the system that it is normal.
 
-**When a checked charge becomes `posted` (Default):** Low band charges post when the check finishes, but join history only 24 hours after the charge. Otherwise the first small purchase in a run of fraud would make the next ones look normal; a test caught this. Review and flagged charges stay `pending` and out of history. Clearing a flag posts the charge and it joins history at once.
+**When a checked charge becomes `posted` (Default):** Low band charges post when the check finishes, including any agent review, but join history only 24 hours after the charge. Otherwise the first small purchase in a run of fraud would make the next ones look normal; a test caught this. Review and flagged charges stay `pending` and out of history. Clearing a flag posts the charge and it joins history at once.
 
 ## 7. Agentic AI flow
 
@@ -277,20 +278,27 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 
 1. **Score (code):** section 6.
 2. **Investigator agent (Claude with tools):** chooses which history to look at and tests innocent explanations, such as a trip already under way. Returns a proposed adjustment, reason codes and an analyst summary.
-3. **Limits (code):** adjustment capped at +/-10 points and must cite signals that exist. It cannot lower the score when F3 or F8 fired. Risk, bands and flag are recalculated. Base and final scores are both stored.
-4. **Explainer (Claude, one call):** writes the cardholder text. It receives only fraud and tip facts, never risk, so it cannot leak what it does not have.
+3. **Limits (code):** adjustment capped at +/-10 points and must cite signals that exist. It cannot lower the score when F3 or F8 fired or when the rules flagged the charge: **agents can add a flag but only an analyst can clear one.** Risk and band are recalculated. Base and final scores are both stored. If an analyst decides while the agents work, the scores stay as the analyst saw them.
+4. **Explainer (Claude, one call):** writes the cardholder text. It receives only fraud and tip facts, never risk, so it cannot leak what it does not have. Code then rejects text with links, email addresses, phone numbers, signal codes or the words "bank risk", and the page uses its own sentences instead.
 
 **Investigator tools, all read-only:** `get_spending_baseline`, `get_recent_transactions`, `get_merchant_history`, `get_location_history`, `get_tip_history`, `get_prior_flags`. The server fixes the user ID for each run. The model cannot supply one.
 
-**When it runs:** every charge entered in the form. For CSV files, only pending rows scoring 30 or more, up to 20 per file. Other rows use template text.
+**When it runs:** every charge entered in the form that has at least one signal. Without one there is nothing to investigate, so ordinary charges are instant and free. For CSV files, only pending rows scoring 30 or more, up to 20 per file. Other rows use template text.
 
 **Limits:** 6 tool rounds, 45 seconds, 50 runs per user per day, 200 in total per day. If a limit, timeout, refusal or invalid output occurs, keep the rule-based result with template text and record `agent_status = fallback`.
 
+**Queue:** the `agent_jobs` table in PostgreSQL, read by `python -m fraud_app.worker`. Charges from the form go before CSV rows. A job is saved together with its charge, so none is lost, and one whose worker dies is taken again after 3 minutes, twice at most. Decide in stage 5 whether SQS is still worth adding.
+
+**Setting `AGENTS`:** `off`, `stand-in` (a script without AI, free, the default on a development computer and in the browser test) or `bedrock`. The stand-in says what it is and never changes a score. Only the worker gets the Bedrock key.
+
+**Test set:** `make agent-check` runs the demo charges, a trip under way and a merchant name with hidden instructions, and shows what the agents say, the time and the cost. Run it before changing the model, `AGENT_EFFORT` or the instructions in `agent/flow.py`.
+
 **Safety:** merchant names and CSV text are untrusted data. They go in as labelled data, output must match a schema, and the page renders it as plain text.
 
-**Implementation notes, checked 2026-12-29**
+**Implementation notes, checked 2026-12-31**
 - Use the Anthropic Python SDK's `AnthropicBedrock` client. Opus 5.6 is on the `bedrock-runtime` endpoint ([docs](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)). Read current docs before writing this code.
-- Opus 5.6 needs the account's Bedrock data retention mode to allow 30-day retention, such as `aws_review`. Otherwise Bedrock rejects requests. This is acceptable because all data is made up.
+- Opus 5.6 needs the account's Bedrock [data retention mode](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) set to `aws_review` in us-east-1: AWS keeps prompts and answers for up to 30 days and may review them. Otherwise Bedrock rejects requests. This is acceptable because all data is made up.
+- An answer that never matches the schema is a 400 error on Bedrock. It is treated like any other failure.
 - First use of Anthropic models needs a one-time use case form in the Bedrock console.
 - This model does not accept forced tool choice or disabled thinking. Append to the conversation; do not edit earlier turns.
 - Keep the model ID in configuration. Compare models with a labelled test set before changing it.
@@ -327,15 +335,16 @@ If Valkey is lost, users sign in again. No permanent data lives only in the cach
 | `users` | id, cognito_sub (unique), username (unique), role, display_name, home_country, home_city, home_currency, time_zone |
 | `transactions` | id, user_id, occurred_at (UTC), local_offset, merchant_name, merchant_category, purchase_minor, tip_minor, service_charge_included, currency, total_usd, country, city, lat, lon, entry_method, status, source (form, csv, seed), import_id, dedupe_key |
 | `assessments` | id, transaction_id, base_fraud, agent_adjustment, final_fraud, fraud_band, confidence, tip_result, cardholder_text, rules_version, agent_status |
-| `bank_risk` | assessment_id, risk_score, risk_parts, analyst_text |
+| `bank_risk` | assessment_id, risk_score, risk_parts |
 | `assessment_signals` | assessment_id, code, points, evidence |
 | `flags` | id, transaction_id, trigger (fraud, risk, both), reason_codes, state (open, cleared, confirmed) |
 | `flag_reviews` | flag_id, reviewer, decision, note, time. Analysts only, one row per decision, so earlier decisions are kept |
 | `imports` | id, user_id, state, csv_text, summary, row_errors |
-| `agent_runs` | id, assessment_id, model, tool calls, tokens, duration, outcome |
+| `agent_jobs` | assessment_id, user_id, urgent, queued_at, claimed_at, attempts. One row per charge that waits |
+| `agent_runs` | id, assessment_id, model, outcome, summary, proposed adjustment, steps, tokens, duration. Analysts only |
 | `audit_log` | time, actor, action, target |
 
-- All built except `agent_runs`, which comes in stage 4.
+- The analyst's summary is in `agent_runs`, not `bank_risk`, because cardholders can read `bank_risk` in demo mode.
 - `imports` holds the uploaded text only between preview and confirm. Files are parsed and saved in the API for now. Decide in stage 5 whether S3 and the worker are still needed for uploads.
 - `local_accounts` exists only on a development computer (section 11).
 - `flags.trigger` shows whether risk caused a flag, so the API must leave it out of cardholder answers when `DEMO_SHOW_RISK` is off.
@@ -458,7 +467,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 | Disks, secrets, images, hosted zone | $7 |
 | API Gateway | $1 per million requests |
 
-- **AI:** roughly $0.14 per checked charge, a guess based on 17,000 input and 2,900 output tokens at $4.40 and $22 per million. Measure in stage 4. Claude Haiku 5.5 would be well under one cent; compare quality before switching.
+- **AI:** roughly $0.14 per checked charge with a signal, a guess based on 17,000 input and 2,900 output tokens at $4.40 and $22 per million. Measure with `make agent-check`. Claude Haiku 5.5 would be well under one cent; compare quality before switching.
 - One NAT gateway and a single-zone database are demo savings. A bank would use two of each.
 
 **Repository layout:** `frontend/`, `backend/fraud_app/` (`api/`, `worker/`, `scoring/`, `agent/`, `db/`, `seed/`), `backend/tests/`, `docs/`, `infra/base/`, `infra/runtime/`, `.github/workflows/`, `CLAUDE.md`.
@@ -471,11 +480,11 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 | 1 (**built**) | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
 | 2 (**built**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
 | 3 (**built**) | Front end | All screens and states work locally, including CSV both ways |
-| 4 (**next**) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
-| 5 | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
+| 4 (**built**, live test waits for Bedrock) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
+| 5 (**next**) | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
 
-**Commands:** `make up`, `make test`, `make down`, `make reset`, `make calibrate`. `make up` also creates the tables and mock data, dated yesterday; `make reset` first to refresh the dates. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
+**Commands:** `make up`, `make test`, `make down`, `make reset`, `make calibrate`, `make agent-check`. `make up` also creates the tables and mock data, dated yesterday; `make reset` first to refresh the dates. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
 
 **Tests:** rule unit tests, access tests between users and roles, CSV edge cases, a browser test of the main flow on desktop and phone sizes (`frontend/e2e/`, `npm run e2e` with the app running, and on every pull request), and an agent test set.
 
@@ -484,7 +493,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 ### Known hiccups to avoid
 - On a Mac, `docker` can be installed without the Compose plugin, which shows as "unknown flag: --volumes". The Makefile checks for this and the README has the fix.
 - In the existing AWS account, confirm Bedrock access to Claude Opus 5.6 early. If the account is on the newer free plan, it is suspended when its credit or 6 months runs out.
-- Submit the Bedrock use case form and set data retention before stage 4.
+- The Bedrock use case form, data retention and key steps are in the README, under "Use the real AI agents".
 - Start the domain steps in section 3 early in stage 5. DNS changes can take from minutes to 48 hours to be seen everywhere.
 - `/healthz` must not check the database, or a brief database problem makes the group replace every healthy instance.
 - Containers may fail to get IAM credentials with IMDSv2 unless the hop limit is 2.
@@ -496,7 +505,9 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
 ## 15. Open questions
 
-None open. Items marked Default can still be changed, most of all the points in section 6.
+**Q8 (blocks nothing yet, needed before stage 5 is finished): the first run with the real Claude.** The owner sets up Bedrock with the README steps and runs `make agent-check`. Record the measured cost and time here, and tune the effort if reviews take over 45 seconds.
+
+Items marked Default can still be changed, most of all the points in section 6.
 
 ## 16. Decision log
 
@@ -533,3 +544,6 @@ None open. Items marked Default can still be changed, most of all the points in 
 | 2026-12-31 | The app starts and opens on the owner's Mac | Confirmed by the owner |
 | 2026-12-31 | Every pull request goes straight to `main`. Stacked ones merged into each other, so stages 1 and 2 needed one more | Default |
 | 2026-12-31 | Tip warning while typing, through its own API call, so the mistake is caught before paying | Default |
+| 2026-12-31 | Agents can never remove a flag, and run only on charges with at least one signal | Default |
+| 2026-12-31 | PostgreSQL is the queue for agent work for now; SQS is decided in stage 5 | Default |
+| 2026-12-31 | A free stand-in without AI is the local default, so the app runs without AWS | Default |

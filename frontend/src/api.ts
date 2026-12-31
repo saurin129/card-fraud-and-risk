@@ -42,13 +42,30 @@ export interface Assessment {
   band: Band;
   confidence: "low" | "medium" | "high";
   tip: Tip;
+  agent_status: "not_run" | "queued" | "done" | "fallback";
+  /** Written by the agents for the cardholder. */
+  explanation: string | null;
   reasons?: string[];
   /** Present only when the server allows this person to see it. */
   bank_risk?: { score: number; parts: Record<string, number> };
   /** The rest is for analysts. */
   signals?: { code: string; points: number }[];
   base_fraud_score?: number;
+  agent_adjustment?: number;
+  agent_run?: AgentRun | null;
   rules_version?: string;
+}
+
+export interface AgentRun {
+  model: string;
+  outcome: string;
+  summary: string | null;
+  /** What the agent asked for, before the limits. */
+  proposed: number | null;
+  steps: { tool: string; input: Record<string, string>; found: unknown }[];
+  input_tokens: number;
+  output_tokens: number;
+  duration_ms: number;
 }
 
 export interface Charge {

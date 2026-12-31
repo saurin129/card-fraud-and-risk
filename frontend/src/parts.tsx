@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ApiError, type Assessment, type Band, type Charge } from "./api";
+import { ApiError, api, type Assessment, type Band, type Charge } from "./api";
 import {
   BAND,
   BAND_MEANING,
@@ -257,14 +257,59 @@ export function ChargeFacts({ charge }: { charge: Charge }) {
   );
 }
 
-/** What a cardholder sees about one charge. */
-export function Result({ charge }: { charge: Charge }) {
+const POLL_MS = 2_000;
+const GIVE_UP_MS = 60_000;
+
+/** Call `ask` every 2 seconds while `waiting`. True once a minute has passed. */
+export function usePolling(waiting: boolean, ask: () => void): boolean {
+  const [gaveUp, setGaveUp] = useState(false);
+  useEffect(() => {
+    if (!waiting || gaveUp) return;
+    const timer = setInterval(ask, POLL_MS);
+    return () => clearInterval(timer);
+  }, [waiting, gaveUp, ask]);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setGaveUp(true), GIVE_UP_MS);
+    return () => clearTimeout(timer);
+  }, [waiting]);
+  return gaveUp;
+}
+
+function ReviewState(props: { waiting: boolean; failed: boolean; from: number; to: number }) {
+  return (
+    <p className="hint" role="status">
+      {props.waiting && "Reviewing details. The score may still change."}
+      {props.failed && "Detailed review unavailable. This result comes from the rules alone."}
+      {props.from !== props.to &&
+        `The detailed review changed the score from ${props.from} to ${props.to}.`}
+    </p>
+  );
+}
+
+/** What a cardholder sees about one charge. It updates itself while the agents work. */
+export function Result(props: { charge: Charge }) {
+  const [charge, setCharge] = useState(props.charge);
+  const first = props.charge.assessment;
+  const id = first?.id;
+  const waiting = charge.assessment?.agent_status === "queued";
+  const ask = useCallback(() => {
+    // A missed answer is fine, because the next one is two seconds away.
+    api<Charge>(`/assessments/${id}`).then(setCharge, () => {});
+  }, [id]);
+  const gaveUp = usePolling(waiting, ask);
   const found = charge.assessment;
   if (!found) return <p>This charge is part of your history, so it was not checked.</p>;
   return (
     <div className="result">
       <ScoreLine label="Fraud score" score={found.fraud_score} marks={[30, 60]} band={found.band} />
-      <p className="verdict">{BAND_MEANING[found.band]}</p>
+      <ReviewState
+        waiting={waiting && !gaveUp}
+        failed={gaveUp || found.agent_status === "fallback"}
+        from={first?.fraud_score ?? found.fraud_score}
+        to={found.fraud_score}
+      />
+      <p className="verdict">{found.explanation ?? BAND_MEANING[found.band]}</p>
       {charge.flag && (
         <p>
           <FlagTag charge={charge} />{" "}

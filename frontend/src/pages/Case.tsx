@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { api, type Case as CaseData, type FlagState } from "../api";
+import { type Assessment, api, type Case as CaseData, type FlagState } from "../api";
 import {
   BandTag,
   ChargeFacts,
@@ -11,10 +11,11 @@ import {
   TipResult,
   useAction,
   useLoad,
+  usePolling,
 } from "../parts";
 import { Link } from "../router";
 import { showLocal, showMoment } from "../time";
-import { CONFIDENCE, FLAG, money, placeName, TRIGGER, words } from "../words";
+import { CONFIDENCE, FLAG, lookupWords, money, placeName, TRIGGER, words } from "../words";
 
 export function Case({ id }: { id: number }) {
   const load = useCallback(
@@ -22,6 +23,8 @@ export function Case({ id }: { id: number }) {
     [id],
   );
   const { data, error, reload } = useLoad(load);
+  const waiting = data?.charge.assessment?.agent_status === "queued";
+  const gaveUp = usePolling(waiting, reload);
   const back = <Link href="/">Back to the queue</Link>;
   if (!data) {
     if (error?.status === 404) {
@@ -81,6 +84,7 @@ export function Case({ id }: { id: number }) {
               ))}
             </ol>
           </section>
+          <AgentReview assessment={found} waiting={waiting && !gaveUp} />
           <TipResult charge={charge} assessment={found} />
           <section>
             <h2>Before this charge</h2>
@@ -152,6 +156,60 @@ export function Case({ id }: { id: number }) {
         </aside>
       </div>
     </>
+  );
+}
+
+function AgentReview({ assessment, waiting }: { assessment: Assessment; waiting: boolean }) {
+  const run = assessment.agent_run;
+  const change = assessment.agent_adjustment ?? 0;
+  const asked = run?.proposed ?? 0;
+  const points = (n: number) => `${n > 0 ? "+" : ""}${n}`;
+  return (
+    <section>
+      <h2>Agent review</h2>
+      {!run && (
+        <p role="status">
+          {waiting ? "The agents are looking into this charge." : "The agents did not review this charge."}
+        </p>
+      )}
+      {run && (
+        <>
+          <p>
+            {run.summary ??
+              `The review did not finish (${run.outcome}). This result comes from the rules alone.`}
+          </p>
+          {run.summary && (
+            <p>
+              <strong>
+                {change
+                  ? `Changed the fraud score by ${points(change)}, from ${assessment.base_fraud_score}.`
+                  : "Left the fraud score as it was."}
+              </strong>
+              {asked !== change && ` It asked for ${points(asked)}, which the limits did not allow.`}
+            </p>
+          )}
+          {run.steps.length > 0 && (
+            <>
+              <h3>What it looked up</h3>
+              <ol className="steps">
+                {run.steps.map((step, i) => (
+                  <li key={i}>
+                    <details>
+                      <summary>{lookupWords(step)}</summary>
+                      <pre>{JSON.stringify(step.found, null, 2)}</pre>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          <p className="hint">
+            {run.model}, {(run.duration_ms / 1000).toFixed(1)} seconds,{" "}
+            {(run.input_tokens + run.output_tokens).toLocaleString("en-US")} tokens.
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

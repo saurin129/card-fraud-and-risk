@@ -95,6 +95,17 @@ def normal_charges(db: Connection, user_id: int, at: datetime) -> list[Transacti
     return [_transaction(r) for r in _earlier(db, user_id, at, 0) if _is_normal(r, day_before)]
 
 
+def load_charge(db: Connection, user_id: int, transaction_id: int) -> Transaction:
+    row = db.execute(
+        f"SELECT occurred_at, local_offset_minutes, {_COLUMNS} "  # noqa: S608 - fixed names
+        "FROM transactions WHERE id = %s AND user_id = %s",
+        [transaction_id, user_id],
+    ).fetchone()
+    if row is None:
+        raise LookupError("No such charge for this person")
+    return _transaction(row)
+
+
 def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
     """What was known just before the given charge. Charges at the same moment go by id."""
     user = db.execute("SELECT * FROM users WHERE id = %s", [user_id]).fetchone()
@@ -123,9 +134,19 @@ def load_context(db: Connection, user_id: int, transaction_id: int) -> Context:
 
 
 def check_charge(
-    db: Connection, user_id: int, charge: Transaction, *, source: str, dedupe_key: str
+    db: Connection,
+    user_id: int,
+    charge: Transaction,
+    *,
+    source: str,
+    dedupe_key: str,
+    agents_from: int | None = None,
 ) -> tuple[int, Assessment] | None:
-    """Save a pending charge with its scores and flag. None when the key was already used."""
+    """Save a pending charge with its scores and flag. None when the key was already used.
+
+    agents_from: queue it for the agents when it scores at least this. A charge without any
+        signal is never queued, because there would be nothing to investigate.
+    """
     # One charge at a time per person, so two at once cannot miss each other in the rules.
     lock_person(db, user_id)
     row = db.execute(
@@ -167,5 +188,9 @@ def check_charge(
             "INSERT INTO flags (transaction_id, trigger, reason_codes) VALUES (%s, %s, %s)",
             [transaction_id, result.flag, [s.code for s in result.signals]],
         )
-    db.execute("SELECT app_post_if_low(%s)", [transaction_id])
+    if agents_from is not None and result.signals and result.fraud_score >= agents_from:
+        # The agents may still raise a low score, so the worker posts it when they finish.
+        db.execute("SELECT app_queue_review(%s, %s)", [assessment_id, source == "form"])
+    else:
+        db.execute("SELECT app_post_if_low(%s)", [transaction_id])
     return transaction_id, result
