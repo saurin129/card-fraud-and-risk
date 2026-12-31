@@ -41,6 +41,19 @@ export const RISK_PART: Record<string, string> = {
   prior_flags: "Flags in the last 90 days",
 };
 
+const LOOKUP: Record<string, string> = {
+  get_spending_baseline: "Usual spending",
+  get_recent_transactions: "Recent purchases",
+  get_merchant_history: "Past purchases at this merchant",
+  get_location_history: "Places and trips",
+  get_tip_history: "Past tips",
+  get_prior_flags: "Earlier flags",
+};
+export function lookupWords(step: { tool: string; input: Record<string, string> }): string {
+  const name = LOOKUP[step.tool] ?? words(step.tool);
+  return step.input.category ? `${name}: ${words(step.input.category).toLowerCase()}` : name;
+}
+
 export const CONFIDENCE: Record<Assessment["confidence"], string> = {
   low: "Low confidence: fewer than 10 past purchases to compare with.",
   medium: "Medium confidence: 10 to 49 past purchases to compare with.",

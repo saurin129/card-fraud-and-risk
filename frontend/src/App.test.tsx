@@ -31,7 +31,7 @@ const CHARGE = {
   city: "Austin",
   entry_method: "chip",
   status: "posted",
-  assessment: { id: 1, fraud_score: 5, band: "low", confidence: "high", tip: TIP, reasons: [] },
+  assessment: { id: 1, fraud_score: 5, band: "low", confidence: "high", tip: TIP, reasons: [], agent_status: "not_run", explanation: null },
   flag: null,
 };
 
@@ -168,4 +168,46 @@ test("a list that failed when the session ended loads after signing in again", a
   type("Password", "local-demo-password");
   fireEvent.submit(screen.getByLabelText("Password"));
   expect(await screen.findByRole("button", { name: "Barton Diner" })).toBeTruthy();
+});
+
+test("shows the rules' result at once, then the detailed review", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    const waiting = { ...CHARGE.assessment, agent_status: "queued" };
+    answers["/api/charges"] = [201, { ...CHARGE, assessment: waiting }];
+    answers["/api/assessments/1"] = [200, { ...CHARGE, assessment: waiting }];
+    await fillCharge();
+    press("Check this charge");
+    await screen.findByText(/Reviewing details/);
+    expect(screen.getByText("This looks like your normal spending.")).toBeTruthy();
+    const done = { ...waiting, agent_status: "done", fraud_score: 12, explanation: "All fine." };
+    answers["/api/assessments/1"] = [200, { ...CHARGE, assessment: done }];
+    await vi.advanceTimersByTimeAsync(2_000);
+    await screen.findByText("All fine.");
+    expect(screen.getByText(/changed the score from 5 to 12/)).toBeTruthy();
+    const asked = sent("/api/assessments/1").length;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(sent("/api/assessments/1").length).toBe(asked);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("stops waiting for the detailed review after a minute", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    const waiting = { ...CHARGE, assessment: { ...CHARGE.assessment, agent_status: "queued" } };
+    answers["/api/charges"] = [201, waiting];
+    answers["/api/assessments/1"] = [200, waiting];
+    await fillCharge();
+    press("Check this charge");
+    await screen.findByText(/Reviewing details/);
+    await vi.advanceTimersByTimeAsync(61_000);
+    await screen.findByText(/Detailed review unavailable/);
+    const asked = sent("/api/assessments/1").length;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(sent("/api/assessments/1").length).toBe(asked);
+  } finally {
+    vi.useRealTimers();
+  }
 });

@@ -25,6 +25,28 @@ services:
       SIGN_IN: local
       COOKIE_SECURE: "false" # the page is plain http on this computer
       DEMO_SHOW_RISK: ${DEMO_SHOW_RISK:-true}
+      AGENTS: ${AGENTS:-stand-in}
+    volumes:
+      - ./backend/fraud_app:/app/fraud_app
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+
+  # Runs the agents on charges that wait for a review.
+  worker:
+    build: ./backend
+    command: python -m fraud_app.worker
+    environment:
+      DATABASE_URL: postgresql://fraud_app:${APP_DB_PASSWORD:-local-only-app-password}@db:5432/fraud_app
+      CACHE_URL: redis://cache:6379/0
+      AGENTS: ${AGENTS:-stand-in}
+      AGENT_EFFORT: ${AGENT_EFFORT:-medium}
+      # A Bedrock API key, from .env. Only this container gets it.
+      AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
+    healthcheck:
+      disable: true # it answers no web requests
     volumes:
       - ./backend/fraud_app:/app/fraud_app
     depends_on:

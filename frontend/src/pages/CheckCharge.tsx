@@ -255,7 +255,7 @@ export function CheckCharge({ home, reference }: { home: Home; reference: Refere
               {charge.merchant_name}, {money(charge.total_amount, charge.currency)}
             </h2>
             <p className="hint">{showLocal(charge.transaction_time)}</p>
-            <Result charge={charge} />
+            <Result key={charge.id} charge={charge} />
             <button
               type="button"
               className="quiet"
