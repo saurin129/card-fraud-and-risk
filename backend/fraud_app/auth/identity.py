@@ -1,4 +1,4 @@
-"""What the app needs from a sign-in service. Local accounts now, Cognito on AWS."""
+"""What the app needs from a sign-in service. Local accounts or Cognito."""
 
 from dataclasses import dataclass
 from typing import Protocol
@@ -18,6 +18,10 @@ class NotConfirmed(Exception):
 
 class WrongCode(Exception):
     pass
+
+
+class PasswordRefused(Exception):
+    """The sign-in service does not accept this new password."""
 
 
 @dataclass(frozen=True)

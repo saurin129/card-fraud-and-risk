@@ -4,12 +4,15 @@ Runs as the owner to create people, then as the app itself for everything else, 
 charges take the same path as a real submission. Running it again adds nothing.
 """
 
+import json
 import os
 import uuid
 from datetime import UTC, date, datetime, timedelta
 
+import boto3
 import psycopg
 
+from fraud_app.auth.cognito import add_mock_account
 from fraud_app.auth.local import SCHEMA, hash_password
 from fraud_app.db.charges import add_history, check_charge
 from fraud_app.db.session import acting_as
@@ -69,9 +72,26 @@ def add_local_accounts(owner_url: str, password: str) -> None:
             connection.execute("UPDATE users SET cognito_sub = %s WHERE id = %s", [sub, user_id])
 
 
+def add_cognito_accounts(owner_url: str, cognito, pool_id: str, passwords: dict[str, str]) -> None:
+    """Let the mock people sign in on AWS, each with their own password."""
+    with psycopg.connect(owner_url) as connection:
+        for username, password in passwords.items():
+            sub = add_mock_account(cognito, pool_id, username, password)
+            connection.execute(
+                "UPDATE users SET cognito_sub = %s WHERE username = %s", [sub, username]
+            )
+
+
 if __name__ == "__main__":
     yesterday = datetime.now(UTC).date() - timedelta(days=1)
     added = seed(os.environ["OWNER_DATABASE_URL"], os.environ["DATABASE_URL"], yesterday)
     if local_password := os.environ.get("LOCAL_DEMO_PASSWORD"):
         add_local_accounts(os.environ["OWNER_DATABASE_URL"], local_password)
+    if pool_id := os.environ.get("COGNITO_POOL_ID"):
+        add_cognito_accounts(
+            os.environ["OWNER_DATABASE_URL"],
+            boto3.client("cognito-idp", region_name=os.environ["AWS_REGION"]),
+            pool_id,
+            json.loads(os.environ["DEMO_PASSWORDS"]),
+        )
     print("Mock data added." if added else "Mock data is already there.")

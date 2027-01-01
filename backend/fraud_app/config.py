@@ -1,7 +1,7 @@
 from functools import lru_cache
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode
 
 
@@ -12,8 +12,15 @@ class Settings(BaseSettings):
     cache_url: str
     # Addresses the web page is served from. Requests that change data must come from one.
     allowed_origins: Annotated[list[str], NoDecode]
-    # "local" keeps accounts in our own database, for development. AWS uses Cognito (stage 5).
-    sign_in: Literal["local"]
+    # "local" keeps accounts in our own database, for development only. AWS uses Cognito.
+    sign_in: Literal["local", "cognito"]
+    cognito_pool_id: str = ""
+    cognito_client_id: str = ""
+    cognito_client_secret: SecretStr = SecretStr("")
+    aws_region: str = "us-east-1"
+    # CloudFront adds this to every request. With it set, requests that go around CloudFront are
+    # refused, and the visitor's address is the one CloudFront reports.
+    origin_secret: SecretStr | None = None
     demo_show_risk: bool = False
     # Turned off only for http://localhost, where Safari refuses Secure cookies.
     cookie_secure: bool = True
@@ -24,6 +31,18 @@ class Settings(BaseSettings):
     @classmethod
     def split(cls, value: str | list[str]) -> list[str]:
         return value.split(",") if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def complete(self) -> Self:
+        if self.sign_in == "cognito" and not (
+            self.cognito_pool_id
+            and self.cognito_client_id
+            and self.cognito_client_secret.get_secret_value()
+            and self.origin_secret
+            and self.origin_secret.get_secret_value()
+        ):
+            raise ValueError("Cognito sign-in also needs its pool, client and the origin secret")
+        return self
 
 
 class AgentSettings(BaseSettings):
@@ -37,6 +56,8 @@ class AgentSettings(BaseSettings):
 class WorkerSettings(AgentSettings):
     database_url: str
     cache_url: str
+    # On AWS, the CloudWatch namespace for the queue length. Empty sends nothing.
+    metrics_namespace: str = ""
 
 
 @lru_cache

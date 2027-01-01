@@ -81,6 +81,7 @@ async function fillCharge() {
 test.each<[string, Answer]>([
   ["cannot be reached", "no answer"],
   ["reports an outage", [503]],
+  ["has been removed for the night", [404, { message: "Not Found" }]],
 ])("says the demo is asleep when the API %s, then recovers", async (_, answer) => {
   answers["/api/me"] = answer;
   render(<App />);

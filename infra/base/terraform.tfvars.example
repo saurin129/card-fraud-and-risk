@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars, which Git ignores, and fill in your own values.
+domain            = "example.com"
+alert_email       = "you@example.com"
+github_repository = "OWNER@OWNER-ID/REPO@REPO-ID"
