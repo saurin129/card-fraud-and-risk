@@ -5,6 +5,7 @@ import redis
 from fastapi import Depends, HTTPException, Request
 from psycopg_pool import ConnectionPool
 
+from fraud_app.auth.cognito import CognitoSignIn
 from fraud_app.auth.identity import SignInService
 from fraud_app.auth.local import LocalSignIn
 from fraud_app.auth.sessions import Limits, Sessions
@@ -12,6 +13,17 @@ from fraud_app.config import Settings
 from fraud_app.db.session import acting_as, open_pool
 
 COOKIE = "session"
+
+
+def sign_in_service(settings: Settings, pool: ConnectionPool) -> SignInService:
+    if settings.sign_in == "local":
+        return LocalSignIn(pool)
+    return CognitoSignIn(
+        settings.aws_region,
+        settings.cognito_pool_id,
+        settings.cognito_client_id,
+        settings.cognito_client_secret.get_secret_value(),
+    )
 
 
 class Services:
@@ -29,7 +41,7 @@ class Services:
         )
         self.sessions = Sessions(self.cache)
         self.limits = Limits(self.cache)
-        self.sign_in: SignInService = LocalSignIn(self.pool)
+        self.sign_in: SignInService = sign_in_service(settings, self.pool)
 
     def close(self) -> None:
         self.pool.close()
@@ -43,9 +55,12 @@ def get_services(request: Request) -> Services:
 Svc = Annotated[Services, Depends(get_services)]
 
 
-def client_address(request: Request) -> str:
-    # On AWS this must become the address that CloudFront adds (stage 5). Never trust
-    # X-Forwarded-For here, because visitors can send their own.
+def client_address(request: Request, services: Svc) -> str:
+    # Never X-Forwarded-For, because visitors can send their own. CloudFront replaces this header,
+    # and the origin secret proves that the request came through CloudFront.
+    if services.settings.origin_secret:
+        viewer = request.headers.get("cloudfront-viewer-address", "unknown")
+        return viewer.rpartition(":")[0] or "unknown"  # without the port
     return request.client.host if request.client else "unknown"
 
 

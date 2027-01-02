@@ -1,0 +1,31 @@
+# Publishes the main branch: the image for the servers and the web pages. Works asleep or awake.
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # signs in to AWS without stored keys
+
+concurrency: aws # never at the same time as Wake or Sleep
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm # the servers are ARM too
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: docker build --tag fraud-app backend
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/fraud-deploy
+          mask-aws-account-id: true
+      - run: infra/deploy.sh

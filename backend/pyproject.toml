@@ -5,6 +5,7 @@ description = "Card fraud and risk demo: API"
 requires-python = ">=3.13"
 dependencies = [
   "anthropic[bedrock]>=2.25,<3",
+  "boto3>=1.40,<2",
   "fastapi>=0.170,<1",
   "psycopg[binary,pool]>=3.3,<4",
   "pydantic-settings>=2.16,<3",
@@ -14,7 +15,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["httpx2", "pytest>=9.2,<10", "ruff>=0.17,<1"]
+dev = [
+    "httpx2",
+    "moto[cognitoidp]>=5.2,<6",
+    "pytest>=9.2,<10",
+    "ruff>=0.17,<1",
+]
 
 [tool.uv]
 package = false

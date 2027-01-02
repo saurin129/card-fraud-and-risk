@@ -4,6 +4,7 @@ import logging
 import signal
 import threading
 
+import boto3
 import psycopg
 import redis
 from psycopg_pool import PoolTimeout
@@ -16,6 +17,7 @@ from fraud_app.worker import Worker
 
 THREADS = 4
 IDLE_SECONDS = 1
+METRIC_SECONDS = 60
 TROUBLE_SECONDS = 5
 
 log = logging.getLogger("fraud_app.worker")
@@ -46,8 +48,24 @@ def main() -> None:
                 log.exception("Review failed")
                 stop.wait(TROUBLE_SECONDS)
 
+    def report() -> None:
+        """Tell CloudWatch how many charges wait, so AWS can add or remove workers."""
+        cloudwatch = boto3.client("cloudwatch", region_name=settings.aws_region)
+        while not stop.wait(METRIC_SECONDS):
+            try:
+                with pool.connection() as db:
+                    waiting = db.execute("SELECT app_waiting_reviews() AS n").fetchone()["n"]
+                metric = {"MetricName": "WaitingReviews", "Value": waiting, "Unit": "Count"}
+                cloudwatch.put_metric_data(
+                    Namespace=settings.metrics_namespace, MetricData=[metric]
+                )
+            except Exception as error:  # reviews go on without the number
+                log.warning("Could not report the queue length: %s", type(error).__name__)
+
     log.info("Worker started. Agents: %s", model)
     threads = [threading.Thread(target=loop) for _ in range(THREADS)]
+    if settings.metrics_namespace:
+        threads.append(threading.Thread(target=report))
     for thread in threads:
         thread.start()
     for thread in threads:

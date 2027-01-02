@@ -57,6 +57,16 @@ jobs:
       - run: npm run build
       - run: npm test
 
+  # Checks the AWS files only for mistakes. It has no access to AWS.
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+      - run: make infra-check
+
   # The whole app in Docker, as on a development computer, driven by a real browser.
   browser:
     runs-on: ubuntu-latest

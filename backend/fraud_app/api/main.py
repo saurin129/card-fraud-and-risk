@@ -1,3 +1,4 @@
+import hmac
 import logging
 from contextlib import asynccontextmanager
 
@@ -10,6 +11,7 @@ from psycopg_pool import PoolTimeout
 
 from fraud_app.api import accounts, analyst, charges
 from fraud_app.api.deps import Services, Svc
+from fraud_app.auth.identity import PasswordRefused
 from fraud_app.auth.sessions import TooMany
 from fraud_app.config import get_settings
 
@@ -36,10 +38,16 @@ app.include_router(analyst.router)
 
 @app.middleware("http")
 async def protect(request: Request, call_next) -> Response:
-    """Refuse changes that come from another website, and never let answers be stored."""
+    """Refuse requests that skip CloudFront and changes that come from another website, and
+    never let answers be stored."""
+    settings = request.app.state.services.settings
+    # The load balancer checks /healthz directly, so only the API needs the secret.
+    if settings.origin_secret and request.url.path.startswith("/api"):
+        given = request.headers.get("x-origin-secret", "").encode()
+        if not hmac.compare_digest(given, settings.origin_secret.get_secret_value().encode()):
+            return JSONResponse({"detail": "Use the demo's own address."}, 403)
     if request.method not in ("GET", "HEAD", "OPTIONS"):
-        allowed = request.app.state.services.settings.allowed_origins
-        if request.headers.get("origin") not in allowed:
+        if request.headers.get("origin") not in settings.allowed_origins:
             return JSONResponse({"detail": "This request came from another site."}, 403)
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
@@ -54,6 +62,12 @@ async def too_many(request: Request, error: TooMany) -> Response:
         429,
         {"Retry-After": str(error.retry_after)},
     )
+
+
+@app.exception_handler(PasswordRefused)
+async def password_refused(request: Request, error: PasswordRefused) -> Response:
+    problem = {"field": "password", "message": "Choose another password, without outer spaces."}
+    return JSONResponse({"detail": [problem]}, 422)
 
 
 @app.exception_handler(RequestValidationError)

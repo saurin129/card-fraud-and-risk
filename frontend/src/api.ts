@@ -131,10 +131,10 @@ const NO_ANSWER = "The demo did not answer. Wait a moment and try again.";
 
 async function toError(response: Response): Promise<ApiError> {
   if (response.status >= 500) return new ApiError(response.status, NO_ANSWER);
-  const detail = await response.json().then(
-    (body) => body.detail,
-    () => null,
-  );
+  const body = await response.json().catch(() => null);
+  // While the demo sleeps, API Gateway answers "not found" itself. Our API always sends detail.
+  if (response.status === 404 && !body?.detail) return new ApiError(0, NO_ANSWER);
+  const detail = body?.detail;
   if (typeof detail === "string") return new ApiError(response.status, detail);
   const problems: { field: string; message: string }[] = [detail ?? []].flat();
   return new ApiError(

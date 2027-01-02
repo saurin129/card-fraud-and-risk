@@ -4,7 +4,7 @@ A practice project for fraud and risk assessment. It compares a pending card cha
 
 **Demonstration only.** All people, charges and scores are made up. Never enter a real card number.
 
-**Status:** stage 4 of 6. The whole app works on your own computer: sign-in, charge checks, CSV files, the analyst's review pages and the agents. By default a scripted stand-in plays the agents, without AI and for free. AWS hosting is not built yet. [How well the rules do](docs/calibration.md) on made-up fraud is measured. The full plan is in [CLAUDE.md](CLAUDE.md), and the diagrams are in [docs/architecture.html](docs/architecture.html).
+**Status:** stage 5 of 6. The whole app works on your own computer: sign-in, charge checks, CSV files, the analyst's review pages and the agents. By default a scripted stand-in plays the agents, without AI and for free. The code to host it on AWS is written but has not run on a real AWS account yet: see [docs/aws-setup.md](docs/aws-setup.md). [How well the rules do](docs/calibration.md) on made-up fraud is measured. The full plan is in [CLAUDE.md](CLAUDE.md), and the diagrams are in [docs/architecture.html](docs/architecture.html).
 
 ## Run it
 

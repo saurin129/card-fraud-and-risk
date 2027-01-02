@@ -1,7 +1,7 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stages 0 to 4 built (local setup, scoring, database, mock data, API, sign-in, web pages and agents). Stage 4 has not yet run against the real Claude: that needs a Bedrock key from the owner (section 15). Next is stage 5, AWS. No AWS resources exist yet.**
-Last updated: 2026-12-31.
+Single source of truth for this project. **Status: stages 0 to 4 built (local setup, scoring, database, mock data, API, sign-in, web pages and agents). Stage 4 has not yet run against the real Claude: that needs a Bedrock key from the owner (section 15). The code for stage 5, AWS, is written and was tried only against a simulated AWS. No AWS resources exist yet: the owner follows `docs/aws-setup.md` first.**
+Last updated: 2027-01-01.
 
 ## 0. How to use this file
 
@@ -74,11 +74,6 @@ flowchart TB
     WRK --> VK
   end
   API --> COG[Cognito]
-  API --> S3[(S3 private uploads)]
-  API --> SQS[SQS queue]
-  SQS --> WRK
-  SQS -. repeated failures .-> DLQ[Dead-letter queue]
-  S3 --> WRK
   WRK --> BR[Claude on Amazon Bedrock]
 ```
 
@@ -89,7 +84,7 @@ flowchart TB
 | Front end | React + TypeScript (Vite) in S3 behind CloudFront | All on AWS; stays online while the rest sleeps |
 | Way in to the API | CloudFront forwards `/api` to an API Gateway HTTP API, then a private VPC link to the load balancer | Address of the API never changes between sleeps; browser sees one site, so cookies stay simple; load balancer is not public |
 | API | Python 3 + FastAPI in Docker on EC2 | One language for API, scoring and agent |
-| Worker | Same image, different start command | Agent calls and CSV imports never tie up web requests |
+| Worker | Same image, different start command | Agent calls never tie up web requests |
 | Sign-in | Cognito, called by our API from our own pages | We never store passwords |
 | Database | PostgreSQL on RDS | History queries, unique constraints, row-level security |
 | Cache | ElastiCache for Valkey | Sessions shared by all instances (section 9) |
@@ -112,7 +107,7 @@ The app lives at `https://example.com`, and `www.example.com` redirects to it. T
 6. Add both names and the certificate to CloudFront, then add Route 53 alias records pointing to CloudFront.
 
 - Between steps 3 and 6 the domain shows nothing. This is acceptable because it is only a placeholder.
-- Terraform applies this in two passes, with steps 2 to 4 between them.
+- Terraform applies this in two passes, with steps 2 to 4 between them. `docs/aws-setup.md` has the commands.
 - Never recreate the hosted zone. A new zone gets different nameservers, and the nameservers set at the registrar would stop working.
 - The `cloudfront.net` address still exists. Redirect it to our name, and accept API requests only when `Origin` is our name.
 - The domain name does not say what the app is, so the sign-in page and every other page state that this is a fraud and risk demonstration using made-up data.
@@ -123,13 +118,14 @@ Considered and dropped: Vercel hosting, the free `cloudfront.net` address as the
 
 **CloudFront rules** (checked 2026-12-29)
 - **Send `/api` through API Gateway, not a CloudFront VPC origin.** A VPC origin is tied to one load balancer, must be detached before deletion ([API](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_DeleteVpcOrigin.html)), and takes [up to 15 minutes](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html) to deploy. Our load balancer is deleted at every sleep, so each wake would be slower. API Gateway's address never changes.
-- CloudFront's [free flat-rate plan](https://aws.amazon.com/cloudfront/pricing/) covers 1 million requests and 100 GB a month, but excludes private VPC origins. That is another reason for API Gateway. Accounts on the AWS free tier plan [cannot use it](https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/plans.html), and would pay by use instead. Confirm in stage 5.
+- We use CloudFront's pay-as-you-go prices, whose [free tier](https://aws.amazon.com/cloudfront/faqs/) covers 1 TB and 10 million requests a month. No plan to sign up for. CloudFront's [free flat-rate plan](https://aws.amazon.com/cloudfront/pricing/) covers 1 million requests and 100 GB a month, but excludes private VPC origins. That is another reason for API Gateway. Accounts on the AWS free tier plan [cannot use it](https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/plans.html), and would pay by use instead. 
 - CloudFront adds a secret header and [overwrites any copy a visitor sends](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html). The API rejects requests without it, so nobody can go around CloudFront.
 - Turn caching off for `/api` and send `Cache-Control: no-store`. Forward cookies and query strings, but not the visitor's `Host` header, which API Gateway would reject.
 - Pages and API share one address, so the session cookie is first-party. Do not set a cookie `Domain`.
-- Visitors can send a fake `X-Forwarded-For`. Rate limits must use the address added by CloudFront, never the first one listed. Test this in stage 5.
+- Visitors can send a fake `X-Forwarded-For`. Rate limits use `CloudFront-Viewer-Address`, which CloudFront sets itself, and only when the secret header is right.
+- The route from API Gateway to the load balancer is in `runtime`, because it names the load balancer. While asleep, API Gateway answers 404 without our `detail` field, which the page shows as "The demo is asleep".
 - Handle page addresses such as `/transactions` with a small CloudFront Function. CloudFront's custom error pages apply to the whole site and would hide the API's own 404 answers.
-- The pages bucket is private and readable only by this CloudFront distribution. Uploads use a different bucket.
+- The pages bucket is private and readable only by this CloudFront distribution.
 - API Gateway limits are 30 seconds and 10 MB per request. Agent work runs in the background and CSV files are capped at 5 MB, so both fit.
 
 ### What happens when a charge is checked
@@ -287,7 +283,7 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 
 **Limits:** 6 tool rounds, 45 seconds, 50 runs per user per day, 200 in total per day. If a limit, timeout, refusal or invalid output occurs, keep the rule-based result with template text and record `agent_status = fallback`.
 
-**Queue:** the `agent_jobs` table in PostgreSQL, read by `python -m fraud_app.worker`. Charges from the form go before CSV rows. A job is saved together with its charge, so none is lost, and one whose worker dies is taken again after 3 minutes, twice at most. Decide in stage 5 whether SQS is still worth adding.
+**Queue:** the `agent_jobs` table in PostgreSQL, read by `python -m fraud_app.worker`. Charges from the form go before CSV rows. A job is saved together with its charge, so none is lost, and one whose worker dies is taken again after 3 minutes, twice at most. SQS was dropped: it would add a second place to keep in step with the database and bring nothing at this size.
 
 **Setting `AGENTS`:** `off`, `stand-in` (a script without AI, free, the default on a development computer and in the browser test) or `bedrock`. The stand-in says what it is and never changes a score. Only the worker gets the Bedrock key.
 
@@ -347,7 +343,7 @@ If Valkey is lost, users sign in again. No permanent data lives only in the cach
 | `audit_log` | time, actor, action, target |
 
 - The analyst's summary is in `agent_runs`, not `bank_risk`, because cardholders can read `bank_risk` in demo mode.
-- `imports` holds the uploaded text only between preview and confirm. Files are parsed and saved in the API for now. Decide in stage 5 whether S3 and the worker are still needed for uploads.
+- `imports` holds the uploaded text only between preview and confirm. Files are at most 5 MB and are parsed in the API, so uploads need neither S3 nor the worker.
 - `local_accounts` exists only on a development computer (section 11).
 - `flags.trigger` shows whether risk caused a flag, so the API must leave it out of cardholder answers when `DEMO_SHOW_RISK` is off.
 - Tables are created by numbered SQL files in `backend/fraud_app/db/migrations/`, each run once. Never edit one that has been released; add a new one.
@@ -379,7 +375,7 @@ Asking for someone else's record returns 404, not 403, so IDs cannot be probed. 
 
 - **Charges** need an `Idempotency-Key` header. Amounts are text, such as `"45.00"`.
 - **Errors** have `detail`: a sentence, or `{field, message}`, or a list of those. They never repeat what was typed.
-- **Sign-in service:** the API talks to a small interface, `auth/identity.py`. On a development computer `auth/local.py` keeps accounts in PostgreSQL and writes emailed codes to the API log (`make logs`). The Cognito version is written in stage 5, when there is a pool to test it against. The local version must never run on AWS.
+- **Sign-in service:** the API talks to a small interface, `auth/identity.py`. On a development computer `auth/local.py` keeps accounts in PostgreSQL and writes emailed codes to the API log (`make logs`). `auth/cognito.py` is for AWS, where the API refuses to start without its Cognito settings and the origin secret. Mock people have no email address in Cognito, so they cannot reset passwords.
 - **Limits:** sign-in 5 tries per username and address, 30 per address and 50 per username in 15 minutes; 5 code guesses in 15 minutes; 10 sign-ups an hour per address; 30 charges a minute and 20 uploads an hour per person.
 
 ## 12. Security
@@ -391,16 +387,18 @@ Asking for someone else's record returns 404, not 403, so IDs cannot be probed. 
 | VPC link | Nothing inbound; sends only to the load balancer |
 | Load balancer | From the VPC link group only |
 | API instances | App port from the load balancer group only |
+| Setup task | Nothing inbound |
 | Workers | Nothing inbound |
-| PostgreSQL | 5432 from the API and worker groups only |
+| PostgreSQL | 5432 from the API, worker and setup groups only |
 | Valkey | 6379 from the API and worker groups only, encrypted |
 
 **IAM: one role per component**
 
 | Role | Allowed | Not allowed |
 |---|---|---|
-| API | Our Cognito pool, send to our queue, uploads bucket, its own secret | Bedrock, reading the queue |
-| Worker | Read our queue, read uploads, invoke the one model, its own secret | Cognito |
+| API | Our Cognito pool, its own secrets, its own log | Bedrock, the database owner's password |
+| Worker | Invoke the one model, report the queue length, its own secrets, its own log | Cognito, the database owner's password |
+| Setup task | The database owner's password, create the mock accounts | Bedrock |
 | Deploy (GitHub Actions) | Push images, start instance refresh, publish pages to S3 and clear the CloudFront cache; short-lived OIDC access, limited to our repository | Stored access keys |
 | Wake and sleep (GitHub Actions) | Create and delete the `runtime` stack; OIDC, main branch only | `base` stack, data in S3 |
 
@@ -408,7 +406,9 @@ Asking for someone else's record returns 404, not 403, so IDs cannot be probed. 
 - Session cookie holds a random ID only: `HttpOnly`, `Secure`, `SameSite=Lax`, new ID after sign-in. State-changing requests also check the `Origin` header.
 - Role comes from our database and is checked on the server for every request. Sign-up can only create cardholders.
 - Five failed sign-ins in 15 minutes blocks that username from that address until the time is up. A password reset ends every session.
-- Encryption at rest on RDS, S3, SQS, Valkey and disks; TLS for every connection. S3 blocks public access; uploads are deleted after 7 days.
+- Encryption at rest on RDS, S3, Valkey and disks; TLS for every connection, also between the load balancer and the servers. S3 blocks public access.
+- Secrets are in Systems Manager Parameter Store, which is free, unlike Secrets Manager. `/fraud/app`, `/fraud/api` and `/fraud/setup` are read by different roles.
+- AWS's ready-made Session Manager policy can read every parameter, so our roles list the few permissions they need instead.
 - No SSH. Administration uses Systems Manager Session Manager. Instances require IMDSv2.
 - Logs never contain passwords, session IDs, CSV contents or full prompts.
 
@@ -420,7 +420,7 @@ Asking for someone else's record returns 404, not 403, so IDs cannot be probed. 
 
 ## 13. Mock data
 
-Five made-up cardholders, generated by a script with a fixed random seed so the demo is repeatable. Four have about 6 months and 250 transactions. Seed passwords are random, stored in Secrets Manager, never committed.
+Five made-up cardholders, generated by a script with a fixed random seed so the demo is repeatable. Four have about 6 months and 250 transactions. On AWS each has a random password, kept in Parameter Store as `/fraud/setup/demo-passwords`, never committed.
 
 | Username | Profile | Demo charge | Expected result |
 |---|---|---|---|
@@ -449,12 +449,13 @@ AWS has no single pause button. Instances can go to zero and the database can st
 
 Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
-- **`base` stack, always there:** Route 53 zone, certificate, CloudFront, S3 pages, VPC, security groups, API Gateway, VPC link, Cognito, S3, SQS, image registry, secrets, database snapshot. Almost no idle cost. Confirm the VPC link has no hourly charge before stage 5.
+- **`base` stack, always there:** Route 53 zone, certificate, CloudFront, S3 pages, VPC, security groups, API Gateway, VPC link, Cognito, image registry, secrets, roles, alerts, database snapshot. Almost no idle cost. AWS's price page lists no charge for this kind of VPC link; check the first bill.
 - **`runtime` stack, only while awake:** NAT gateway, load balancer, instances, database, cache.
-- **Sleep:** stop new work, let the queue drain, snapshot the database, confirm the snapshot finished, then delete `runtime`. Keep the last two snapshots. If the snapshot fails, stop and delete nothing.
-- **Wake:** create `runtime` from the latest snapshot, then check a sign-in. Accounts, uploads and results are kept; users sign in again. Guess: 15-25 minutes, so wake it well before a demo. Measure in stage 5.
-- **Control:** two GitHub Actions buttons, "Wake" and "Sleep", that only the owner runs. There is no public wake button, because strangers could then spend money.
-- **Safety net:** it sleeps automatically 4 hours after waking unless extended, checked hourly. Budget alerts at $10 and $25 cover the case where that fails.
+- **Sleep:** stop the servers, snapshot the database, confirm the snapshot finished, then delete `runtime`. Keep the last two snapshots. If the snapshot fails, stop and delete nothing.
+- **Wake:** create `runtime` from the latest snapshot, run the setup task (tables, mock people, their sign-ins), then check that the demo answers at its own address. Waiting agent reviews go on. Accounts, uploads and results are kept; users sign in again. Guess: 15-25 minutes, so wake it well before a demo. Measure at the first wake.
+- **Deploy:** a third button publishes the image and the pages, asleep or awake. It must run once before the first wake.
+- **Control:** two GitHub Actions buttons, "Wake" and "Sleep", that only the owner runs. The steps are in `infra/wake.sh` and `infra/sleep.sh`. There is no public wake button, because strangers could then spend money.
+- **Safety net:** it sleeps automatically 4 hours after waking, checked hourly. Running Wake again gives it more time. GitHub turns off timed workflows after 60 quiet days, so Wake turns the check back on. Budget alerts at $10 and $25 cover the case where that fails.
 - Most development runs on the Mac in Docker at no AWS cost, apart from optional Bedrock calls.
 
 **Awake cost detail.** Estimate for us-east-1 at 730 hours, from list prices looked up 2026-12-29, except storage and secrets, which are from memory. Recheck in the AWS calculator before stage 5.
@@ -472,6 +473,8 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 - **AI:** roughly $0.14 per checked charge with a signal, a guess based on 17,000 input and 2,900 output tokens at $4.40 and $22 per million. Measure with `make agent-check`. Claude Haiku 5.5 would be well under one cent; compare quality before switching.
 - One NAT gateway and a single-zone database are demo savings. A bank would use two of each.
 
+**Agents on AWS:** the GitHub variable `AGENTS` is `stand-in` until the owner sets it to `bedrock`. The model is `agent_model` in `infra/base`, and the worker role may call only that one.
+
 **Repository layout:** `frontend/`, `backend/fraud_app/` (`api/`, `worker/`, `scoring/`, `agent/`, `db/`, `seed/`), `backend/tests/`, `docs/`, `infra/base/`, `infra/runtime/`, `.github/workflows/`, `CLAUDE.md`.
 
 **Build stages**
@@ -483,14 +486,14 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 | 2 (**built**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
 | 3 (**built**) | Front end | All screens and states work locally, including CSV both ways |
 | 4 (**built**, live test waits for Bedrock) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
-| 5 (**next**) | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
+| 5 (**code written**, waits for the owner's AWS steps) | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
 
 **Commands:** `make up`, `make test`, `make down`, `make reset`, `make calibrate`, `make agent-check`. `make up` also creates the tables and mock data, dated yesterday; `make reset` first to refresh the dates. Run `make test` before every commit. Python packages are managed with `uv`, front end packages with `npm`, and both lock files are committed.
 
 **Tests:** rule unit tests, access tests between users and roles, CSV edge cases, a browser test of the main flow on desktop and phone sizes (`frontend/e2e/`, `npm run e2e` with the app running, and on every pull request), and an agent test set.
 
-**Monitoring:** CloudWatch logs and alarms for errors, unhealthy instances, dead-letter messages and agent fallbacks.
+**Monitoring:** CloudWatch logs and alarms for errors, unhealthy instances and agent fallbacks, sent by email.
 
 ### Known hiccups to avoid
 - On a Mac, `docker` can be installed without the Compose plugin, which shows as "unknown flag: --volumes". The Makefile checks for this and the README has the fix.
@@ -499,7 +502,11 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 - Start the domain steps in section 3 early in stage 5. DNS changes can take from minutes to 48 hours to be seen everywhere.
 - `/healthz` must not check the database, or a brief database problem makes the group replace every healthy instance.
 - Containers may fail to get IAM credentials with IMDSv2 unless the hop limit is 2.
-- SQS can deliver a message twice, so workers must safely repeat work.
+- GitHub names new repositories by number as well when it signs in to AWS: `repo:OWNER@ID/REPO@ID:ref:...` ([docs](https://docs.github.com/en/actions/reference/security/oidc)). This repository is new enough, so the older form would be refused.
+- API Gateway's VPC link does not work in zone `use1-az3`, so the zones are fixed in `infra/base/network.tf`.
+- On RDS the owner is not a superuser. The tests were also run with such an owner.
+- `infra/*/.terraform.lock.hcl` lists checksums for every platform. After raising a provider version, run `terraform providers lock -platform=darwin_arm64 -platform=linux_amd64`.
+- The permissions for Wake and Sleep could not be tested without AWS. If the first run is refused, add the named permission in `infra/base/github.tf`.
 - Cognito's built-in email has a low daily limit. Mock users have fake addresses, so they skip email verification and cannot reset passwords.
 - Store the time zone offset, or "unusual hour" is judged in UTC.
 - The city list must be bundled with attribution (GeoNames), so no outside lookup is needed.
@@ -550,3 +557,6 @@ Items marked Default can still be changed, most of all the points in section 6.
 | 2026-12-31 | PostgreSQL is the queue for agent work for now; SQS is decided in stage 5 | Default |
 | 2026-12-31 | A free stand-in without AI is the local default, so the app runs without AWS | Default |
 | 2026-12-31 | The agents' model is a setting, because AWS refused Opus 5.6 for the account. Opus 5.6 stays the default | Default |
+| 2027-01-01 | No SQS and no uploads bucket: PostgreSQL already does both jobs | Default |
+| 2027-01-01 | Parameter Store for secrets, and a one-time setup task that alone gets the database owner's password | Default |
+| 2027-01-01 | On AWS the agents start as the free stand-in until a live check has passed | Default |

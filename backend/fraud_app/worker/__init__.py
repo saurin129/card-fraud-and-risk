@@ -110,7 +110,7 @@ class Worker:
                 ],
             )
             db.execute("SELECT app_post_if_low(%s)", [job["transaction_id"]])
-        log.info("Reviewed assessment %s: %s", job["assessment_id"], outcome)
+        log.info("Reviewed assessment %s, %s: %s", job["assessment_id"], status, outcome)
         return True
 
     def _count(self, user_id: int) -> None:
