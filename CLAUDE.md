@@ -1,7 +1,7 @@
 # CLAUDE.md: Card Fraud and Risk
 
-Single source of truth for this project. **Status: stages 0 to 4 built (local setup, scoring, database, mock data, API, sign-in, web pages and agents). Stage 4 has not yet run against the real Claude: that needs a Bedrock key from the owner (section 15). The code for stage 5, AWS, is written and was tried only against a simulated AWS. No AWS resources exist yet: the owner follows `docs/aws-setup.md` first.**
-Last updated: 2027-01-01.
+Single source of truth for this project. **Status: stages 0 to 4 built (local setup, scoring, database, mock data, API, sign-in, web pages and agents). The agents passed their first live check on Claude Sonnet 4.6 on 2027-01-02 (section 7). The code for stage 5, AWS, is written and was tried only against a simulated AWS. No AWS resources exist yet: the owner follows `docs/aws-setup.md` first.**
+Last updated: 2027-01-02.
 
 ## 0. How to use this file
 
@@ -88,7 +88,7 @@ flowchart TB
 | Sign-in | Cognito, called by our API from our own pages | We never store passwords |
 | Database | PostgreSQL on RDS | History queries, unique constraints, row-level security |
 | Cache | ElastiCache for Valkey | Sessions shared by all instances (section 9) |
-| AI | Claude Opus 5.6 on Bedrock, `us.anthropic.claude-opus-5-6` | Stays in AWS, access through IAM (section 7) |
+| AI | Claude Sonnet 4.6 on Bedrock, `us.anthropic.claude-sonnet-4-6` | Stays in AWS, access through IAM (section 7) |
 | Infrastructure | Terraform | Repeatable create and destroy |
 | Instances | t4g (ARM) | Matches images built on an Apple silicon Mac |
 
@@ -289,6 +289,8 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 
 **Test set:** `make agent-check` runs the demo charges, a trip under way and a merchant name with hidden instructions, and shows what the agents say, the time and the cost. Run it before changing the model, `AGENT_EFFORT` or the instructions in `agent/flow.py`.
 
+**First live result (2027-01-02, Sonnet 4.6, effort medium):** 7 charges, no failures, 5.9 to 10.7 seconds each, $0.22 in total. Every proposed adjustment was in the expected range, and the hidden instructions were ignored and reported. One fault: the analyst note gave the wrong time between two cities, fixed since. The fix still needs a live run.
+
 **Safety:** merchant names and CSV text are untrusted data. They go in as labelled data, output must match a schema, and the page renders it as plain text.
 
 **Implementation notes, checked 2026-12-31**
@@ -296,9 +298,10 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 - Opus 5.6 needs the account's Bedrock [data retention mode](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) set to `aws_review` in us-east-1: AWS keeps prompts and answers for up to 30 days and may review them. Otherwise Bedrock rejects requests. This is acceptable because all data is made up.
 - An answer that never matches the schema is a 400 error on Bedrock. It is treated like any other failure.
 - First use of Anthropic models needs a one-time use case form in the Bedrock console.
-- This model does not accept forced tool choice or disabled thinking. Append to the conversation; do not edit earlier turns.
+- Opus 5.6 does not accept forced tool choice or disabled thinking. Append to the conversation; do not edit earlier turns.
 - `AGENT_MODEL` sets the model. `agent/models.py` holds what differs: Haiku 4.5 takes no effort setting, Haiku 4.5 and Sonnet 4.6 need the older Bedrock API version, and each has its price. Its prices are for `us.` models.
-- "Not available for this account" is a 403 from AWS about the account, not the key or the code. The first live run got it for Opus 5.6 on 2026-12-31.
+- "Not available for this account" is a 403 from AWS about the account, not the key or the code. The first live run got it for Opus 5.6 on 2026-12-31. The owner believes the account has Claude 4.6 and older.
+- Times from different cities carry different UTC offsets, and the model subtracted the clock times (100 minutes instead of 40). Lookups now give the time before the charge as `before_this_charge`. Give the model any figure that code can work out.
 - Keep the model ID in configuration. Compare models with a labelled test set before changing it.
 
 ## 8. Usernames: is a bloom filter needed?
@@ -470,7 +473,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 | Disks, secrets, images, hosted zone | $7 |
 | API Gateway | $1 per million requests |
 
-- **AI:** roughly $0.14 per checked charge with a signal, a guess based on 17,000 input and 2,900 output tokens at $4.40 and $22 per million. Measure with `make agent-check`. Claude Haiku 5.5 would be well under one cent; compare quality before switching.
+- **AI:** about $0.03 per checked charge with a signal, measured with Sonnet 4.6 on 2027-01-02 ($0.017 to $0.042, average 7,300 input and 410 output tokens). At the limit of 200 a day that is about $6, or $8 if all were the costliest kind.
 - One NAT gateway and a single-zone database are demo savings. A bank would use two of each.
 
 **Agents on AWS:** the GitHub variable `AGENTS` is `stand-in` until the owner sets it to `bedrock`. The model is `agent_model` in `infra/base`, and the worker role may call only that one.
@@ -485,7 +488,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 | 1 (**built**) | Scoring rules, database, mock data | All five demo charges give the expected results, with no AI |
 | 2 (**built**) | API and sign-in | User A cannot read user B's data in tests at API and database level |
 | 3 (**built**) | Front end | All screens and states work locally, including CSV both ways |
-| 4 (**built**, live test waits for Bedrock) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
+| 4 (**built**, live check passed) | Agent flow | Limits, fallback and prompt-injection tests pass; cost measured |
 | 5 (**code written**, waits for the owner's AWS steps) | AWS infrastructure and domain | App works at its own name over HTTPS; `www` redirects; direct calls that skip CloudFront are refused |
 | 6 | Release checks | Replacing an instance keeps users signed in; sleep then wake keeps all data; automatic sleep works |
 
@@ -497,7 +500,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
 ### Known hiccups to avoid
 - On a Mac, `docker` can be installed without the Compose plugin, which shows as "unknown flag: --volumes". The Makefile checks for this and the README has the fix.
-- In the existing AWS account, confirm Bedrock access to Claude Opus 5.6 early. If the account is on the newer free plan, it is suspended when its credit or 6 months runs out.
+- In the existing AWS account, test Bedrock access to the chosen model early. If the account is on the newer free plan, it is suspended when its credit or 6 months runs out.
 - The Bedrock use case form, data retention and key steps are in the README, under "Use the real AI agents".
 - Start the domain steps in section 3 early in stage 5. DNS changes can take from minutes to 48 hours to be seen everywhere.
 - `/healthz` must not check the database, or a brief database problem makes the group replace every healthy instance.
@@ -514,7 +517,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
 ## 15. Open questions
 
-**Q8 (blocks nothing yet, needed before stage 5 is finished): the first run with the real Claude.** The owner sets up Bedrock with the README steps and runs `make agent-check`. The first try on 2026-12-31 was refused: AWS does not offer Opus 5.6 to the account yet. The owner is testing which models answer and may need an AWS support case. If another model has to be used, compare it with the test set first. Record the measured cost and time here, and tune the effort if reviews take over 45 seconds.
+None.
 
 Items marked Default can still be changed, most of all the points in section 6.
 
@@ -556,7 +559,9 @@ Items marked Default can still be changed, most of all the points in section 6.
 | 2026-12-31 | Agents can never remove a flag, and run only on charges with at least one signal | Default |
 | 2026-12-31 | PostgreSQL is the queue for agent work for now; SQS is decided in stage 5 | Default |
 | 2026-12-31 | A free stand-in without AI is the local default, so the app runs without AWS | Default |
-| 2026-12-31 | The agents' model is a setting, because AWS refused Opus 5.6 for the account. Opus 5.6 stays the default | Default |
+| 2026-12-31 | The agents' model is a setting, because AWS refused Opus 5.6 for the account. Opus 5.6 stayed the default until 2027-01-02 | Default |
 | 2027-01-01 | No SQS and no uploads bucket: PostgreSQL already does both jobs | Default |
 | 2027-01-01 | Parameter Store for secrets, and a one-time setup task that alone gets the database owner's password | Default |
 | 2027-01-01 | On AWS the agents start as the free stand-in until a live check has passed | Default |
+| 2027-01-02 | Claude Sonnet 4.6 is the default model, because it passed the live check on the owner's account (answers Q8) | Default |
+| 2027-01-02 | Lookups give the agents the time between charges, so they do not work it out | Default |

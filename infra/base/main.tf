@@ -44,7 +44,7 @@ variable "github_repository" {
 variable "agent_model" {
   description = "The Claude model on Bedrock. The workers may call only this one."
   type        = string
-  default     = "us.anthropic.claude-opus-5-6"
+  default     = "us.anthropic.claude-sonnet-4-6"
   validation {
     condition     = startswith(var.agent_model, "us.anthropic.claude-")
     error_message = "Use one of the models in README.md."

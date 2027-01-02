@@ -48,7 +48,7 @@ class Settings(BaseSettings):
 class AgentSettings(BaseSettings):
     # "stand-in" is a script without AI, to see and test the pages without an AWS account.
     agents: Literal["off", "stand-in", "bedrock"] = "off"
-    agent_model: str = "us.anthropic.claude-opus-5-6"
+    agent_model: str = "us.anthropic.claude-sonnet-4-6"
     agent_effort: Literal["low", "medium", "high"] = "medium"
     aws_region: str = "us-east-1"
 

@@ -1,4 +1,5 @@
 import json
+import re
 import uuid
 from types import SimpleNamespace
 
@@ -8,10 +9,11 @@ import psycopg
 import pytest
 
 from fraud_app.agent import flow
+from fraud_app.agent.check import cases
 from fraud_app.agent.limits import allowed_adjustment
 from fraud_app.agent.models import cost_usd, options
 from fraud_app.agent.stand_in import StandIn
-from fraud_app.agent.tools import DEFINITIONS
+from fraud_app.agent.tools import DEFINITIONS, Tools
 from fraud_app.db.session import acting_as
 from fraud_app.worker import IN_TOTAL, Worker
 
@@ -245,6 +247,17 @@ def test_bad_lookups_get_an_error_and_never_another_persons_data(browser, agents
     assert "Corner Pantry" in results[3]["content"]  # one of maya's shops
     assert "Moonlight Coffee" not in results[3]["content"]  # one of priya's
     assert "user" not in json.dumps([d["input_schema"] for d in DEFINITIONS])
+
+
+def test_time_between_charges_ignores_the_clocks_of_each_city():
+    miami = next(c for c in cases() if c.name == "maya.r")
+    assert miami.charge.occurred_at.utcoffset() != miami.context.recent[-1].occurred_at.utcoffset()
+    found = Tools(miami.charge, miami.context).get_recent_transactions()
+    chicago = found["last_24_hours_including_unconfirmed"][-1]
+    assert chicago["place"] == "Chicago, US"
+    assert chicago["before_this_charge"] == "40 minutes"
+    assert re.search(miami.never_says, "used 100 minutes before")
+    assert not re.search(miami.never_says, "used 40 minutes before")
 
 
 def test_instructions_in_a_merchant_name_stay_data(browser, agents):

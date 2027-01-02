@@ -42,7 +42,7 @@ services:
       DATABASE_URL: postgresql://fraud_app:${APP_DB_PASSWORD:-local-only-app-password}@db:5432/fraud_app
       CACHE_URL: redis://cache:6379/0
       AGENTS: ${AGENTS:-stand-in}
-      AGENT_MODEL: ${AGENT_MODEL:-us.anthropic.claude-opus-5-6}
+      AGENT_MODEL: ${AGENT_MODEL:-us.anthropic.claude-sonnet-4-6}
       AGENT_EFFORT: ${AGENT_EFFORT:-medium}
       # A Bedrock API key, from .env. Only this container gets it.
       AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
