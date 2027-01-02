@@ -31,7 +31,7 @@ Open `terraform.tfvars` and fill in your domain, your email address and the repo
 curl -s https://api.github.com/repos/OWNER/REPO | jq -r '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"'
 ```
 
-If Opus 5.6 is not available for your account, also add a line such as `agent_model = "us.anthropic.claude-haiku-5-5"`.
+The agents use Claude Sonnet 4.6. To use another model from the README, also add a line such as `agent_model = "us.anthropic.claude-haiku-4-5-20251001-v1:0"`.
 
 ## 2. Create the DNS zone
 

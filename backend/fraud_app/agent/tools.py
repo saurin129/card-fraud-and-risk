@@ -18,9 +18,20 @@ RECENT_ROWS = 20
 TRIP_DAYS = 60
 
 
-def _brief(t: Transaction) -> dict[str, Any]:
+def _elapsed(gap: timedelta) -> str:
+    minutes = round(gap.total_seconds() / 60)
+    if minutes < 120:
+        return f"{minutes} minutes"
+    if minutes < 48 * 60:
+        return f"{minutes / 60:.1f} hours"
+    return f"{minutes // (24 * 60)} days"
+
+
+def _brief(t: Transaction, charge: Transaction) -> dict[str, Any]:
+    """The gap is given because a model may compare clock times from different time zones."""
     return {
-        "time": t.occurred_at.isoformat(timespec="minutes"),
+        "local_time": t.occurred_at.isoformat(timespec="minutes"),
+        "before_this_charge": _elapsed(charge.occurred_at - t.occurred_at),
         "merchant": t.merchant_name,
         "category": t.merchant_category,
         "total_usd": float(t.total_usd),
@@ -60,13 +71,15 @@ class Tools:
         recent = self.context.recent
         older = [t for t in self.context.history if t not in recent]
         return {
-            "last_24_hours_including_unconfirmed": [_brief(t) for t in recent[-RECENT_ROWS:]],
-            "before_that": [_brief(t) for t in older[-RECENT_ROWS:]],
+            "last_24_hours_including_unconfirmed": [
+                _brief(t, self.charge) for t in recent[-RECENT_ROWS:]
+            ],
+            "before_that": [_brief(t, self.charge) for t in older[-RECENT_ROWS:]],
         }
 
     def get_merchant_history(self) -> dict[str, Any]:
         same = [t for t in self.context.history if t.merchant_key == self.charge.merchant_key]
-        return _amounts(same) | {"latest": [_brief(t) for t in same[-5:]]}
+        return _amounts(same) | {"latest": [_brief(t, self.charge) for t in same[-5:]]}
 
     def get_location_history(self) -> dict[str, Any]:
         history = self.context.history
@@ -92,7 +105,9 @@ class Tools:
                 }
                 for (country, city), count in places.most_common(20)
             ],
-            f"travel_and_lodging_last_{TRIP_DAYS}_days": [_brief(t) for t in trips[-10:]],
+            f"travel_and_lodging_last_{TRIP_DAYS}_days": [
+                _brief(t, self.charge) for t in trips[-10:]
+            ],
         }
 
     def get_tip_history(self) -> dict[str, Any]:
@@ -157,7 +172,8 @@ DEFINITIONS = [
     _definition(
         "get_recent_transactions",
         "Every charge in the 24 hours before this one, including unconfirmed ones, and up to "
-        f"{RECENT_ROWS} before that. Use it to judge a run of purchases or impossible travel.",
+        f"{RECENT_ROWS} before that, each with the time that passed until this charge. "
+        "Use it to judge a run of purchases or impossible travel.",
     ),
     _definition(
         "get_merchant_history",

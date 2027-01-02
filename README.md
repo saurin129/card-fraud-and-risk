@@ -37,24 +37,18 @@ The API is described at http://localhost:5173/api/docs.
 
 ### Use the real AI agents
 
-This uses Claude through Amazon Bedrock in your AWS account. With Claude Opus 5.6, the default, each reviewed charge costs an estimated $0.14. The app stops at 200 reviews a day.
+This uses Claude through Amazon Bedrock in your AWS account. With Claude Sonnet 4.6, the default, a reviewed charge cost about $0.03 in our test, and took 6 to 11 seconds. The app stops at 200 reviews a day.
 
-1. In the AWS console, choose the region **US East (N. Virginia)**, open Amazon Bedrock and find Claude Opus 5.6 in the model catalog. If AWS asks for use case details, fill in the form. It is needed once.
-2. Open CloudShell in the same region and run the command below. AWS then keeps prompts and answers for up to 30 days and may review them, which Opus 5.6 requires. Other models in the table below do not need it. All data here is made up.
-
-   ```sh
-   aws bedrock put-account-data-retention --mode aws_review --region us-east-1
-   ```
-
-3. In Amazon Bedrock, open **API keys** and generate a **short-term** key. It lasts up to 12 hours.
-4. Run `cp -n .env.example .env`, then set these two lines in `.env`. Git ignores that file. Never share or commit the key.
+1. In the AWS console, choose the region **US East (N. Virginia)**, open Amazon Bedrock and find Claude Sonnet 4.6 in the model catalog. If AWS asks for use case details, fill in the form. It is needed once.
+2. In Amazon Bedrock, open **API keys** and generate a **short-term** key. It lasts up to 12 hours.
+3. Run `cp -n .env.example .env`, then set these two lines in `.env`. Git ignores that file. Never share or commit the key.
 
    ```sh
    AGENTS=bedrock
    AWS_BEARER_TOKEN_BEDROCK=your-key
    ```
 
-5. Run `make agent-check`. It reviews seven made-up charges, shows what the agents say and prints the real cost. Then run `make up` to use them in the app.
+4. Run `make agent-check`. It reviews seven made-up charges, shows what the agents say and prints the real cost. Then run `make up` to use them in the app.
 
 **To use another model,** add `AGENT_MODEL` to `.env` and run `make agent-check` again:
 
@@ -65,6 +59,12 @@ This uses Claude through Amazon Bedrock in your AWS account. With Claude Opus 5.
 | `us.anthropic.claude-haiku-5-5` | 0.11 and 0.55 |
 | `us.anthropic.claude-sonnet-4-6` | 3.30 and 16.50 |
 | `us.anthropic.claude-haiku-4-5-20251001-v1:0` | 1.10 and 5.50 |
+
+Opus 5.6 also needs the command below, run once in CloudShell in the same region. AWS then keeps prompts and answers for up to 30 days and may review them. All data here is made up.
+
+```sh
+aws bedrock put-account-data-retention --mode aws_review --region us-east-1
+```
 
 **If it fails,** the line "Model request refused" gives AWS's reason. A missing or expired key gives "service error 403". So does "not available for this account": AWS does not offer that model to your account yet. Try another model, or ask AWS Support.
 
