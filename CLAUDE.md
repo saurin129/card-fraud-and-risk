@@ -301,6 +301,8 @@ Code calculates scores. Agents investigate and explain. This keeps results repea
 - An answer that never matches the schema is a 400 error on Bedrock. It is treated like any other failure.
 - First use of Anthropic models needs a one-time use case form in the Bedrock console.
 - This model does not accept forced tool choice or disabled thinking. Append to the conversation; do not edit earlier turns.
+- `AGENT_MODEL` sets the model. `agent/models.py` holds what differs: Haiku 4.5 takes no effort setting, Haiku 4.5 and Sonnet 4.6 need the older Bedrock API version, and each has its price. Its prices are for `us.` models.
+- "Not available for this account" is a 403 from AWS about the account, not the key or the code. The first live run got it for Opus 5.6 on 2026-12-31.
 - Keep the model ID in configuration. Compare models with a labelled test set before changing it.
 
 ## 8. Usernames: is a bloom filter needed?
@@ -505,7 +507,7 @@ Example: awake 20 hours in a month costs about $3.30 + $2.50, plus AI use.
 
 ## 15. Open questions
 
-**Q8 (blocks nothing yet, needed before stage 5 is finished): the first run with the real Claude.** The owner sets up Bedrock with the README steps and runs `make agent-check`. Record the measured cost and time here, and tune the effort if reviews take over 45 seconds.
+**Q8 (blocks nothing yet, needed before stage 5 is finished): the first run with the real Claude.** The owner sets up Bedrock with the README steps and runs `make agent-check`. The first try on 2026-12-31 was refused: AWS does not offer Opus 5.6 to the account yet. The owner is testing which models answer and may need an AWS support case. If another model has to be used, compare it with the test set first. Record the measured cost and time here, and tune the effort if reviews take over 45 seconds.
 
 Items marked Default can still be changed, most of all the points in section 6.
 
@@ -547,3 +549,4 @@ Items marked Default can still be changed, most of all the points in section 6.
 | 2026-12-31 | Agents can never remove a flag, and run only on charges with at least one signal | Default |
 | 2026-12-31 | PostgreSQL is the queue for agent work for now; SQS is decided in stage 5 | Default |
 | 2026-12-31 | A free stand-in without AI is the local default, so the app runs without AWS | Default |
+| 2026-12-31 | The agents' model is a setting, because AWS refused Opus 5.6 for the account. Opus 5.6 stays the default | Default |

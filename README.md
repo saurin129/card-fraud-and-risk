@@ -37,10 +37,10 @@ The API is described at http://localhost:5173/api/docs.
 
 ### Use the real AI agents
 
-This uses Claude Opus 5.6 through Amazon Bedrock in your AWS account. Each reviewed charge costs an estimated $0.14. The app stops at 200 reviews a day.
+This uses Claude through Amazon Bedrock in your AWS account. With Claude Opus 5.6, the default, each reviewed charge costs an estimated $0.14. The app stops at 200 reviews a day.
 
 1. In the AWS console, choose the region **US East (N. Virginia)**, open Amazon Bedrock and find Claude Opus 5.6 in the model catalog. If AWS asks for use case details, fill in the form. It is needed once.
-2. Open CloudShell in the same region and run the command below. AWS then keeps prompts and answers for up to 30 days and may review them, which this model requires. All data here is made up.
+2. Open CloudShell in the same region and run the command below. AWS then keeps prompts and answers for up to 30 days and may review them, which Opus 5.6 requires. Other models in the table below do not need it. All data here is made up.
 
    ```sh
    aws bedrock put-account-data-retention --mode aws_review --region us-east-1
@@ -56,7 +56,19 @@ This uses Claude Opus 5.6 through Amazon Bedrock in your AWS account. Each revie
 
 5. Run `make agent-check`. It reviews seven made-up charges, shows what the agents say and prints the real cost. Then run `make up` to use them in the app.
 
-"service error 403" means the key is missing or has expired. For other errors, the reason is in the output of `make agent-check` or `make logs`. To go back to the free stand-in, set `AGENTS=stand-in` and run `make up`.
+**To use another model,** add `AGENT_MODEL` to `.env` and run `make agent-check` again:
+
+| `AGENT_MODEL` | Dollars per million tokens, in and out |
+|---|---|
+| `us.anthropic.claude-opus-5-6` | 4.40 and 22 |
+| `us.anthropic.claude-sonnet-5-6` | 2.20 and 11 |
+| `us.anthropic.claude-haiku-5-5` | 0.11 and 0.55 |
+| `us.anthropic.claude-sonnet-4-6` | 3.30 and 16.50 |
+| `us.anthropic.claude-haiku-4-5-20251001-v1:0` | 1.10 and 5.50 |
+
+**If it fails,** the line "Model request refused" gives AWS's reason. A missing or expired key gives "service error 403". So does "not available for this account": AWS does not offer that model to your account yet. Try another model, or ask AWS Support.
+
+ To go back to the free stand-in, set `AGENTS=stand-in` and run `make up`.
 
 ### Browser test
 

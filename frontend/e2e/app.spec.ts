@@ -82,7 +82,9 @@ test("a new cardholder and the analyst, from sign-up to a decision", async ({ pa
     await expect(page.getByText("Added 61 rows.")).toBeVisible();
     await expect(page.getByText("1 to 25 of 61")).toBeVisible();
     await press(page, "Bayside Electronics");
-    await expect(page.getByText("Chicago 40 minutes earlier")).toBeVisible();
+    // In the list of reasons, because the detailed review repeats the sentence when it is done.
+    const reasons = page.getByRole("listitem");
+    await expect(reasons.filter({ hasText: "Chicago 40 minutes earlier" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Bank view" })).toBeVisible();
     expect(await wide()).toBeLessThanOrEqual(0);
   });

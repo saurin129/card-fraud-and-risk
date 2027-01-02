@@ -13,6 +13,7 @@ from typing import Any, Protocol
 import anthropic
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from fraud_app.agent.models import options
 from fraud_app.agent.tools import DEFINITIONS, Tools
 from fraud_app.explain import reason, tip_sentence
 from fraud_app.scoring.models import Band, Context, Signal, TipCheck, Transaction
@@ -217,7 +218,7 @@ def investigate(client: Model, run: Run, facts: Facts, effort: str) -> Investiga
             tools=DEFINITIONS,
             # After the last lookup it has to answer with what it has.
             tool_choice={"type": "auto" if turn < MAX_ROUNDS else "none"},
-            output_config={"effort": effort, **output},
+            **options(run.model, effort, output),
             messages=messages,
         )
         if reply.stop_reason != "tool_use":
@@ -260,7 +261,7 @@ def explain(client: Model, run: Run, facts: Facts, band: Band, effort: str) -> s
         client,
         run,
         system=_system(EXPLAINER),
-        output_config={"effort": effort, **_schema({"text": {"type": "string"}})},
+        **options(run.model, effort, _schema({"text": {"type": "string"}})),
         messages=[{"role": "user", "content": _as_data(told)}],
     )
     text = " ".join(_answer(reply, Explanation).text.split())
